@@ -1,0 +1,7 @@
+[
+  {"id":"general-a1","title":"Everyday English Foundations","level":"A1","exam_tags":["GENERAL"],"description":"Basic greetings, introductions and everyday phrases."},
+  {"id":"cet4-vocab-core","title":"CET-4 Core Vocabulary","level":"B1","exam_tags":["CET4"],"description":"Build a foundation of frequently used CET-4 vocabulary."},
+  {"id":"cet6-academic","title":"CET-6 Academic Vocabulary","level":"B2","exam_tags":["CET6"],"description":"Practice academic vocabulary and contextual meanings."},
+  {"id":"ielts-academic","title":"IELTS Academic Vocabulary","level":"B2","exam_tags":["IELTS"],"description":"Topic vocabulary, collocations and paraphrasing."},
+  {"id":"toefl-campus","title":"TOEFL Academic English","level":"B2","exam_tags":["TOEFL"],"description":"Academic vocabulary and campus/classroom contexts."}
+]
