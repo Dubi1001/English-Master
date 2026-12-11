@@ -2,45 +2,58 @@
 
 A complete AI-powered English learning platform with CET-4, CET-6, IELTS and TOEFL practice.
 
-## Project status
+## Current milestone: Phase 2 foundation
 
-This repository starts with a runnable MVP foundation. It is not yet a production-ready Duolingo replacement.
-
-## Features in this starter
-
-- FastAPI backend with health, course, exam and vocabulary endpoints
-- PostgreSQL and Redis services through Docker Compose
-- Exam tracks: CET-4, CET-6, IELTS and TOEFL
-- Sample vocabulary and course data (demonstration content, not a complete or official exam bank)
-- Optional Ollama-compatible local AI tutor endpoint
+- FastAPI backend with Docker Compose
+- Email/password registration and login with signed bearer tokens
+- Passwords stored with PBKDF2-HMAC-SHA256 (never plaintext)
+- Authenticated profile, vocabulary review scheduling and progress summary
+- Optional local Ollama tutor endpoint
 - Flutter Android starter client
 
-## Quick start (API + database)
+This is an actively developed MVP foundation, not a production-ready Duolingo replacement. Sample vocabulary is small demonstration content, not an official exam bank.
 
-1. Copy `.env.example` to `.env` and adjust credentials.
-2. Run `docker compose up --build`.
-3. Open `http://localhost:8000/health` or `http://localhost:8000/docs`.
+## Run locally
+
+1. Copy `.env.example` to `.env`.
+2. Change `POSTGRES_PASSWORD` and `SECRET_KEY` before exposing the service.
+3. Run `docker compose up --build`.
+4. Visit `http://localhost:8000/docs` and `http://localhost:8000/health`.
+
+The API initializes its tables at startup. PostgreSQL data persists in a Docker volume.
+
+## API endpoints
+
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `GET /api/v1/me` (Bearer token)
+- `GET /api/v1/exams`
+- `GET /api/v1/courses?exam=CET4`
+- `GET /api/v1/vocabulary?exam=IELTS`
+- `GET /api/v1/vocabulary/due` (Bearer token)
+- `POST /api/v1/vocabulary/{id}/review` (Bearer token; JSON: `{"remembered":true}`)
+- `GET /api/v1/progress/summary` (Bearer token)
+- `POST /api/v1/ai/tutor`
+
+Test requests through the interactive OpenAPI page at `/docs`. Register or log in, then authorize with the returned token.
 
 ## Local AI
 
-Install Ollama separately and pull a model suitable for your hardware, then set `OLLAMA_BASE_URL` and `OLLAMA_MODEL` in `.env`. The tutor endpoint returns a clear unavailable response if Ollama is not running.
+Install Ollama on the host, pull a suitable model, and configure `OLLAMA_BASE_URL` and `OLLAMA_MODEL`. The tutor endpoint returns HTTP 503 when Ollama is unavailable. Core learning APIs do not require a paid AI service.
 
 ## Android
 
-Open the `mobile/` directory with Flutter tooling. Set `API_BASE_URL` to the reachable backend URL before building an APK. The starter is a scaffold, not a complete mobile learning experience.
+The `mobile/` directory contains a Flutter scaffold. The next mobile milestone will add login, vocabulary cards, quizzes and synchronized progress. Set `API_BASE_URL` to the reachable backend URL.
 
-## Planned roadmap
+## Roadmap
 
-1. Authentication, user profiles and synchronized progress
-2. Spaced repetition, exercise engine, mistakes notebook and course authoring
-3. CET-4/CET-6/IELTS/TOEFL skill modules and mock tests
-4. AI writing feedback, speaking practice, speech recognition and TTS
-5. Flutter client parity, deployment, backups and security hardening
+1. Responsive web learning interface
+2. Flutter login, vocabulary practice and progress sync
+3. Larger licensed vocabulary corpus, exercise engine and mistake notebook
+4. CET-4/CET-6/IELTS/TOEFL skill modules and mock exams
+5. Writing feedback, speaking practice, speech recognition and TTS
+6. Production deployment, HTTPS, backups and security review
 
 ## Content and licensing
 
-Sample content is illustrative. Use original, public-domain, openly licensed or properly licensed material for exam preparation; do not redistribute copyrighted test papers without permission.
-
-## License
-
-No project-wide license has been selected yet. Do not assume this repository is open-source licensed until a license is added.
+Use original, public-domain, openly licensed or properly licensed learning material. Do not redistribute copyrighted test papers without permission. No project-wide license has been selected yet.
