@@ -1,60 +1,104 @@
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import httpx
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import BaseModel, EmailStr, Field
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
 from .config import settings
-
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-app = FastAPI(title="English Master API", version="0.1.0",
-              description="Learning API foundation for general English, CET-4/6, IELTS and TOEFL.")
-
-def load_json(name: str):
-    with (DATA_DIR / name).open(encoding="utf-8") as f:
-        return json.load(f)
-
+from .db import get_session, init_db
+from .security import create_access_token, decode_access_token, hash_password, verify_password
+DATA=Path(__file__).resolve().parents[1]/"data"
+app=FastAPI(title="English Master API",version="0.2.0")
+bearer=HTTPBearer(auto_error=False)
+def load(name):
+    with (DATA/name).open(encoding="utf-8") as f: return json.load(f)
+@app.on_event("startup")
+async def startup(): await init_db()
 @app.get("/health")
-async def health():
-    return {"status": "ok", "service": "english-master-api"}
-
+async def health(): return {"status":"ok","service":"english-master-api","version":"0.2.0"}
 @app.get("/api/v1/exams")
-async def exams():
-    return load_json("exams.json")
-
+async def exams(): return load("exams.json")
 @app.get("/api/v1/courses")
-async def courses(exam: str | None = None):
-    data = load_json("courses.json")
-    if exam:
-        data = [item for item in data if exam.upper() in item.get("exam_tags", [])]
-    return data
-
+async def courses(exam:str|None=None):
+    rows=load("courses.json")
+    return [x for x in rows if not exam or exam.upper() in x.get("exam_tags",[])]
 @app.get("/api/v1/vocabulary")
-async def vocabulary(exam: str | None = None, q: str | None = None, limit: int = 50):
-    items = load_json("vocabulary.sample.json")
-    if exam:
-        items = [item for item in items if exam.upper() in item.get("exam_tags", [])]
+async def vocabulary(exam:str|None=None,q:str|None=None,limit:int=50):
+    rows=load("vocabulary.sample.json")
+    if exam: rows=[x for x in rows if exam.upper() in x.get("exam_tags",[])]
     if q:
-        needle = q.casefold()
-        items = [item for item in items if needle in item["word"].casefold() or needle in item["meaning"].casefold()]
-    return items[:max(1, min(limit, 200))]
-
-class TutorRequest(BaseModel):
-    prompt: str = Field(min_length=1, max_length=4000)
-    level: str = "B1"
-
+        term=q.casefold(); rows=[x for x in rows if term in x["word"].casefold() or term in x["meaning"].casefold()]
+    return rows[:max(1,min(limit,200))]
+class Register(BaseModel):
+    email:EmailStr
+    password:str=Field(min_length=8,max_length=128)
+    display_name:str=Field(min_length=1,max_length=60)
+class Login(BaseModel):
+    email:EmailStr
+    password:str=Field(min_length=1,max_length=128)
+class Review(BaseModel): remembered:bool
+class Tutor(BaseModel):
+    prompt:str=Field(min_length=1,max_length=4000)
+    level:str="B1"
+async def me_user(cred:HTTPAuthorizationCredentials|None=Depends(bearer),db:AsyncSession=Depends(get_session)):
+    if not cred: raise HTTPException(401,"Not authenticated")
+    uid=decode_access_token(cred.credentials)
+    if uid is None: raise HTTPException(401,"Invalid or expired token")
+    r=await db.execute(text("SELECT id,email,display_name,created_at FROM users WHERE id=:id"),{"id":uid})
+    user=r.mappings().first()
+    if not user: raise HTTPException(401,"User no longer exists")
+    return dict(user)
+@app.post("/api/v1/auth/register",status_code=201)
+async def register(p:Register,db:AsyncSession=Depends(get_session)):
+    email=p.email.lower()
+    r=await db.execute(text("SELECT id FROM users WHERE email=:e"),{"e":email})
+    if r.first(): raise HTTPException(409,"Email already registered")
+    r=await db.execute(text("INSERT INTO users(email,password_hash,display_name) VALUES(:e,:p,:n) RETURNING id,email,display_name"),
+      {"e":email,"p":hash_password(p.password),"n":p.display_name.strip()})
+    u=dict(r.mappings().one()); await db.commit()
+    return {"access_token":create_access_token(u["id"]),"token_type":"bearer","user":u}
+@app.post("/api/v1/auth/login")
+async def login(p:Login,db:AsyncSession=Depends(get_session)):
+    r=await db.execute(text("SELECT id,email,display_name,password_hash FROM users WHERE email=:e"),{"e":p.email.lower()})
+    u=r.mappings().first()
+    if not u or not verify_password(p.password,u["password_hash"]): raise HTTPException(401,"Incorrect email or password")
+    return {"access_token":create_access_token(u["id"]),"token_type":"bearer","user":{"id":u["id"],"email":u["email"],"display_name":u["display_name"]}}
+@app.get("/api/v1/me")
+async def profile(u=Depends(me_user)): return u
+@app.get("/api/v1/vocabulary/due")
+async def due(exam:str|None=None,limit:int=30,u=Depends(me_user),db:AsyncSession=Depends(get_session)):
+    words=load("vocabulary.sample.json")
+    if exam: words=[w for w in words if exam.upper() in w.get("exam_tags",[])]
+    byid={w["id"]:w for w in words}
+    r=await db.execute(text("SELECT vocabulary_id,repetitions,interval_days,due_at FROM vocabulary_progress WHERE user_id=:u AND due_at<=NOW() ORDER BY due_at LIMIT :n"),{"u":u["id"],"n":max(1,min(limit,100))})
+    return [{**byid[x["vocabulary_id"]],"repetitions":x["repetitions"],"interval_days":x["interval_days"],"due_at":x["due_at"]} for x in r.mappings() if x["vocabulary_id"] in byid]
+@app.post("/api/v1/vocabulary/{vid}/review")
+async def review(vid:str,p:Review,u=Depends(me_user),db:AsyncSession=Depends(get_session)):
+    if vid not in {w["id"] for w in load("vocabulary.sample.json")}: raise HTTPException(404,"Vocabulary item not found")
+    r=await db.execute(text("SELECT repetitions,interval_days,ease_factor FROM vocabulary_progress WHERE user_id=:u AND vocabulary_id=:v"),{"u":u["id"],"v":vid})
+    old=r.mappings().first(); reps=old["repetitions"] if old else 0; interval=old["interval_days"] if old else 0; ease=old["ease_factor"] if old else 2.5
+    if p.remembered:
+        reps+=1; interval=1 if reps==1 else 3 if reps==2 else max(1,round(interval*ease)); ease=min(3.0,ease+0.05)
+    else: reps=0; interval=1; ease=max(1.3,ease-0.2)
+    due=datetime.now(timezone.utc)+timedelta(days=interval)
+    await db.execute(text("""INSERT INTO vocabulary_progress(user_id,vocabulary_id,repetitions,interval_days,ease_factor,due_at,last_result,updated_at)
+    VALUES(:u,:v,:r,:i,:e,:d,:ok,NOW()) ON CONFLICT(user_id,vocabulary_id) DO UPDATE SET repetitions=EXCLUDED.repetitions,interval_days=EXCLUDED.interval_days,ease_factor=EXCLUDED.ease_factor,due_at=EXCLUDED.due_at,last_result=EXCLUDED.last_result,updated_at=NOW()"""),
+    {"u":u["id"],"v":vid,"r":reps,"i":interval,"e":ease,"d":due,"ok":p.remembered})
+    await db.commit()
+    return {"vocabulary_id":vid,"remembered":p.remembered,"repetitions":reps,"next_review_at":due}
+@app.get("/api/v1/progress/summary")
+async def summary(u=Depends(me_user),db:AsyncSession=Depends(get_session)):
+    r=await db.execute(text("SELECT COUNT(*) AS tracked,COUNT(*) FILTER(WHERE due_at<=NOW()) AS due,COUNT(*) FILTER(WHERE last_result) AS remembered FROM vocabulary_progress WHERE user_id=:u"),{"u":u["id"]})
+    x=r.mappings().one()
+    return {"tracked_words":x["tracked"],"currently_due":x["due"],"last_reviews_remembered":x["remembered"]}
 @app.post("/api/v1/ai/tutor")
-async def tutor(request: TutorRequest):
-    url = settings.ollama_base_url.rstrip("/") + "/api/generate"
-    payload = {
-        "model": settings.ollama_model,
-        "prompt": f"You are a patient English tutor. Student level: {request.level}. Explain clearly and correct mistakes.\n\n{request.prompt}",
-        "stream": False,
-    }
+async def tutor(p:Tutor):
     try:
         async with httpx.AsyncClient(timeout=90) as client:
-            response = await client.post(url, json=payload)
-            response.raise_for_status()
-            data = response.json()
-        return {"provider": "ollama", "model": settings.ollama_model, "answer": data.get("response", "")}
-    except (httpx.HTTPError, ValueError):
-        raise HTTPException(status_code=503, detail="Local AI is unavailable. Start Ollama and check OLLAMA_BASE_URL / OLLAMA_MODEL.")
+            r=await client.post(settings.ollama_base_url.rstrip("/")+"/api/generate",json={"model":settings.ollama_model,"prompt":f"You are a patient English tutor. Student level: {p.level}. Correct and explain clearly.\n{p.prompt}","stream":False})
+            r.raise_for_status(); data=r.json()
+        return {"provider":"ollama","model":settings.ollama_model,"answer":data.get("response","")}
+    except (httpx.HTTPError,ValueError): raise HTTPException(503,"Local AI unavailable; check Ollama configuration.")
