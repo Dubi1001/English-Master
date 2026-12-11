@@ -1,0 +1,8 @@
+[
+  {"id":"v001","word":"achieve","phonetic":"/əˈtʃiːv/","part_of_speech":"verb","meaning":"实现；达到","example":"She worked hard to achieve her goal.","exam_tags":["CET4","CET6","IELTS","TOEFL"],"level":"B1"},
+  {"id":"v002","word":"analyze","phonetic":"/ˈænəlaɪz/","part_of_speech":"verb","meaning":"分析","example":"Students analyze the results of the experiment.","exam_tags":["CET4","CET6","IELTS","TOEFL"],"level":"B2"},
+  {"id":"v003","word":"benefit","phonetic":"/ˈbenɪfɪt/","part_of_speech":"noun/verb","meaning":"益处；使受益","example":"Regular reading benefits language learners.","exam_tags":["CET4","CET6","IELTS","TOEFL"],"level":"B1"},
+  {"id":"v004","word":"contribute","phonetic":"/kənˈtrɪbjuːt/","part_of_speech":"verb","meaning":"贡献；促成","example":"Exercise can contribute to better health.","exam_tags":["CET6","IELTS","TOEFL"],"level":"B2"},
+  {"id":"v005","word":"evidence","phonetic":"/ˈevɪdəns/","part_of_speech":"noun","meaning":"证据；根据","example":"The report provides evidence for the theory.","exam_tags":["CET6","IELTS","TOEFL"],"level":"B2"},
+  {"id":"v006","word":"environment","phonetic":"/ɪnˈvaɪrənmənt/","part_of_speech":"noun","meaning":"环境","example":"Protecting the environment requires cooperation.","exam_tags":["CET4","CET6","IELTS","TOEFL"],"level":"B1"}
+]
