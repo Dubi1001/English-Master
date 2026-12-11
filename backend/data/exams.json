@@ -1,0 +1,6 @@
+[
+  {"id":"CET4","name":"College English Test Band 4","name_zh":"大学英语四级","skills":["vocabulary","listening","reading","translation","writing"]},
+  {"id":"CET6","name":"College English Test Band 6","name_zh":"大学英语六级","skills":["vocabulary","listening","reading","translation","writing"]},
+  {"id":"IELTS","name":"IELTS","name_zh":"雅思","skills":["vocabulary","listening","reading","writing_task_1","writing_task_2","speaking"]},
+  {"id":"TOEFL","name":"TOEFL","name_zh":"托福","skills":["vocabulary","listening","reading","speaking","writing"]}
+]
