@@ -1,4 +1,4 @@
-import 'dart:convert';
+// The app keeps compatibility with the Material widgets shipped in Flutter stable.\n// ignore_for_file: deprecated_member_use, prefer_interpolation_to_compose_strings\n\nimport 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
