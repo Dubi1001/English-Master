@@ -15,7 +15,9 @@ class Settings(BaseSettings):
     @classmethod
     def reject_placeholder_secret(cls, value: str) -> str:
         lowered = value.lower()
-        if "replace-with" in lowered or "replace-this" in lowered or "change-this" in lowered:
+        placeholders = ("replace-with", "replace_with", "replace-this", "replace_this",
+                        "change-this", "change_this")
+        if any(marker in lowered for marker in placeholders):
             raise ValueError("SECRET_KEY is still a placeholder; generate a unique random secret")
         return value
 
