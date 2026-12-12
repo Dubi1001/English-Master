@@ -43,17 +43,29 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Preserve Flutter source files
+        run: |
+          cp mobile/lib/main.dart /tmp/english-master-main.dart
+          cp mobile/pubspec.yaml /tmp/english-master-pubspec.yaml
       - name: Generate Android platform scaffolding
+        working-directory: mobile
         run: flutter create --platforms=android --org com.englishmaster --project-name english_master .
+      - name: Restore Flutter source files
+        run: |
+          cp /tmp/english-master-main.dart mobile/lib/main.dart
+          cp /tmp/english-master-pubspec.yaml mobile/pubspec.yaml
       - name: Resolve Flutter packages
+        working-directory: mobile
         run: flutter pub get
       - name: Analyze Flutter code
+        working-directory: mobile
         run: flutter analyze
       - name: Build release APK
+        working-directory: mobile
         run: flutter build apk --release
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: english-master-android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: mobile/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
