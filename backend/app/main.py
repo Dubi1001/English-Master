@@ -107,3 +107,93 @@ async def tutor(p:Tutor):
 @app.get("/", include_in_schema=False)
 async def web_home():
     return FileResponse(Path(__file__).resolve().parent.parent / "web" / "index.html")
+
+
+class PracticeAnswer(BaseModel):
+    vocabulary_id: str = Field(min_length=1, max_length=80)
+    mode: str = Field(pattern="^(meaning_choice|spelling)$")
+    answer: str = Field(min_length=1, max_length=200)
+
+def normalize_answer(value: str) -> str:
+    return " ".join(value.casefold().strip().split())
+
+@app.get("/api/v1/practice/question")
+async def practice_question(exam: str | None = None, mode: str = "meaning_choice", u=Depends(me_user)):
+    if mode not in {"meaning_choice", "spelling"}:
+        raise HTTPException(400, "Unsupported practice mode")
+    rows = load("vocabulary.sample.json")
+    if exam:
+        rows = [w for w in rows if exam.upper() in w.get("exam_tags", [])]
+    if not rows:
+        raise HTTPException(404, "No vocabulary available for this exam")
+    import secrets
+    target = secrets.choice(rows)
+    if mode == "meaning_choice":
+        distractors = [w["meaning"] for w in rows if w["id"] != target["id"]]
+        options = [target["meaning"]]
+        while distractors and len(options) < min(4, len(rows)):
+            choice = secrets.choice(distractors)
+            distractors.remove(choice)
+            if choice not in options:
+                options.append(choice)
+        secrets.SystemRandom().shuffle(options)
+        return {
+            "vocabulary_id": target["id"], "mode": mode,
+            "prompt": f"请选择 “{target['word']}” 的正确释义",
+            "word": target["word"], "phonetic": target.get("phonetic", ""),
+            "options": options
+        }
+    return {
+        "vocabulary_id": target["id"], "mode": mode,
+        "prompt": f"根据中文释义拼写英文单词：{target['meaning']}",
+        "meaning": target["meaning"]
+    }
+
+@app.post("/api/v1/practice/answer")
+async def practice_answer(p: PracticeAnswer, u=Depends(me_user), db: AsyncSession = Depends(get_session)):
+    target = next((w for w in load("vocabulary.sample.json") if w["id"] == p.vocabulary_id), None)
+    if not target:
+        raise HTTPException(404, "Vocabulary item not found")
+    expected = target["meaning"] if p.mode == "meaning_choice" else target["word"]
+    correct = normalize_answer(p.answer) == normalize_answer(expected)
+    stored_answer = json.dumps({"mode": p.mode, "answer": p.answer}, ensure_ascii=False)
+    await db.execute(text(
+        "INSERT INTO practice_attempts(user_id,vocabulary_id,answer,is_correct) VALUES(:u,:v,:a,:c)"
+    ), {"u": u["id"], "v": p.vocabulary_id, "a": stored_answer, "c": correct})
+    await db.commit()
+    return {
+        "correct": correct,
+        "correct_answer": expected,
+        "word": target["word"],
+        "meaning": target["meaning"],
+        "example": target.get("example", ""),
+        "explanation": f"{target['word']}：{target['meaning']}"
+    }
+
+@app.get("/api/v1/practice/mistakes")
+async def practice_mistakes(limit: int = 50, u=Depends(me_user), db: AsyncSession = Depends(get_session)):
+    result = await db.execute(text(
+        """SELECT vocabulary_id, COUNT(*) AS wrong_count, MAX(created_at) AS last_wrong_at
+        FROM practice_attempts
+        WHERE user_id=:u AND is_correct=FALSE
+        GROUP BY vocabulary_id ORDER BY last_wrong_at DESC LIMIT :n"""
+    ), {"u": u["id"], "n": max(1, min(limit, 100))})
+    by_id = {w["id"]: w for w in load("vocabulary.sample.json")}
+    return [
+        {**by_id[row["vocabulary_id"]], "wrong_count": row["wrong_count"], "last_wrong_at": row["last_wrong_at"]}
+        for row in result.mappings() if row["vocabulary_id"] in by_id
+    ]
+
+@app.get("/api/v1/practice/summary")
+async def practice_summary(u=Depends(me_user), db: AsyncSession = Depends(get_session)):
+    result = await db.execute(text(
+        """SELECT COUNT(*) AS total, COUNT(*) FILTER(WHERE is_correct) AS correct,
+        COUNT(DISTINCT vocabulary_id) FILTER(WHERE is_correct=FALSE) AS distinct_mistakes
+        FROM practice_attempts WHERE user_id=:u"""
+    ), {"u": u["id"]})
+    row = result.mappings().one()
+    total = row["total"] or 0
+    correct = row["correct"] or 0
+    return {"total_attempts": total, "correct_attempts": correct,
+            "accuracy": round(correct / total, 4) if total else 0,
+            "words_with_mistakes": row["distinct_mistakes"] or 0}
