@@ -1,0 +1,59 @@
+name: English Master CI
+
+on:
+  push:
+    branches:
+      - main
+      - feature/phase-2-auth-vocabulary
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Compile Python modules
+        run: python -m compileall -q backend/app
+      - name: Validate bundled JSON data
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path('backend/data').glob('*.json'):
+              json.loads(path.read_text(encoding='utf-8'))
+          words = json.loads(Path('backend/data/vocabulary.sample.json').read_text(encoding='utf-8'))
+          ids = [word['id'] for word in words]
+          assert len(ids) == len(set(ids)), 'duplicate vocabulary IDs'
+          assert len(words) >= 30, 'starter vocabulary unexpectedly small'
+          print(f'Validated {len(words)} vocabulary entries')
+          PY
+
+  android-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Android platform scaffolding
+        run: flutter create --platforms=android --org com.englishmaster --project-name english_master .
+      - name: Resolve Flutter packages
+        run: flutter pub get
+      - name: Analyze Flutter code
+        run: flutter analyze
+      - name: Build release APK
+        run: flutter build apk --release
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-master-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
