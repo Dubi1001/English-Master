@@ -96,7 +96,7 @@ async def summary(u=Depends(me_user),db:AsyncSession=Depends(get_session)):
     x=r.mappings().one()
     return {"tracked_words":x["tracked"],"currently_due":x["due"],"last_reviews_remembered":x["remembered"]}
 @app.post("/api/v1/ai/tutor")
-async def tutor(p:Tutor):
+async def tutor(p:Tutor, u=Depends(me_user)):
     try:
         async with httpx.AsyncClient(timeout=90) as client:
             r=await client.post(settings.ollama_base_url.rstrip("/")+"/api/generate",json={"model":settings.ollama_model,"prompt":f"You are a patient English tutor. Student level: {p.level}. Correct and explain clearly.\n{p.prompt}","stream":False})
