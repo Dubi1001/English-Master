@@ -2,25 +2,32 @@
 
 A complete AI-powered English learning platform with CET-4, CET-6, IELTS and TOEFL practice.
 
-## Current milestone: Phase 2 foundation
+## Current milestone: Web MVP foundation
 
-- FastAPI backend with Docker Compose
-- Email/password registration and login with signed bearer tokens
-- Passwords stored with PBKDF2-HMAC-SHA256 (never plaintext)
-- Authenticated profile, vocabulary review scheduling and progress summary
-- Optional local Ollama tutor endpoint
-- Flutter Android starter client
+The backend now serves a responsive Chinese/English web interface at `/`, alongside the API documentation at `/docs`.
 
-This is an actively developed MVP foundation, not a production-ready Duolingo replacement. Sample vocabulary is small demonstration content, not an official exam bank.
+### Available now in this codebase
+- Responsive desktop/mobile browser interface
+- Email registration and login with signed bearer tokens
+- Password hashing with PBKDF2-HMAC-SHA256
+- Personal profile endpoint
+- Exam track selector: General English, CET-4, CET-6, IELTS and TOEFL
+- Vocabulary cards with reveal-and-self-assess flow
+- First spaced-review scheduling and progress summary
+- Optional local Ollama tutor API
+- PostgreSQL persistence through Docker Compose
+- Flutter Android starter client (mobile feature parity is not complete)
+
+This is an MVP foundation, not yet a production-ready Duolingo replacement. The bundled vocabulary currently contains only a handful of demonstration entries and is not an official exam bank.
 
 ## Run locally
 
 1. Copy `.env.example` to `.env`.
-2. Change `POSTGRES_PASSWORD` and `SECRET_KEY` before exposing the service.
-3. Run `docker compose up --build`.
-4. Visit `http://localhost:8000/docs` and `http://localhost:8000/health`.
+2. Set a strong unique `POSTGRES_PASSWORD` and `SECRET_KEY`.
+3. Run `docker compose up --build` from the repository root.
+4. Open `http://localhost:8000` for the learning interface or `http://localhost:8000/docs` for API testing.
 
-The API initializes its tables at startup. PostgreSQL data persists in a Docker volume.
+The API creates its required database tables at startup. PostgreSQL data persists in a Docker volume. The first run requires Docker to download the base images and Python packages.
 
 ## API endpoints
 
@@ -35,24 +42,22 @@ The API initializes its tables at startup. PostgreSQL data persists in a Docker 
 - `GET /api/v1/progress/summary` (Bearer token)
 - `POST /api/v1/ai/tutor`
 
-Test requests through the interactive OpenAPI page at `/docs`. Register or log in, then authorize with the returned token.
-
 ## Local AI
 
 Install Ollama on the host, pull a suitable model, and configure `OLLAMA_BASE_URL` and `OLLAMA_MODEL`. The tutor endpoint returns HTTP 503 when Ollama is unavailable. Core learning APIs do not require a paid AI service.
 
 ## Android
 
-The `mobile/` directory contains a Flutter scaffold. The next mobile milestone will add login, vocabulary cards, quizzes and synchronized progress. Set `API_BASE_URL` to the reachable backend URL.
+The `mobile/` directory contains the Flutter scaffold. The next mobile milestone will add account login, vocabulary cards, quizzes and synchronized progress. Set `API_BASE_URL` to the reachable backend URL.
 
-## Roadmap
+## Next development milestones
 
-1. Responsive web learning interface
-2. Flutter login, vocabulary practice and progress sync
-3. Larger licensed vocabulary corpus, exercise engine and mistake notebook
-4. CET-4/CET-6/IELTS/TOEFL skill modules and mock exams
-5. Writing feedback, speaking practice, speech recognition and TTS
-6. Production deployment, HTTPS, backups and security review
+1. Expand vocabulary into a structured, tagged curriculum with licensed/original learning content
+2. Add quiz types, listening audio, reading passages and mistake notebook
+3. Add daily plans, streaks, lesson progression and richer learning analytics
+4. Build Flutter login and full learning flow
+5. Add writing feedback, speaking practice, speech recognition and TTS
+6. Production deployment, HTTPS, backups, monitoring and security review
 
 ## Content and licensing
 
