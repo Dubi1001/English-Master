@@ -5,9 +5,21 @@
 </style></head><body>
 <div id="authView" class="authwrap"><div class="auth"><div class="brand">English <span>Master</span></div><h1 id="authTitle">欢迎回来</h1><p class="muted">登录后同步你的学习进度</p><label>邮箱</label><input id="email" type="email" placeholder="name@example.com"><label id="nameLabel" class="hidden">昵称</label><input id="displayName" class="hidden" placeholder="怎么称呼你？"><label>密码</label><input id="password" type="password" placeholder="至少 8 位（注册时）"><div id="authMsg" class="message"></div><button id="authSubmit" onclick="submitAuth()">登录</button><p class="muted" style="text-align:center"><a href="#" onclick="toggleAuth();return false" id="authToggle">还没有账号？立即注册</a></p></div></div>
 <div id="appView" class="shell hidden"><header class="top"><div><div class="brand">English <span>Master</span></div><div class="muted">每天进步一点点 · Build your English</div></div><div class="row"><span id="welcome" class="muted"></span><button class="secondary" onclick="logout()">退出登录</button></div></header>
-<div class="layout"><aside class="side"><button class="nav active" data-tab="home" onclick="showTab('home')">学习首页</button><button class="nav" data-tab="words" onclick="showTab('words')">词汇练习</button><button class="nav" data-tab="progress" onclick="showTab('progress')">学习进度</button></aside>
+<div class="layout"><aside class="side"><button class="nav active" data-tab="home" onclick="showTab('home')">学习首页</button><button class="nav" data-tab="words" onclick="showTab('words')">词汇练习</button><button class="nav" data-tab="practice" onclick="showTab('practice')">专项刷题</button><button class="nav" data-tab="progress" onclick="showTab('progress')">学习进度</button></aside>
 <main class="main"><section id="tab-home"><div class="hero"><h1>让英语学习成为习惯。</h1><p>选择你的目标考试，开始今天的学习任务。</p></div><div class="stats"><div class="stat"><span class="muted">已跟踪词汇</span><strong id="sTracked">0</strong></div><div class="stat"><span class="muted">待复习</span><strong id="sDue">0</strong></div><div class="stat"><span class="muted">记忆成功记录</span><strong id="sRemembered">0</strong></div></div><div class="panel"><h2>选择学习方向</h2><div class="examgrid" id="examGrid"><button class="exam selected" data-exam="ALL" onclick="selectExam('ALL')"><b>综合英语</b><small>General English</small></button><button class="exam" data-exam="CET4" onclick="selectExam('CET4')"><b>大学英语四级</b><small>CET-4</small></button><button class="exam" data-exam="CET6" onclick="selectExam('CET6')"><b>大学英语六级</b><small>CET-6</small></button><button class="exam" data-exam="IELTS" onclick="selectExam('IELTS')"><b>雅思</b><small>IELTS</small></button><button class="exam" data-exam="TOEFL" onclick="selectExam('TOEFL')"><b>托福</b><small>TOEFL</small></button></div></div><div class="panel"><h2>今日学习</h2><p class="muted">从词汇卡片开始，完成复习后系统会安排下一次复习时间。</p><button onclick="showTab('words')">开始词汇练习 →</button></div></section>
 <section id="tab-words" class="hidden"><div class="panel"><div class="row" style="justify-content:space-between"><h2>词汇练习</h2><select id="wordFilter" onchange="loadWords()"><option value="ALL">全部词汇</option><option value="CET4">CET-4</option><option value="CET6">CET-6</option><option value="IELTS">IELTS</option><option value="TOEFL">TOEFL</option></select></div><div id="wordCount" class="muted">正在加载词汇…</div><div id="wordCard"><div class="word">Ready?</div><p class="muted">正在准备词汇卡片</p></div><div class="actions"><button class="secondary" onclick="reveal()">显示释义</button><button class="danger" onclick="review(false)">没记住</button><button class="good" onclick="review(true)">记住了</button></div><div id="wordMsg" class="muted" style="margin-top:12px"></div></div></section>
+<section id="tab-practice" class="hidden">
+<div class="panel">
+<div class="row" style="justify-content:space-between"><h2>专项刷题</h2><div class="row"><select id="practiceMode"><option value="meaning_choice">单词释义选择</option><option value="spelling">中文释义拼写</option></select><button onclick="nextQuestion()">换一道</button></div></div>
+<p class="muted">提交后显示正确答案与例句；答错的词会自动进入错题本。</p>
+<div id="quizPrompt" style="font-size:21px;font-weight:750;margin:24px 0">点击“开始练习”获取题目</div>
+<div id="quizOptions" class="row"></div>
+<div id="quizInputWrap" class="hidden"><input id="quizInput" placeholder="输入英文单词" style="width:100%;padding:13px;border:1px solid #dce1ed;border-radius:12px;margin:8px 0"><button onclick="submitSpelling()">提交答案</button></div>
+<div id="quizFeedback" class="example hidden" style="margin-top:16px"></div>
+<button id="quizStart" onclick="nextQuestion()" style="margin-top:18px">开始练习</button>
+</div>
+<div class="panel"><div class="row" style="justify-content:space-between"><h2>错题本</h2><button class="secondary" onclick="loadMistakes()">刷新错题</button></div><div id="mistakeList" class="muted">完成练习后，答错的词会显示在这里。</div></div>
+</section>
 <section id="tab-progress" class="hidden"><div class="panel"><h2>学习数据</h2><div class="stats"><div class="stat">词汇跟踪<strong id="pTracked">0</strong></div><div class="stat">待复习<strong id="pDue">0</strong></div><div class="stat">记忆成功<strong id="pRemembered">0</strong></div></div><button onclick="refreshProgress()">刷新数据</button></div></section>
 </main></div><div class="footer">English Master · 学习内容持续建设中。当前词库为演示数据，并非官方真题。</div></div>
 <script>
@@ -18,7 +30,7 @@ function toggleAuth(){registerMode=!registerMode;$('authTitle').textContent=regi
 async function submitAuth(){const email=$('email').value.trim(),password=$('password').value;try{const data=await api(registerMode?'/api/v1/auth/register':'/api/v1/auth/login',{method:'POST',body:JSON.stringify(registerMode?{email,password,display_name:$('displayName').value.trim()}:{email,password})});token=data.access_token;localStorage.setItem('em_token',token);user=data.user;await enterApp()}catch(e){$('authMsg').textContent=e.message}}
 async function enterApp(){try{if(!user)user=await api('/api/v1/me');$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('welcome').textContent='你好，'+(user.display_name||user.email);await refreshProgress();await loadWords()}catch(e){logout();$('authMsg').textContent=e.message}}
 function logout(){token='';user=null;localStorage.removeItem('em_token');$('appView').classList.add('hidden');$('authView').classList.remove('hidden')}
-function showTab(tab){['home','words','progress'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==tab));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='progress')refreshProgress();if(tab==='words')loadWords()}
+function showTab(tab){['home','words','practice','progress'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==tab));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='progress')refreshProgress();if(tab==='words')loadWords();if(tab==='practice'){nextQuestion();loadMistakes()}}
 function selectExam(x){exam=x;document.querySelectorAll('.exam').forEach(b=>b.classList.toggle('selected',b.dataset.exam===x));$('wordFilter').value=x;loadWords();showTab('words')}
 async function refreshProgress(){try{const p=await api('/api/v1/progress/summary');$('sTracked').textContent=$('pTracked').textContent=p.tracked_words;$('sDue').textContent=$('pDue').textContent=p.currently_due;$('sRemembered').textContent=$('pRemembered').textContent=p.last_reviews_remembered}catch(e){}}
 async function loadWords(){if(!token)return;const f=$('wordFilter').value;try{words=await api('/api/v1/vocabulary?limit=100'+(f!=='ALL'?'&exam='+f:''));index=0;revealed=false;renderWord();$('wordCount').textContent='当前词库 '+words.length+' 个词条 · '+(f==='ALL'?'综合':f)}catch(e){$('wordCount').textContent=e.message}}
@@ -26,5 +38,39 @@ function renderWord(){if(!words.length){$('wordCard').innerHTML='<p>该分类暂
 function reveal(){revealed=true;renderWord()}
 async function review(remembered){if(!words.length)return;if(!revealed){$('wordMsg').textContent='请先显示释义，再判断是否记住。';return}const w=words[index%words.length];try{const r=await api('/api/v1/vocabulary/'+encodeURIComponent(w.id)+'/review',{method:'POST',body:JSON.stringify({remembered})});$('wordMsg').textContent=remembered?'太好了！下次复习：'+new Date(r.next_review_at).toLocaleDateString():'没关系，已安排明天重新复习。';index=(index+1)%words.length;revealed=false;renderWord();await refreshProgress()}catch(e){$('wordMsg').textContent=e.message}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+let currentQuestion=null;
+async function nextQuestion(){
+  $('quizFeedback').classList.add('hidden');$('quizOptions').innerHTML='';$('quizInputWrap').classList.add('hidden');
+  const mode=$('practiceMode').value, f=$('wordFilter').value;
+  try{
+    currentQuestion=await api('/api/v1/practice/question?mode='+mode+(f!=='ALL'?'&exam='+f:''));
+    $('quizPrompt').textContent=currentQuestion.prompt;
+    if(mode==='meaning_choice'){
+      currentQuestion.options.forEach(option=>{const b=document.createElement('button');b.className='secondary';b.textContent=option;b.onclick=()=>submitChoice(option);$('quizOptions').appendChild(b)});
+    }else{$('quizInputWrap').classList.remove('hidden');$('quizInput').value='';$('quizInput').focus()}
+    $('quizStart').textContent='下一题';
+  }catch(e){$('quizPrompt').textContent=e.message}
+}
+async function submitChoice(answer){await sendPracticeAnswer(answer)}
+async function submitSpelling(){const answer=$('quizInput').value.trim();if(answer)await sendPracticeAnswer(answer)}
+async function sendPracticeAnswer(answer){
+  if(!currentQuestion)return;
+  try{
+    const r=await api('/api/v1/practice/answer',{method:'POST',body:JSON.stringify({vocabulary_id:currentQuestion.vocabulary_id,mode:currentQuestion.mode,answer})});
+    $('quizFeedback').classList.remove('hidden');
+    $('quizFeedback').innerHTML='<b>'+(r.correct?'回答正确！':'再接再厉！')+'</b><br>正确答案：'+esc(r.correct_answer)+'<br>'+esc(r.explanation)+'<br><i>'+esc(r.example)+'</i>';
+    $('quizOptions').querySelectorAll('button').forEach(b=>b.disabled=true);
+    $('quizInputWrap').classList.add('hidden');$('quizStart').textContent='下一题';
+    await loadMistakes();
+  }catch(e){$('quizFeedback').classList.remove('hidden');$('quizFeedback').textContent=e.message}
+}
+async function loadMistakes(){
+  try{
+    const rows=await api('/api/v1/practice/mistakes');
+    $('mistakeList').innerHTML=rows.length?rows.map(w=>'<div style="padding:12px 0;border-bottom:1px solid #edf0f5"><b>'+esc(w.word)+'</b> <span class="muted">'+esc(w.phonetic||'')+'</span><div>'+esc(w.meaning)+'</div><small class="muted">答错 '+w.wrong_count+' 次</small></div>').join(''):'目前还没有错题，继续保持！';
+  }catch(e){$('mistakeList').textContent=e.message}
+}
+
 if(token)enterApp();
 </script></body></html>
