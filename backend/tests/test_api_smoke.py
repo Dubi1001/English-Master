@@ -19,6 +19,17 @@ def test_auth_vocabulary_practice_review_end_to_end():
             token = registration.json()["access_token"]
             headers = {"Authorization": f"Bearer {token}"}
 
+            login = await client.post("/api/v1/auth/login", json={
+                "email": email, "password": "SecureTest123!"
+            })
+            assert login.status_code == 200, login.text
+            login_token = login.json()["access_token"]
+            assert login_token
+            bad_login = await client.post("/api/v1/auth/login", json={
+                "email": email, "password": "WrongPassword123!"
+            })
+            assert bad_login.status_code == 401
+
             profile = await client.get("/api/v1/me", headers=headers)
             assert profile.status_code == 200
             assert profile.json()["email"] == email
