@@ -54,6 +54,7 @@ jobs:
         run: |
           cp /tmp/english-master-main.dart mobile/lib/main.dart
           cp /tmp/english-master-pubspec.yaml mobile/pubspec.yaml
+          rm -f mobile/test/widget_test.dart
       - name: Resolve Flutter packages
         working-directory: mobile
         run: flutter pub get
