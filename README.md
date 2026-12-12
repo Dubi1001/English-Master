@@ -14,6 +14,8 @@ The backend now serves a responsive Chinese/English web interface at `/`, alongs
 - Exam track selector: General English, CET-4, CET-6, IELTS and TOEFL
 - Vocabulary cards with reveal-and-self-assess flow
 - First spaced-review scheduling and progress summary
+- Meaning-choice and spelling practice endpoints
+- Persistent practice attempts, accuracy summary and mistake notebook
 - Optional local Ollama tutor API
 - PostgreSQL persistence through Docker Compose
 - Flutter Android starter client (mobile feature parity is not complete)
@@ -40,6 +42,10 @@ The API creates its required database tables at startup. PostgreSQL data persist
 - `GET /api/v1/vocabulary/due` (Bearer token)
 - `POST /api/v1/vocabulary/{id}/review` (Bearer token; JSON: `{"remembered":true}`)
 - `GET /api/v1/progress/summary` (Bearer token)
+- `GET /api/v1/practice/question?mode=meaning_choice&exam=CET4` (Bearer token)
+- `POST /api/v1/practice/answer` (Bearer token; JSON: `{"vocabulary_id":"v001","mode":"meaning_choice","answer":"实现；达到"}`)
+- `GET /api/v1/practice/mistakes` (Bearer token)
+- `GET /api/v1/practice/summary` (Bearer token)
 - `POST /api/v1/ai/tutor`
 
 ## Local AI
@@ -53,7 +59,7 @@ The `mobile/` directory contains the Flutter scaffold. The next mobile milestone
 ## Next development milestones
 
 1. Expand vocabulary into a structured, tagged curriculum with licensed/original learning content
-2. Add quiz types, listening audio, reading passages and mistake notebook
+2. Expand quiz types with listening audio, reading passages and richer mistake review
 3. Add daily plans, streaks, lesson progression and richer learning analytics
 4. Build Flutter login and full learning flow
 5. Add writing feedback, speaking practice, speech recognition and TTS
