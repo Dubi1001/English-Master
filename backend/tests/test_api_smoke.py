@@ -34,6 +34,14 @@ def test_auth_vocabulary_practice_review_end_to_end():
             assert profile.status_code == 200
             assert profile.json()["email"] == email
 
+            login_headers = {"Authorization": f"Bearer {login_token}"}
+            login_profile = await client.get("/api/v1/me", headers=login_headers)
+            assert login_profile.status_code == 200
+            unauthenticated_tutor = await client.post("/api/v1/ai/tutor", json={
+                "prompt": "Explain the present perfect tense", "level": "B1"
+            })
+            assert unauthenticated_tutor.status_code == 401
+
             exams = await client.get("/api/v1/exams")
             assert exams.status_code == 200 and len(exams.json()) >= 4
             words_response = await client.get("/api/v1/vocabulary?limit=100")
