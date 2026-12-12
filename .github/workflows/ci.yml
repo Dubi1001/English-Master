@@ -12,6 +12,23 @@ on:
 jobs:
   backend-check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: english_master_test
+          POSTGRES_USER: english_master
+          POSTGRES_PASSWORD: test-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U english_master -d english_master_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://english_master:test-password@localhost:5432/english_master_test
+      SECRET_KEY: ci-only-secret-key-not-for-production
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,7 +37,12 @@ jobs:
       - name: Install backend dependencies
         run: pip install -r backend/requirements.txt
       - name: Compile Python modules
-        run: python -m compileall -q backend/app
+        run: python -m compileall -q backend/app backend/tests
+      - name: Run API integration smoke test
+        working-directory: backend
+        run: pytest -q tests/test_api_smoke.py
+      - name: Build backend Docker image
+        run: docker build -t english-master-api:ci ./backend
       - name: Validate bundled JSON data
         run: |
           python - <<'PY'
