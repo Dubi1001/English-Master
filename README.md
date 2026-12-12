@@ -26,9 +26,13 @@ This is an MVP foundation, not yet a production-ready Duolingo replacement. The 
 ## Run locally
 
 1. Copy `.env.example` to `.env`.
-2. Set a strong unique `POSTGRES_PASSWORD` and `SECRET_KEY`.
-3. Run `docker compose up --build` from the repository root.
-4. Open `http://localhost:8000` for the learning interface or `http://localhost:8000/docs` for API testing.
+2. Replace `POSTGRES_PASSWORD` with a unique long password. Put the same password in `DATABASE_URL` (URL-encode special characters such as `@`, `/` and `:`).
+3. Generate a unique signing secret, for example with `python -c "import secrets; print(secrets.token_urlsafe(48))"`, and put it in `SECRET_KEY`. The API refuses to start with the example placeholder.
+4. Run `docker compose up --build -d` from the repository root.
+5. Check `docker compose ps` and `docker compose logs -f api`.
+6. Open `http://localhost:8000` for the learning interface or `http://localhost:8000/docs` for API testing.
+
+Do not expose port 8000 directly to the public internet; put the API behind an HTTPS reverse proxy and configure firewall rules before public deployment.
 
 The API creates its required database tables at startup. PostgreSQL data persists in a Docker volume. The first run requires Docker to download the base images and Python packages.
 
@@ -55,7 +59,17 @@ Install Ollama on the host, pull a suitable model, and configure `OLLAMA_BASE_UR
 
 ## Android
 
-The `mobile/` directory contains the Flutter Android client. It supports account login/register, exam-track selection, vocabulary review, meaning-choice and spelling practice, a mistake notebook, and synchronized progress. It stores the session token locally with SharedPreferences.\n\nBuild an APK from the `mobile/` directory after installing Flutter:\n\n```bash\nflutter create --platforms=android --org com.englishmaster --project-name english_master .\nflutter pub get\nflutter build apk --release --dart-define=API_BASE_URL=https://YOUR_API_DOMAIN\n```\n\nFor an Android emulator using a backend on the development computer, use `--dart-define=API_BASE_URL=http://10.0.2.2:8000`. A physical phone must use a backend address reachable from that phone. Use HTTPS for public deployment. GitHub Actions also builds an APK artifact when this branch is pushed.
+The `mobile/` directory contains the Flutter Android client. It supports account login/register, exam-track selection, vocabulary review, meaning-choice and spelling practice, a mistake notebook, and synchronized progress. It stores the session token locally with SharedPreferences.
+
+Build an APK from the `mobile/` directory after installing Flutter:
+
+```bash
+flutter create --platforms=android --org com.englishmaster --project-name english_master .
+flutter pub get
+flutter build apk --release --dart-define=API_BASE_URL=https://YOUR_API_DOMAIN
+```
+
+For an Android emulator using a backend on the development computer, use `--dart-define=API_BASE_URL=http://10.0.2.2:8000`. A physical phone must use a backend address reachable from that phone. Use HTTPS for public deployment. GitHub Actions also builds an APK artifact when this branch is pushed.
 
 ## Next development milestones
 
