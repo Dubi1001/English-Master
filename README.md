@@ -18,7 +18,8 @@ The backend now serves a responsive Chinese/English web interface at `/`, alongs
 - Persistent practice attempts, accuracy summary and mistake notebook
 - Optional local Ollama tutor API
 - PostgreSQL persistence through Docker Compose
-- Flutter Android starter client (mobile feature parity is not complete)
+- Flutter Android client with login/register, exam selection, vocabulary review, quizzes, mistake notebook and progress summary
+- GitHub Actions checks for backend syntax/data and Flutter analysis, and builds a downloadable release APK
 
 This is an MVP foundation, not yet a production-ready Duolingo replacement. The bundled vocabulary currently contains 37 curated starter entries across the five study tracks. This is still a small starter set, not a complete syllabus or official exam bank.
 
@@ -54,7 +55,7 @@ Install Ollama on the host, pull a suitable model, and configure `OLLAMA_BASE_UR
 
 ## Android
 
-The `mobile/` directory contains the Flutter scaffold. The next mobile milestone will add account login, vocabulary cards, quizzes and synchronized progress. Set `API_BASE_URL` to the reachable backend URL.
+The `mobile/` directory contains the Flutter Android client. It supports account login/register, exam-track selection, vocabulary review, meaning-choice and spelling practice, a mistake notebook, and synchronized progress. It stores the session token locally with SharedPreferences.\n\nBuild an APK from the `mobile/` directory after installing Flutter:\n\n```bash\nflutter create --platforms=android --org com.englishmaster --project-name english_master .\nflutter pub get\nflutter build apk --release --dart-define=API_BASE_URL=https://YOUR_API_DOMAIN\n```\n\nFor an Android emulator using a backend on the development computer, use `--dart-define=API_BASE_URL=http://10.0.2.2:8000`. A physical phone must use a backend address reachable from that phone. Use HTTPS for public deployment. GitHub Actions also builds an APK artifact when this branch is pushed.
 
 ## Next development milestones
 
