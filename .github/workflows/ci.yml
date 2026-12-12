@@ -49,22 +49,17 @@ jobs:
       - name: Build backend Docker image
         run: docker build -t english-master-api:ci ./backend
       - name: Run Docker Compose end-to-end smoke test
+        env:
+          POSTGRES_DB: english_master
+          POSTGRES_USER: english_master
+          POSTGRES_PASSWORD: ci-compose-test-password
+          DATABASE_URL: postgresql+asyncpg://english_master:ci-compose-test-password@db:5432/english_master
+          REDIS_URL: redis://redis:6379/0
+          SECRET_KEY: ci-compose-only-secret-not-for-production-0123456789
         run: |
           set -euo pipefail
-          cat > .env <<'EOF'
-          POSTGRES_DB=english_master
-          POSTGRES_USER=english_master
-          POSTGRES_PASSWORD=ci-compose-test-password
-          DATABASE_URL=postgresql+asyncpg://english_master:ci-compose-test-password@db:5432/english_master
-          REDIS_URL=redis://redis:6379/0
-          OLLAMA_BASE_URL=http://host.docker.internal:11434
-          OLLAMA_MODEL=qwen2.5:3b
-          SECRET_KEY=ci-compose-only-secret-not-for-production-0123456789
-          ACCESS_TOKEN_MINUTES=10080
-          EOF
           cleanup() {
             docker compose down -v
-            rm -f .env
           }
           trap cleanup EXIT
           docker compose up -d --build
