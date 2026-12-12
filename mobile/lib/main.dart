@@ -74,7 +74,7 @@ class _AuthPageState extends State<AuthPage>{
   bool registering=false,busy=false; String? error;
   @override void dispose(){email.dispose();password.dispose();name.dispose();super.dispose();}
   Future<void> submit() async {
-    setState(()=>{busy=true,error=null});
+    setState(() { busy=true; error=null; });
     try{
       final result=await widget.api.post(registering?'/api/v1/auth/register':'/api/v1/auth/login',
         registering?{'email':email.text.trim(),'password':password.text,'display_name':name.text.trim()}:{'email':email.text.trim(),'password':password.text});
@@ -182,7 +182,7 @@ class _VocabularyTabState extends State<VocabularyTab>{
     try{
       final r=await widget.api.post('/api/v1/vocabulary/'+w['id'].toString()+'/review',{'remembered':remembered});
       widget.onToast(remembered?'已记录复习！下次复习时间：'+r['next_review_at'].toString():'已安排明天重新复习。');
-      setState(()=>{index=(index+1)%words.length,revealed=false});widget.onReviewed();
+      setState(() { index=(index+1)%words.length; revealed=false; });widget.onReviewed();
     }catch(e){widget.onToast(e.toString());}
   }
   @override Widget build(BuildContext context){
@@ -219,7 +219,7 @@ class _PracticeTabState extends State<PracticeTab>{
   @override void didUpdateWidget(covariant PracticeTab old){super.didUpdateWidget(old);if(old.exam!=widget.exam)next();}
   @override void dispose(){input.dispose();super.dispose();}
   Future<void> next() async{
-    setState(()=>{busy=true,feedback=null});input.clear();
+    setState(() { busy=true; feedback=null; });input.clear();
     try{final suffix=widget.exam=='ALL'?'':'&exam='+widget.exam;question=Map<String,dynamic>.from(await widget.api.get('/api/v1/practice/question?mode='+mode+suffix));}
     catch(e){widget.onToast(e.toString());}
     if(mounted)setState(()=>busy=false);
