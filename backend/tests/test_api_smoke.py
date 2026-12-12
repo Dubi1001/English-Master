@@ -1,0 +1,96 @@
+import asyncio
+import uuid
+
+from httpx import ASGITransport, AsyncClient
+
+from app.db import engine, init_db
+from app.main import app
+
+
+def test_auth_vocabulary_practice_review_end_to_end():
+    async def scenario():
+        await init_db()
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            email = f"ci-{uuid.uuid4().hex[:12]}@example.com"
+            registration = await client.post("/api/v1/auth/register", json={
+                "email": email, "password": "SecureTest123!", "display_name": "CI Learner"
+            })
+            assert registration.status_code == 201, registration.text
+            token = registration.json()["access_token"]
+            headers = {"Authorization": f"Bearer {token}"}
+
+            login = await client.post("/api/v1/auth/login", json={
+                "email": email, "password": "SecureTest123!"
+            })
+            assert login.status_code == 200, login.text
+            login_token = login.json()["access_token"]
+            assert login_token
+            bad_login = await client.post("/api/v1/auth/login", json={
+                "email": email, "password": "WrongPassword123!"
+            })
+            assert bad_login.status_code == 401
+
+            profile = await client.get("/api/v1/me", headers=headers)
+            assert profile.status_code == 200
+            assert profile.json()["email"] == email
+
+            login_headers = {"Authorization": f"Bearer {login_token}"}
+            login_profile = await client.get("/api/v1/me", headers=login_headers)
+            assert login_profile.status_code == 200
+            unauthenticated_tutor = await client.post("/api/v1/ai/tutor", json={
+                "prompt": "Explain the present perfect tense", "level": "B1"
+            })
+            assert unauthenticated_tutor.status_code == 401
+
+            exams = await client.get("/api/v1/exams")
+            assert exams.status_code == 200 and len(exams.json()) >= 4
+            words_response = await client.get("/api/v1/vocabulary?limit=100")
+            assert words_response.status_code == 200
+            words = words_response.json()
+            assert len(words) >= 30
+            target = words[0]
+
+            question = await client.get("/api/v1/practice/question?mode=meaning_choice", headers=headers)
+            assert question.status_code == 200
+            q = question.json()
+            q_word = next(w for w in words if w["id"] == q["vocabulary_id"])
+            assert q_word["meaning"] in q["options"]
+            correct = await client.post("/api/v1/practice/answer", headers=headers, json={
+                "vocabulary_id": q["vocabulary_id"], "mode": "meaning_choice", "answer": q_word["meaning"]
+            })
+            assert correct.status_code == 200 and correct.json()["correct"] is True
+
+            spelling_q = await client.get("/api/v1/practice/question?mode=spelling", headers=headers)
+            assert spelling_q.status_code == 200
+            sq = spelling_q.json()
+            spelling_word = next(w for w in words if w["id"] == sq["vocabulary_id"])
+            spelling = await client.post("/api/v1/practice/answer", headers=headers, json={
+                "vocabulary_id": sq["vocabulary_id"], "mode": "spelling", "answer": spelling_word["word"]
+            })
+            assert spelling.status_code == 200 and spelling.json()["correct"] is True
+
+            wrong = await client.post("/api/v1/practice/answer", headers=headers, json={
+                "vocabulary_id": target["id"], "mode": "spelling", "answer": "definitely-not-the-word"
+            })
+            assert wrong.status_code == 200 and wrong.json()["correct"] is False
+            mistakes = await client.get("/api/v1/practice/mistakes", headers=headers)
+            assert mistakes.status_code == 200
+            assert any(item["id"] == target["id"] for item in mistakes.json())
+
+            practice_summary = await client.get("/api/v1/practice/summary", headers=headers)
+            assert practice_summary.status_code == 200
+            assert practice_summary.json()["total_attempts"] == 3
+            assert practice_summary.json()["correct_attempts"] == 2
+
+            reviewed = await client.post(f"/api/v1/vocabulary/{target['id']}/review",
+                                          headers=headers, json={"remembered": True})
+            assert reviewed.status_code == 200
+            progress = await client.get("/api/v1/progress/summary", headers=headers)
+            assert progress.status_code == 200
+            assert progress.json()["tracked_words"] == 1
+
+            invalid = await client.get("/api/v1/me", headers={"Authorization": "Bearer invalid"})
+            assert invalid.status_code == 401
+        await engine.dispose()
+
+    asyncio.run(scenario())

@@ -1,0 +1,158 @@
+name: English Master CI
+
+concurrency:
+  group: english-master-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches:
+      - main
+      - feature/phase-2-auth-vocabulary
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: english_master_test
+          POSTGRES_USER: english_master
+          POSTGRES_PASSWORD: test-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U english_master -d english_master_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+asyncpg://english_master:test-password@localhost:5432/english_master_test
+      SECRET_KEY: ci-only-secret-key-not-for-production
+      PYTHONPATH: ${{ github.workspace }}/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Compile Python modules
+        run: python -m compileall -q backend/app backend/tests
+      - name: Run API integration smoke test
+        working-directory: backend
+        run: pytest -q tests/test_api_smoke.py
+      - name: Build backend Docker image
+        run: docker build -t english-master-api:ci ./backend
+      - name: Run Docker Compose end-to-end smoke test
+        env:
+          POSTGRES_DB: english_master
+          POSTGRES_USER: english_master
+          POSTGRES_PASSWORD: ci-compose-test-password
+          DATABASE_URL: postgresql+asyncpg://english_master:ci-compose-test-password@db:5432/english_master
+          REDIS_URL: redis://redis:6379/0
+          SECRET_KEY: ci-compose-only-secret-not-for-production-0123456789
+        run: |
+          set -euo pipefail
+          cleanup() {
+            docker compose down -v
+          }
+          trap cleanup EXIT
+          docker compose up -d --build
+          ready=0
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://localhost:8000/health >/tmp/english-master-health.json; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            docker compose logs --no-color api db redis
+            exit 1
+          fi
+          curl -fsS http://localhost:8000/ > /tmp/english-master-web.html
+          grep -q "English Master" /tmp/english-master-web.html
+          python - <<'PY'
+          import json
+          import urllib.request
+          import uuid
+
+          base = "http://127.0.0.1:8000"
+          def request(path, payload=None, token=None):
+              body = None if payload is None else json.dumps(payload).encode()
+              headers = {"Content-Type": "application/json"}
+              if token:
+                  headers["Authorization"] = f"Bearer {token}"
+              req = urllib.request.Request(base + path, data=body, headers=headers)
+              with urllib.request.urlopen(req, timeout=10) as response:
+                  return response.status, json.loads(response.read().decode())
+
+          status, exams = request("/api/v1/exams")
+          assert status == 200 and len(exams) >= 4
+          email = f"compose-{uuid.uuid4().hex[:12]}@example.com"
+          status, registered = request("/api/v1/auth/register", {
+              "email": email, "password": "ComposeTest123!", "display_name": "Compose CI"
+          })
+          assert status == 201
+          status, logged_in = request("/api/v1/auth/login", {
+              "email": email, "password": "ComposeTest123!"
+          })
+          assert status == 200
+          status, profile = request("/api/v1/me", token=logged_in["access_token"])
+          assert status == 200 and profile["email"] == email
+          print("Docker Compose runtime smoke test passed: web, API, PostgreSQL, register, login and profile.")
+          PY
+      - name: Validate bundled JSON data
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path('backend/data').glob('*.json'):
+              json.loads(path.read_text(encoding='utf-8'))
+          words = json.loads(Path('backend/data/vocabulary.sample.json').read_text(encoding='utf-8'))
+          ids = [word['id'] for word in words]
+          assert len(ids) == len(set(ids)), 'duplicate vocabulary IDs'
+          assert len(words) >= 30, 'starter vocabulary unexpectedly small'
+          print(f'Validated {len(words)} vocabulary entries')
+          PY
+
+  android-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Preserve Flutter source files
+        run: |
+          cp mobile/lib/main.dart /tmp/english-master-main.dart
+          cp mobile/pubspec.yaml /tmp/english-master-pubspec.yaml
+      - name: Generate Android platform scaffolding
+        working-directory: mobile
+        run: flutter create --platforms=android --org com.englishmaster --project-name english_master .
+      - name: Restore Flutter source files
+        run: |
+          cp /tmp/english-master-main.dart mobile/lib/main.dart
+          cp /tmp/english-master-pubspec.yaml mobile/pubspec.yaml
+          rm -f mobile/test/widget_test.dart
+      - name: Resolve Flutter packages
+        working-directory: mobile
+        run: flutter pub get
+      - name: Analyze Flutter code
+        working-directory: mobile
+        run: flutter analyze
+      - name: Build release APK
+        working-directory: mobile
+        run: flutter build apk --release
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-master-android-apk
+          path: mobile/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

@@ -1,8 +1,546 @@
 [
-  {"id":"v001","word":"achieve","phonetic":"/əˈtʃiːv/","part_of_speech":"verb","meaning":"实现；达到","example":"She worked hard to achieve her goal.","exam_tags":["CET4","CET6","IELTS","TOEFL"],"level":"B1"},
-  {"id":"v002","word":"analyze","phonetic":"/ˈænəlaɪz/","part_of_speech":"verb","meaning":"分析","example":"Students analyze the results of the experiment.","exam_tags":["CET4","CET6","IELTS","TOEFL"],"level":"B2"},
-  {"id":"v003","word":"benefit","phonetic":"/ˈbenɪfɪt/","part_of_speech":"noun/verb","meaning":"益处；使受益","example":"Regular reading benefits language learners.","exam_tags":["CET4","CET6","IELTS","TOEFL"],"level":"B1"},
-  {"id":"v004","word":"contribute","phonetic":"/kənˈtrɪbjuːt/","part_of_speech":"verb","meaning":"贡献；促成","example":"Exercise can contribute to better health.","exam_tags":["CET6","IELTS","TOEFL"],"level":"B2"},
-  {"id":"v005","word":"evidence","phonetic":"/ˈevɪdəns/","part_of_speech":"noun","meaning":"证据；根据","example":"The report provides evidence for the theory.","exam_tags":["CET6","IELTS","TOEFL"],"level":"B2"},
-  {"id":"v006","word":"environment","phonetic":"/ɪnˈvaɪrənmənt/","part_of_speech":"noun","meaning":"环境","example":"Protecting the environment requires cooperation.","exam_tags":["CET4","CET6","IELTS","TOEFL"],"level":"B1"}
+  {
+    "id": "v001",
+    "word": "achieve",
+    "phonetic": "/əˈtʃiːv/",
+    "part_of_speech": "verb",
+    "meaning": "实现；达到",
+    "example": "She worked hard to achieve her goal.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v002",
+    "word": "analyze",
+    "phonetic": "/ˈænəlaɪz/",
+    "part_of_speech": "verb",
+    "meaning": "分析",
+    "example": "Students analyze the results of the experiment.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v003",
+    "word": "benefit",
+    "phonetic": "/ˈbenɪfɪt/",
+    "part_of_speech": "noun/verb",
+    "meaning": "益处；使受益",
+    "example": "Regular reading benefits language learners.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v004",
+    "word": "contribute",
+    "phonetic": "/kənˈtrɪbjuːt/",
+    "part_of_speech": "verb",
+    "meaning": "贡献；促成",
+    "example": "Exercise can contribute to better health.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v005",
+    "word": "evidence",
+    "phonetic": "/ˈevɪdəns/",
+    "part_of_speech": "noun",
+    "meaning": "证据；根据",
+    "example": "The report provides evidence for the theory.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v006",
+    "word": "environment",
+    "phonetic": "/ɪnˈvaɪrənmənt/",
+    "part_of_speech": "noun",
+    "meaning": "环境",
+    "example": "Protecting the environment requires cooperation.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v007",
+    "word": "abstract",
+    "phonetic": "/ˈæbstrækt/",
+    "part_of_speech": "adjective",
+    "meaning": "抽象的；难以理解的",
+    "example": "The course introduces abstract ideas through practical examples.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v008",
+    "word": "access",
+    "phonetic": "/ˈækses/",
+    "part_of_speech": "noun/verb",
+    "meaning": "机会；通道；使用权；获取",
+    "example": "All students have access to the online library.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v009",
+    "word": "accurate",
+    "phonetic": "/ˈækjərət/",
+    "part_of_speech": "adjective",
+    "meaning": "准确的；精确的",
+    "example": "Please make sure the information is accurate.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v010",
+    "word": "adapt",
+    "phonetic": "/əˈdæpt/",
+    "part_of_speech": "verb",
+    "meaning": "适应；改编",
+    "example": "It takes time to adapt to a new learning environment.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v011",
+    "word": "adequate",
+    "phonetic": "/ˈædɪkwət/",
+    "part_of_speech": "adjective",
+    "meaning": "足够的；适当的",
+    "example": "The project needs adequate time and funding.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v012",
+    "word": "approach",
+    "phonetic": "/əˈproʊtʃ/",
+    "part_of_speech": "noun/verb",
+    "meaning": "方法；途径；接近；处理",
+    "example": "We need a different approach to this problem.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v013",
+    "word": "assess",
+    "phonetic": "/əˈses/",
+    "part_of_speech": "verb",
+    "meaning": "评估；评价",
+    "example": "Teachers assess students through several tasks.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v014",
+    "word": "assume",
+    "phonetic": "/əˈsuːm/",
+    "part_of_speech": "verb",
+    "meaning": "假定；认为；承担",
+    "example": "Do not assume that every result will be the same.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v015",
+    "word": "available",
+    "phonetic": "/əˈveɪləbl/",
+    "part_of_speech": "adjective",
+    "meaning": "可获得的；有空的",
+    "example": "Further information is available on the course website.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v016",
+    "word": "challenge",
+    "phonetic": "/ˈtʃælɪndʒ/",
+    "part_of_speech": "noun/verb",
+    "meaning": "挑战；质疑",
+    "example": "Learning a language can be challenging but rewarding.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v017",
+    "word": "complex",
+    "phonetic": "/ˈkɑːmpleks/",
+    "part_of_speech": "adjective",
+    "meaning": "复杂的；综合的",
+    "example": "The article explains a complex social issue.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v018",
+    "word": "concept",
+    "phonetic": "/ˈkɑːnsept/",
+    "part_of_speech": "noun",
+    "meaning": "概念；观念",
+    "example": "The teacher explained the concept with a simple example.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v019",
+    "word": "consequence",
+    "phonetic": "/ˈkɑːnsəkwens/",
+    "part_of_speech": "noun",
+    "meaning": "结果；后果",
+    "example": "Every decision may have an unexpected consequence.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v020",
+    "word": "consume",
+    "phonetic": "/kənˈsuːm/",
+    "part_of_speech": "verb",
+    "meaning": "消耗；消费；吃喝",
+    "example": "Modern devices consume less energy than older models.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v021",
+    "word": "decline",
+    "phonetic": "/dɪˈklaɪn/",
+    "part_of_speech": "verb/noun",
+    "meaning": "下降；减少；拒绝",
+    "example": "The number of visitors began to decline.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v022",
+    "word": "derive",
+    "phonetic": "/dɪˈraɪv/",
+    "part_of_speech": "verb",
+    "meaning": "获得；源自；推导",
+    "example": "Many English words derive from Latin.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "v023",
+    "word": "distribute",
+    "phonetic": "/dɪˈstrɪbjuːt/",
+    "part_of_speech": "verb",
+    "meaning": "分发；分配；分布",
+    "example": "The organization distributes books to local schools.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v024",
+    "word": "economy",
+    "phonetic": "/ɪˈkɑːnəmi/",
+    "part_of_speech": "noun",
+    "meaning": "经济；节约",
+    "example": "A stable economy can create more job opportunities.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v025",
+    "word": "establish",
+    "phonetic": "/ɪˈstæblɪʃ/",
+    "part_of_speech": "verb",
+    "meaning": "建立；确立；证实",
+    "example": "The university plans to establish a research center.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v026",
+    "word": "factor",
+    "phonetic": "/ˈfæktər/",
+    "part_of_speech": "noun",
+    "meaning": "因素；要素",
+    "example": "Cost is an important factor when choosing a course.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v027",
+    "word": "function",
+    "phonetic": "/ˈfʌŋkʃən/",
+    "part_of_speech": "noun/verb",
+    "meaning": "功能；作用；运转",
+    "example": "The main function of this tool is to organize information.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v028",
+    "word": "indicate",
+    "phonetic": "/ˈɪndɪkeɪt/",
+    "part_of_speech": "verb",
+    "meaning": "表明；指出；暗示",
+    "example": "The results indicate a clear improvement.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v029",
+    "word": "individual",
+    "phonetic": "/ˌɪndɪˈvɪdʒuəl/",
+    "part_of_speech": "noun/adjective",
+    "meaning": "个人；个体；单独的",
+    "example": "Each individual learns at a different pace.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v030",
+    "word": "interpret",
+    "phonetic": "/ɪnˈtɜːrprət/",
+    "part_of_speech": "verb",
+    "meaning": "解释；理解；口译",
+    "example": "Readers may interpret the same passage differently.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v031",
+    "word": "maintain",
+    "phonetic": "/meɪnˈteɪn/",
+    "part_of_speech": "verb",
+    "meaning": "维持；保持；维修",
+    "example": "It is important to maintain a regular study routine.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v032",
+    "word": "method",
+    "phonetic": "/ˈmeθəd/",
+    "part_of_speech": "noun",
+    "meaning": "方法；方式",
+    "example": "This method helps learners remember new vocabulary.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v033",
+    "word": "occur",
+    "phonetic": "/əˈkɜːr/",
+    "part_of_speech": "verb",
+    "meaning": "发生；出现；存在",
+    "example": "The problem may occur when the system is offline.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v034",
+    "word": "participate",
+    "phonetic": "/pɑːrˈtɪsɪpeɪt/",
+    "part_of_speech": "verb",
+    "meaning": "参加；参与",
+    "example": "Students are encouraged to participate in discussions.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v035",
+    "word": "require",
+    "phonetic": "/rɪˈkwaɪər/",
+    "part_of_speech": "verb",
+    "meaning": "需要；要求",
+    "example": "The task will require careful planning.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v036",
+    "word": "significant",
+    "phonetic": "/sɪɡˈnɪfɪkənt/",
+    "part_of_speech": "adjective",
+    "meaning": "重要的；显著的",
+    "example": "The study found a significant difference between the groups.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v037",
+    "word": "vary",
+    "phonetic": "/ˈveri/",
+    "part_of_speech": "verb",
+    "meaning": "变化；不同；使多样化",
+    "example": "Prices vary depending on the season.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  }
 ]
