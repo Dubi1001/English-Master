@@ -1,5 +1,9 @@
 name: English Master CI
 
+concurrency:
+  group: english-master-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
