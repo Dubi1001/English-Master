@@ -20,7 +20,7 @@ The backend now serves a responsive Chinese/English web interface at `/`, alongs
 - PostgreSQL persistence through Docker Compose
 - Flutter Android starter client (mobile feature parity is not complete)
 
-This is an MVP foundation, not yet a production-ready Duolingo replacement. The bundled vocabulary currently contains only a handful of demonstration entries and is not an official exam bank.
+This is an MVP foundation, not yet a production-ready Duolingo replacement. The bundled vocabulary currently contains 37 curated starter entries across the five study tracks. This is still a small starter set, not a complete syllabus or official exam bank.
 
 ## Run locally
 
