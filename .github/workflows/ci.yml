@@ -29,6 +29,7 @@ jobs:
     env:
       DATABASE_URL: postgresql+asyncpg://english_master:test-password@localhost:5432/english_master_test
       SECRET_KEY: ci-only-secret-key-not-for-production
+      PYTHONPATH: backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
