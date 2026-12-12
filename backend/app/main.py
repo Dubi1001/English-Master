@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import httpx
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import text
@@ -102,3 +103,7 @@ async def tutor(p:Tutor):
             r.raise_for_status(); data=r.json()
         return {"provider":"ollama","model":settings.ollama_model,"answer":data.get("response","")}
     except (httpx.HTTPError,ValueError): raise HTTPException(503,"Local AI unavailable; check Ollama configuration.")
+
+@app.get("/", include_in_schema=False)
+async def web_home():
+    return FileResponse(Path(__file__).resolve().parent.parent / "web" / "index.html")
