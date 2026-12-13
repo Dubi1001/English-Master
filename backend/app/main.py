@@ -208,3 +208,68 @@ async def practice_summary(u=Depends(me_user), db: AsyncSession = Depends(get_se
     return {"total_attempts": total, "correct_attempts": correct,
             "accuracy": round(correct / total, 4) if total else 0,
             "words_with_mistakes": row["distinct_mistakes"] or 0}
+
+
+class LearningGoal(BaseModel):
+    daily_goal_minutes: int = Field(ge=5, le=240)
+
+
+@app.get("/api/v1/learning/today")
+async def learning_today(u=Depends(me_user), db: AsyncSession=Depends(get_session)):
+    preference = await db.execute(text(
+        "SELECT daily_goal_minutes FROM learning_preferences WHERE user_id=:u"
+    ), {"u": u["id"]})
+    pref = preference.mappings().first()
+    goal = pref["daily_goal_minutes"] if pref else 20
+    completed = await db.execute(text(
+        "SELECT COUNT(*) AS total FROM lesson_completions WHERE user_id=:u AND completed_at::date=CURRENT_DATE"
+    ), {"u": u["id"]})
+    due = await db.execute(text(
+        "SELECT COUNT(*) AS total FROM vocabulary_progress WHERE user_id=:u AND due_at<=NOW()"
+    ), {"u": u["id"]})
+    lesson_total = await db.execute(text(
+        "SELECT COUNT(*) AS total FROM lesson_completions WHERE user_id=:u"
+    ), {"u": u["id"]})
+    completed_today = completed.mappings().one()["total"]
+    due_words = due.mappings().one()["total"]
+    lessons_done = lesson_total.mappings().one()["total"]
+    tasks = []
+    if due_words:
+        tasks.append({"type": "vocabulary_review", "title": "复习到期词汇", "count": due_words, "estimated_minutes": min(10, max(3, due_words // 5))})
+    tasks.append({"type": "lesson", "title": "完成一个课程课时", "count": 1, "estimated_minutes": 10})
+    tasks.append({"type": "practice", "title": "完成专项练习", "count": 5, "estimated_minutes": 5})
+    return {
+        "date": datetime.now(timezone.utc).date().isoformat(),
+        "daily_goal_minutes": goal,
+        "completed_lessons_today": completed_today,
+        "total_lessons_completed": lessons_done,
+        "due_vocabulary_count": due_words,
+        "tasks": tasks
+    }
+
+
+@app.put("/api/v1/learning/goal")
+async def update_learning_goal(p: LearningGoal, u=Depends(me_user), db: AsyncSession=Depends(get_session)):
+    await db.execute(text(
+        """INSERT INTO learning_preferences(user_id,daily_goal_minutes,updated_at)
+        VALUES(:u,:g,NOW()) ON CONFLICT(user_id) DO UPDATE
+        SET daily_goal_minutes=EXCLUDED.daily_goal_minutes,updated_at=NOW()"""
+    ), {"u": u["id"], "g": p.daily_goal_minutes})
+    await db.commit()
+    return {"daily_goal_minutes": p.daily_goal_minutes}
+
+
+@app.post("/api/v1/lessons/{lesson_id}/complete")
+async def complete_lesson(lesson_id: str, u=Depends(me_user), db: AsyncSession=Depends(get_session)):
+    lesson = next((item for item in load("lessons.json") if item["id"] == lesson_id), None)
+    if lesson is None:
+        raise HTTPException(404, "Lesson not found")
+    result = await db.execute(text(
+        """INSERT INTO lesson_completions(user_id,lesson_id)
+        VALUES(:u,:lesson) ON CONFLICT(user_id,lesson_id) DO NOTHING"""
+    ), {"u": u["id"], "lesson": lesson_id})
+    await db.commit()
+    count = await db.execute(text(
+        "SELECT COUNT(*) AS total FROM lesson_completions WHERE user_id=:u"
+    ), {"u": u["id"]})
+    return {"lesson_id": lesson_id, "completed": True, "total_lessons_completed": count.mappings().one()["total"]}
