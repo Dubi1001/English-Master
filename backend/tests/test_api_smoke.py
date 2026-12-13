@@ -74,6 +74,17 @@ def test_auth_vocabulary_practice_review_end_to_end():
             assert today_after.json()["completed_lessons_today"] == 1
             missing_lesson = await client.post("/api/v1/lessons/not-a-real-lesson/complete", headers=headers)
             assert missing_lesson.status_code == 404
+
+            lesson_answer = await client.post("/api/v1/lessons/l001/answer", headers=headers,
+                                               json={"question_index": 0, "answer": "He has finished his homework."})
+            assert lesson_answer.status_code == 200 and lesson_answer.json()["correct"] is True
+            lesson_wrong = await client.post("/api/v1/lessons/l001/answer", headers=headers,
+                                              json={"question_index": 0, "answer": "He have finished his homework."})
+            assert lesson_wrong.status_code == 200 and lesson_wrong.json()["correct"] is False
+            lesson_stats = await client.get("/api/v1/lessons/progress/summary", headers=headers)
+            assert lesson_stats.status_code == 200
+            assert lesson_stats.json()["attempts"] == 2
+            assert lesson_stats.json()["correct"] == 1
             words_response = await client.get("/api/v1/vocabulary?limit=100")
             assert words_response.status_code == 200
             words = words_response.json()
