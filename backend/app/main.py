@@ -30,7 +30,7 @@ async def courses(exam: str | None = None):
 
 @app.get("/api/v1/vocabulary")
 async def vocabulary(exam: str | None = None, q: str | None = None, limit: int = 50):
-    items = load_json("vocabulary.sample.json")
+    items = load_json("vocabulary.json")
     if exam:
         items = [item for item in items if exam.upper() in item.get("exam_tags", [])]
     if q:
