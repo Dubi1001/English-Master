@@ -19,7 +19,7 @@ void main() {
   testWidgets('Vocabulary quiz shows exam selection before starting', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: VocabularyQuizPage()));
     await tester.pump();
-    expect(find.text('词义闯关'), findsOneWidget);
+    expect(find.text('词义闯关'), findsNWidgets(2));
     expect(find.text('开始 10 题挑战'), findsOneWidget);
     expect(find.text('英语四级'), findsOneWidget);
   });
