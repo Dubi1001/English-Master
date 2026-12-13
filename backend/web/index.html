@@ -119,7 +119,7 @@ function openLesson(id){
    return "<div class='panel'><h3>练习 "+(i+1)+"</h3><p>"+esc(q.prompt)+"</p>"+options+input+"<button class='lesson-answer' data-index='"+i+"' data-id='"+esc(id)+"'>提交答案</button><div id='lesson-feedback-"+i+"' class='muted' style='margin-top:10px'></div></div>";
   }).join("");
  }else{
-  quiz="<div class='panel'><h3>学习任务</h3><textarea id='lesson-writing' rows='6' style='width:100%;padding:12px;border:1px solid #dce1ed;border-radius:10px' placeholder='在这里完成写作或翻译练习…'></textarea><p class='muted'>这类开放式任务暂不自动评分。完成后可自行检查参考内容并记录完成。</p><button id='lesson-self-complete' data-id='"+esc(id)+"'>我已完成</button></div>";
+  quiz="<div class='panel'><h3>学习任务</h3><textarea id='lesson-writing' rows='6' style='width:100%;padding:12px;border:1px solid #dce1ed;border-radius:10px' placeholder='在这里完成写作、翻译或口语练习…'></textarea><p class='muted'>可先提交给本地 AI 英语老师获取修改建议，再记录完成情况。</p><button type='button' class='secondary' id='lesson-ai-review'>AI 老师点评</button><div id='lesson-ai-feedback' class='example hidden' style='margin-top:12px;white-space:pre-wrap'></div><button id='lesson-self-complete' data-id='"+esc(id)+"'>我已完成</button></div>";
  }
  detail.innerHTML="<div class='row' style='justify-content:space-between'><h3>"+esc(lesson.title)+"</h3><button class='secondary' id='close-lesson'>收起</button></div>"+body+quiz;
  $("close-lesson").addEventListener("click",()=>detail.classList.add("hidden"));
@@ -127,7 +127,14 @@ function openLesson(id){
  detail.querySelectorAll(".lesson-stop").forEach(button=>button.addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel()}));
  detail.querySelectorAll(".lesson-answer").forEach(button=>button.addEventListener("click",()=>submitLessonAnswer(button.dataset.id,Number(button.dataset.index))));
  const selfComplete=$("lesson-self-complete");if(selfComplete)selfComplete.addEventListener("click",()=>completeLesson(selfComplete.dataset.id));
+ const aiReview=$("lesson-ai-review");if(aiReview)aiReview.addEventListener("click",()=>reviewLessonWithAI(lesson));
  detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function reviewLessonWithAI(lesson){
+ const answer=$("lesson-writing").value.trim(),feedback=$("lesson-ai-feedback"),button=$("lesson-ai-review");
+ if(!answer){feedback.classList.remove("hidden");feedback.textContent="请先写下你的答案，再提交给 AI 老师。";return}
+ button.disabled=true;button.textContent="AI 老师正在分析…";feedback.classList.remove("hidden");feedback.textContent="正在连接本地 AI，请稍候…";
+ try{const result=await api("/api/v1/ai/tutor",{method:"POST",body:JSON.stringify({level:"B1",prompt:"请点评学生对以下英语学习任务的回答。请用中文解释，指出语法、词汇、表达和逻辑问题，给出修改后的自然英文版本，并提供2条可执行建议。\n任务："+lesson.title+"\n任务说明："+(lesson.content?.instruction||lesson.content?.focus||"完成课程练习")+"\n学生答案：\n"+answer})});feedback.textContent=result.answer||"AI 暂时没有返回点评。"}catch(e){feedback.textContent="AI 点评暂不可用："+e.message+"。请确认服务器已配置并启动 Ollama。"}finally{button.disabled=false;button.textContent="AI 老师点评"}
 }
 async function submitLessonAnswer(id,index){
  const lesson=lessonCache.find(item=>item.id===id),q=lesson.questions[index];let answer="";
