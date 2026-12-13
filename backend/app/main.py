@@ -31,7 +31,7 @@ async def courses(exam: str | None = None):
 
 @app.get("/api/v1/vocabulary")
 async def vocabulary(exam: str | None = None, q: str | None = None, limit: int = 50, shuffle: bool = False):
-    items = load_json("vocabulary.json")
+    items = load_json("cet_vocabulary.json")
     if exam:
         items = [item for item in items if exam.upper() in item.get("exam_tags", [])]
     if q:
@@ -44,6 +44,52 @@ async def vocabulary(exam: str | None = None, q: str | None = None, limit: int =
 class TutorRequest(BaseModel):
     prompt: str = Field(min_length=1, max_length=4000)
     level: str = "B1"
+
+class VocabularyContextRequest(BaseModel):
+    word: str = Field(min_length=1, max_length=100)
+    meaning: str = Field(min_length=1, max_length=300)
+    level: str = Field(default="B1", max_length=10)
+
+
+@app.post("/api/v1/ai/vocabulary-context")
+async def vocabulary_context(request: VocabularyContextRequest):
+    prompt = (
+        "Create one original, natural English learning example sentence for the target vocabulary. "
+        "The sentence must use the exact target word form, make its supplied meaning clear from context, "
+        "and be appropriate for a Chinese university student at CEFR level " + request.level + ". "
+        "Do not quote a textbook, exam paper, website, or existing example. "
+        "Return JSON only with exactly two string fields: sentence and translation. "
+        "The translation must be natural simplified Chinese. "
+        f"Target word: {request.word}\\nTarget meaning: {request.meaning}"
+    )
+    url = settings.ollama_base_url.rstrip("/") + "/api/generate"
+    try:
+        async with httpx.AsyncClient(timeout=120) as client:
+            response = await client.post(url, json={
+                "model": settings.ollama_model,
+                "prompt": prompt,
+                "format": "json",
+                "stream": False,
+            })
+            response.raise_for_status()
+            data = response.json()
+        generated = json.loads(data.get("response", "{}"))
+        sentence = str(generated.get("sentence", "")).strip()
+        translation = str(generated.get("translation", "")).strip()
+        if (not sentence or not translation or
+                request.word.casefold() not in sentence.casefold()):
+            raise ValueError("Generated context did not meet the requested format.")
+        return {
+            "provider": "ollama",
+            "word": request.word,
+            "sentence": sentence,
+            "translation": translation,
+        }
+    except (httpx.HTTPError, ValueError, TypeError, json.JSONDecodeError):
+        raise HTTPException(
+            status_code=503,
+            detail="本地 AI 暂时无法生成语境例句，请检查 Ollama 和模型配置后重试。",
+        )
 
 @app.post("/api/v1/ai/tutor")
 async def tutor(request: TutorRequest):
