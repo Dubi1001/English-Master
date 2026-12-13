@@ -20,3 +20,8 @@ Bilibili learning references (videos/courses are not copied into this repository
 - CET-6 vocabulary learned through 300 contextual sentences: https://www.bilibili.com/video/BV1CT4y1z7GP/
 
 The Bilibili courses may contain creator-owned or paid materials. They are linked as learning references only; no paid course content, video transcript, or creator's downloadable materials are redistributed here.
+
+
+## Coverage note
+
+The NEEA-hosted syllabus PDF describes 5,418 headwords. This upstream dataset contains 5,278 entries, so it is not treated as a verified complete copy of the official list. The app labels its current content as a syllabus-based learning corpus; remaining entries and future syllabus changes still need reconciliation.
