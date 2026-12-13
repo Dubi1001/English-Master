@@ -103,3 +103,7 @@ The app stores its SQLite database in the operating system's application-support
 ## Content and licensing
 
 Use original, public-domain, openly licensed or properly licensed learning material. Do not redistribute copyrighted test papers without permission. No project-wide license has been selected yet.
+
+## Third-party vocabulary data
+
+The bundled CET-4/CET-6 vocabulary dataset is adapted from [KyleBing/english-vocabulary](https://github.com/KyleBing/english-vocabulary) under the BSD 3-Clause License. Attribution and license details are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The source lists contain 7,508 CET-4 entries and 5,651 CET-6 entries before deduplication. English Master merges shared headwords and preserves both exam tags.
