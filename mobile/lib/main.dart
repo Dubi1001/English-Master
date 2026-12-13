@@ -105,6 +105,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
     if (words.isEmpty || contextLoading) return;
     final current = words[index] as Map<String, dynamic>;
     final word = current['word'].toString();
+    final cacheKey = '$word|${current['meaning']}';
     setState(() => contextLoading = true);
     try {
       final response = await http.post(
@@ -124,7 +125,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
         'sentence': data['sentence'].toString(),
         'translation': data['translation'].toString(),
       };
-      contextCache[word] = context;
+      contextCache[cacheKey] = context;
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('vocabulary_context_cache', jsonEncode(contextCache));
       if (!mounted) return;
@@ -499,9 +500,10 @@ class _VocabularyPageState extends State<VocabularyPage> {
                               Padding(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 24, vertical: 34),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
                                     Container(
                                       padding: const EdgeInsets.symmetric(
                                         horizontal: 14, vertical: 7),
@@ -579,7 +581,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                             height: 1.45, color: Color(0xFF8D7770))),
                                       ),
                                     const SizedBox(height: 8),
-                                    if (contextCache[current['word']] != null) ...[
+                                    if (contextCache['${current['word']}|${current['meaning']}'] != null) ...[
                                       Container(
                                         width: double.infinity,
                                         padding: const EdgeInsets.all(12),
@@ -600,7 +602,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                                   visualDensity: VisualDensity.compact,
                                                   tooltip: '朗读语境例句',
                                                   onPressed: () => _speakContext(
-                                                    contextCache[current['word']]!['sentence']!),
+                                                    contextCache['${current['word']}|${current['meaning']}']!['sentence']!),
                                                   icon: const Icon(Icons.volume_up_rounded, size: 20),
                                                 ),
                                               ],
@@ -609,7 +611,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                               style: const TextStyle(fontSize: 14,
                                                 height: 1.45, color: Color(0xFF506B55))),
                                             const SizedBox(height: 4),
-                                            Text(contextCache[current['word']]!['translation']!,
+                                            Text(contextCache['${current['word']}|${current['meaning']}']!['translation']!,
                                               style: const TextStyle(fontSize: 12,
                                                 color: Color(0xFF829783))),
                                           ],
@@ -632,10 +634,8 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                       style: TextStyle(fontSize: 12,
                                         color: Color(0xFFCC9B8E)),
                                     ),
-                                    const Text('👉 向右滑动，认识下一个单词',
-                                      style: TextStyle(fontSize: 13,
-                                        color: Color(0xFFCC9B8E))),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],
