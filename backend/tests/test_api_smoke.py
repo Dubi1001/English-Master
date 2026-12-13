@@ -54,6 +54,26 @@ def test_auth_vocabulary_practice_review_end_to_end():
             reading_lessons = await client.get("/api/v1/lessons?skill=reading")
             assert reading_lessons.status_code == 200
             assert all(item["skill"] == "reading" for item in reading_lessons.json())
+
+            today = await client.get("/api/v1/learning/today", headers=headers)
+            assert today.status_code == 200
+            assert today.json()["daily_goal_minutes"] == 20
+            goal = await client.put("/api/v1/learning/goal", headers=headers, json={"daily_goal_minutes": 30})
+            assert goal.status_code == 200 and goal.json()["daily_goal_minutes"] == 30
+            invalid_goal = await client.put("/api/v1/learning/goal", headers=headers, json={"daily_goal_minutes": 3})
+            assert invalid_goal.status_code == 422
+            completed_lesson = await client.post("/api/v1/lessons/l001/complete", headers=headers)
+            assert completed_lesson.status_code == 200
+            assert completed_lesson.json()["total_lessons_completed"] == 1
+            repeated_lesson = await client.post("/api/v1/lessons/l001/complete", headers=headers)
+            assert repeated_lesson.status_code == 200
+            assert repeated_lesson.json()["total_lessons_completed"] == 1
+            today_after = await client.get("/api/v1/learning/today", headers=headers)
+            assert today_after.status_code == 200
+            assert today_after.json()["daily_goal_minutes"] == 30
+            assert today_after.json()["completed_lessons_today"] == 1
+            missing_lesson = await client.post("/api/v1/lessons/not-a-real-lesson/complete", headers=headers)
+            assert missing_lesson.status_code == 404
             words_response = await client.get("/api/v1/vocabulary?limit=100")
             assert words_response.status_code == 200
             words = words_response.json()
