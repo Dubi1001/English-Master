@@ -63,7 +63,7 @@ class _SpellingPracticePageState extends State<SpellingPracticePage> {
         '$_spellingApiBaseUrl/api/v1/vocabulary?limit=200&exam=$exam',
       ));
       if (response.statusCode != 200) {
-        throw Exception('学习服务返回 \${response.statusCode}');
+        throw Exception('学习服务返回 ${response.statusCode}');
       }
       final fetched = (jsonDecode(response.body) as List)
           .map((item) => Map<String, dynamic>.from(item))
@@ -216,7 +216,7 @@ class _SpellingPracticePageState extends State<SpellingPracticePage> {
           children: [
             LinearProgressIndicator(value: (index + 1) / words.length),
             const SizedBox(height: 18),
-            Text('第 \${index + 1} / \${words.length} 题    得分：$score',
+            Text('第 ${index + 1} / ${words.length} 题    得分：$score',
                 style: const TextStyle(color: Colors.black54)),
             const Spacer(),
             const Text('听一听，这个单词怎么拼？',
@@ -266,7 +266,7 @@ class _SpellingPracticePageState extends State<SpellingPracticePage> {
                       _normalise(answerController.text) ==
                               _normalise(current['word'].toString())
                           ? '拼写正确！太棒啦 ✨'
-                          : '正确拼写：\${current['word']}',
+                          : '正确拼写：${current['word']}',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                           fontSize: 18, fontWeight: FontWeight.w800),
@@ -305,11 +305,11 @@ class _SpellingPracticePageState extends State<SpellingPracticePage> {
               const Text('听写完成！',
                   style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
               const SizedBox(height: 12),
-              Text('$score / \${words.length}',
+              Text('$score / ${words.length}',
                   style: const TextStyle(
                       fontSize: 42, fontWeight: FontWeight.w800)),
               Text('历史最佳：$bestScore / 10'),
-              Text('本轮错词：\${wrongIds.length} 个，已保存本考试错词记录。'),
+              Text('本轮错词：${wrongIds.length} 个，已保存本考试错词记录。'),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
