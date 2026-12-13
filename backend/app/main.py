@@ -6,8 +6,8 @@ from pydantic import BaseModel, Field
 from .config import settings
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-app = FastAPI(title="English Master API", version="0.1.0",
-              description="Learning API foundation for general English, CET-4/6, IELTS and TOEFL.")
+app = FastAPI(title="English Master API", version="0.2.0",
+              description="English learning API with local AI conversation.")
 
 def load_json(name: str):
     with (DATA_DIR / name).open(encoding="utf-8") as f:
@@ -44,17 +44,56 @@ class TutorRequest(BaseModel):
 
 @app.post("/api/v1/ai/tutor")
 async def tutor(request: TutorRequest):
+    prompt = f"You are a patient English tutor. Student level: {request.level}. Explain clearly and correct mistakes.\\n\\n{request.prompt}"
+    return await _ollama_generate(prompt)
+
+class ChatMessage(BaseModel):
+    role: str = Field(pattern="^(user|assistant)$")
+    content: str = Field(min_length=1, max_length=4000)
+
+class ChatRequest(BaseModel):
+    messages: list[ChatMessage] = Field(min_length=1, max_length=30)
+    level: str = "B1"
+
+async def _ollama_generate(prompt: str):
     url = settings.ollama_base_url.rstrip("/") + "/api/generate"
-    payload = {
-        "model": settings.ollama_model,
-        "prompt": f"You are a patient English tutor. Student level: {request.level}. Explain clearly and correct mistakes.\n\n{request.prompt}",
-        "stream": False,
-    }
     try:
-        async with httpx.AsyncClient(timeout=90) as client:
-            response = await client.post(url, json=payload)
+        async with httpx.AsyncClient(timeout=120) as client:
+            response = await client.post(url, json={
+                "model": settings.ollama_model, "prompt": prompt, "stream": False
+            })
             response.raise_for_status()
             data = response.json()
-        return {"provider": "ollama", "model": settings.ollama_model, "answer": data.get("response", "")}
+        return {"provider": "ollama", "model": settings.ollama_model,
+                "answer": data.get("response", "")}
     except (httpx.HTTPError, ValueError):
         raise HTTPException(status_code=503, detail="Local AI is unavailable. Start Ollama and check OLLAMA_BASE_URL / OLLAMA_MODEL.")
+
+@app.post("/api/v1/ai/chat")
+async def chat(request: ChatRequest):
+    system = (
+        "You are a warm, encouraging British-English conversation partner and "
+        "patient English tutor. Use natural, clear British English (modern standard "
+        "southern British pronunciation is the target for spoken output, but do not "
+        "claim to be any fictional character or imitate an actor). "
+        f"The learner's level is {request.level}. Keep replies concise and friendly. "
+        "When the learner makes an English mistake, first respond naturally, then "
+        "give a gentle correction and a short explanation. If they write Chinese, "
+        "you may explain in Chinese while encouraging them to practise English."
+    )
+    messages = [{"role": "system", "content": system}]
+    messages.extend([m.model_dump() for m in request.messages])
+    url = settings.ollama_base_url.rstrip("/") + "/api/chat"
+    try:
+        async with httpx.AsyncClient(timeout=120) as client:
+            response = await client.post(url, json={
+                "model": settings.ollama_model,
+                "messages": messages,
+                "stream": False,
+            })
+            response.raise_for_status()
+            data = response.json()
+        answer = data.get("message", {}).get("content", "")
+        return {"provider": "ollama", "model": settings.ollama_model, "answer": answer}
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(status_code=503, detail="本地 AI 暂时不可用，请启动 Ollama 并检查模型配置。")
