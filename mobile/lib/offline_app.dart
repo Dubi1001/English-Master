@@ -43,7 +43,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
 }
 class PracticePage extends StatefulWidget {const PracticePage({super.key,required this.exam});final String exam;@override State<PracticePage> createState()=>_PracticePageState();}
 class _PracticePageState extends State<PracticePage>{
- Map<String,Object?>? word;List<String> options=[];String mode='meaning',?feedback;final input=TextEditingController();
+ Map<String,Object?>? word;List<String> options=[];String mode='meaning'; String? feedback;final input=TextEditingController();
  @override void initState(){super.initState();next();}
  @override void didUpdateWidget(covariant PracticePage old){super.didUpdateWidget(old);if(old.exam!=widget.exam)next();}
  Future<void> next() async {input.clear();feedback=null;word=await LocalDatabase.instance.randomWord(exam:widget.exam);if(word!=null&&mode=='meaning'){final all=await LocalDatabase.instance.vocabulary(exam:widget.exam);options=all.where((x)=>x['id']!=word!['id']).toList()..shuffle();options=[word!['meaning'].toString(),...options.take(3).map((x)=>x['meaning'].toString())]..shuffle();}if(mounted)setState((){});}
