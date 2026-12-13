@@ -511,7 +511,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                         color: const Color(0xFFFFF0E9),
                                         borderRadius: BorderRadius.circular(18)),
                                       child: Text(
-                                        (current!['part_of_speech'] ?? 'word').toString(),
+                                        (current!['category'] ?? current['part_of_speech'] ?? 'word').toString(),
                                         style: const TextStyle(
                                           color: Color(0xFFD58A78),
                                           fontWeight: FontWeight.w700)),
