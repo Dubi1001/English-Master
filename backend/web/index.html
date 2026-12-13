@@ -21,7 +21,7 @@
 <div class="panel"><div class="row" style="justify-content:space-between"><h2>错题本</h2><button class="secondary" onclick="loadMistakes()">刷新错题</button></div><div id="mistakeList" class="muted">完成练习后，答错的词会显示在这里。</div></div>
 </section>
 <section id="tab-progress" class="hidden"><div class="panel"><h2>学习数据</h2><div class="stats"><div class="stat">词汇跟踪<strong id="pTracked">0</strong></div><div class="stat">待复习<strong id="pDue">0</strong></div><div class="stat">记忆成功<strong id="pRemembered">0</strong></div></div><button onclick="refreshProgress()">刷新数据</button></div></section>
-<section id="tab-lessons" class="hidden"><div class="panel"><div class="row" style="justify-content:space-between"><h2>今日学习计划</h2><div class="row"><label class="muted">每日目标（分钟）</label><input id="dailyGoal" type="number" min="5" max="240" value="20" style="width:86px"><button class="secondary" onclick="saveGoal()">保存</button></div></div><div id="todayPlan" class="muted">正在加载计划…</div></div><div class="panel"><div class="row" style="justify-content:space-between"><h2>课程课时</h2><select id="lessonFilter" onchange="loadLessons()"><option value="ALL">全部课程</option><option value="CET4">CET-4</option><option value="CET6">CET-6</option><option value="IELTS">IELTS</option><option value="TOEFL">TOEFL</option></select></div><div id="lessonList">正在加载课程…</div></div></section></main></div><div class="footer">English Master · 学习内容持续建设中。当前词库为演示数据，并非官方真题。</div></div>
+<section id="tab-lessons" class="hidden"><div class="panel"><div class="row" style="justify-content:space-between"><h2>今日学习计划</h2><div class="row"><label class="muted">每日目标（分钟）</label><input id="dailyGoal" type="number" min="5" max="240" value="20" style="width:86px"><button class="secondary" onclick="saveGoal()">保存</button></div></div><div id="todayPlan" class="muted">正在加载计划…</div></div><div class="panel"><div class="row" style="justify-content:space-between"><h2>课程课时</h2><select id="lessonFilter" onchange="loadLessons()"><option value="ALL">全部课程</option><option value="CET4">CET-4</option><option value="CET6">CET-6</option><option value="IELTS">IELTS</option><option value="TOEFL">TOEFL</option></select></div><div id="lessonList">正在加载课程…</div><div id="lessonDetail" class="hidden" style="margin-top:18px"></div></div></section></main></div><div class="footer">English Master · 学习内容持续建设中。当前词库为演示数据，并非官方真题。</div></div>
 <script>
 let token=localStorage.getItem('em_token')||'',user=null,registerMode=false,exam='ALL',words=[],index=0,revealed=false;
 const $=id=>document.getElementById(id);
@@ -39,7 +39,7 @@ function reveal(){revealed=true;renderWord()}
 async function review(remembered){if(!words.length)return;if(!revealed){$('wordMsg').textContent='请先显示释义，再判断是否记住。';return}const w=words[index%words.length];try{const r=await api('/api/v1/vocabulary/'+encodeURIComponent(w.id)+'/review',{method:'POST',body:JSON.stringify({remembered})});$('wordMsg').textContent=remembered?'太好了！下次复习：'+new Date(r.next_review_at).toLocaleDateString():'没关系，已安排明天重新复习。';index=(index+1)%words.length;revealed=false;renderWord();await refreshProgress()}catch(e){$('wordMsg').textContent=e.message}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-let currentQuestion=null;
+let currentQuestion=null, lessonCache=[];
 async function nextQuestion(){
   $('quizFeedback').classList.add('hidden');$('quizOptions').innerHTML='';$('quizInputWrap').classList.add('hidden');
   const mode=$('practiceMode').value, f=$('wordFilter').value;
@@ -88,11 +88,49 @@ async function saveGoal(){
 async function loadLessons(){
  const filter=$("lessonFilter").value;
  try{
-  const rows=await api("/api/v1/lessons"+(filter!=="ALL"?"?exam="+filter:""));
-  $("lessonList").innerHTML=rows.map(item=>"<div class='example' style='margin:10px 0'><div class='row' style='justify-content:space-between'><div><b>"+esc(item.title)+"</b><div class='muted'>"+esc(item.level)+" · "+esc(item.skill)+" · "+esc((item.exam_tags||[]).join(", "))+"</div></div><button class='lesson-complete' data-lesson='"+esc(item.id)+"'>标记完成</button></div><p>"+esc(item.content?.explanation||item.content?.instruction||item.content?.focus||"原创课程练习")+"</p></div>").join("");
-  $("lessonList").querySelectorAll(".lesson-complete").forEach(button=>button.addEventListener("click",()=>completeLesson(button.dataset.lesson)));
+  lessonCache=await api("/api/v1/lessons"+(filter!=="ALL"?"?exam="+filter:""));
+  $("lessonList").innerHTML=lessonCache.map(item=>"<div class='example' style='margin:10px 0'><div class='row' style='justify-content:space-between'><div><b>"+esc(item.title)+"</b><div class='muted'>"+esc(item.level)+" · "+esc(item.skill)+" · "+esc((item.exam_tags||[]).join(", "))+"</div></div><button class='lesson-open' data-lesson='"+esc(item.id)+"'>开始学习</button></div><p>"+esc(item.content?.explanation||item.content?.instruction||item.content?.focus||"原创课程练习")+"</p></div>").join("");
+  $("lessonList").querySelectorAll(".lesson-open").forEach(button=>button.addEventListener("click",()=>openLesson(button.dataset.lesson)));
  }catch(e){$("lessonList").textContent=e.message}
 }
+
+function openLesson(id){
+ const lesson=lessonCache.find(item=>item.id===id);if(!lesson)return;
+ const c=lesson.content||{}, detail=$("lessonDetail");detail.classList.remove("hidden");
+ let body="";
+ ["passage","transcript","sentence","instruction","explanation","focus","translation","sample"].forEach(key=>{
+  if(c[key])body+="<div class='example' style='margin:10px 0'><b>"+esc(key==="passage"?"阅读材料":key==="transcript"?"听力文本":key==="sentence"?"练习句子":key==="instruction"?"学习任务":key==="explanation"?"知识讲解":key==="focus"?"学习重点":key==="translation"?"参考翻译":"参考范文")+"</b><p>"+esc(c[key])+"</p></div>";
+ });
+ if(c.examples)body+=c.examples.map(ex=>"<div class='example'><b>"+esc(ex.sentence)+"</b><p>"+esc(ex.translation)+"</p></div>").join("");
+ if(c.structure)body+="<div class='example'><b>写作结构建议</b><ol>"+c.structure.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol></div>";
+ let quiz="";
+ if(lesson.questions&&lesson.questions.length){
+  quiz=lesson.questions.map((q,i)=>{
+   const options=(q.options||[]).map(option=>"<label style='display:block;padding:8px'><input type='radio' name='lesson-q-"+i+"' value='"+esc(option)+"'> "+esc(option)+"</label>").join("");
+   const input=q.options?"":("<input id='lesson-answer-"+i+"' placeholder='输入你的答案' style='width:100%;padding:12px;border:1px solid #dce1ed;border-radius:10px'>");
+   return "<div class='panel'><h3>练习 "+(i+1)+"</h3><p>"+esc(q.prompt)+"</p>"+options+input+"<button class='lesson-answer' data-index='"+i+"' data-id='"+esc(id)+"'>提交答案</button><div id='lesson-feedback-"+i+"' class='muted' style='margin-top:10px'></div></div>";
+  }).join("");
+ }else{
+  quiz="<div class='panel'><h3>学习任务</h3><textarea id='lesson-writing' rows='6' style='width:100%;padding:12px;border:1px solid #dce1ed;border-radius:10px' placeholder='在这里完成写作或翻译练习…'></textarea><p class='muted'>这类开放式任务暂不自动评分。完成后可自行检查参考内容并记录完成。</p><button id='lesson-self-complete' data-id='"+esc(id)+"'>我已完成</button></div>";
+ }
+ detail.innerHTML="<div class='row' style='justify-content:space-between'><h3>"+esc(lesson.title)+"</h3><button class='secondary' id='close-lesson'>收起</button></div>"+body+quiz;
+ $("close-lesson").addEventListener("click",()=>detail.classList.add("hidden"));
+ detail.querySelectorAll(".lesson-answer").forEach(button=>button.addEventListener("click",()=>submitLessonAnswer(button.dataset.id,Number(button.dataset.index))));
+ const selfComplete=$("lesson-self-complete");if(selfComplete)selfComplete.addEventListener("click",()=>completeLesson(selfComplete.dataset.id));
+ detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function submitLessonAnswer(id,index){
+ const lesson=lessonCache.find(item=>item.id===id),q=lesson.questions[index];let answer="";
+ if(q.options){const selected=document.querySelector("input[name='lesson-q-"+index+"']:checked");if(!selected){$("lesson-feedback-"+index).textContent="请先选择一个答案。";return}answer=selected.value}
+ else answer=$("lesson-answer-"+index).value.trim();
+ if(!answer){$("lesson-feedback-"+index).textContent="请先填写答案。";return}
+ try{
+  const r=await api("/api/v1/lessons/"+encodeURIComponent(id)+"/answer",{method:"POST",body:JSON.stringify({question_index:index,answer})});
+  $("lesson-feedback-"+index).textContent=(r.correct?"回答正确！":"再试一次。")+" 参考答案："+r.correct_answer+" "+r.explanation;
+  if(r.correct)await completeLesson(id);
+ }catch(e){$("lesson-feedback-"+index).textContent=e.message}
+}
+
 async function completeLesson(id){
  try{
   const r=await api("/api/v1/lessons/"+encodeURIComponent(id)+"/complete",{method:"POST"});
