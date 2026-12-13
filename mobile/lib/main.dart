@@ -52,6 +52,19 @@ class _VocabularyPageState extends State<VocabularyPage> {
   String? error;
   final Set<String> masteredIds = <String>{};
   final Set<String> wrongIds = <String>{};
+  final Map<String, Map<String, dynamic>> reviewSchedule =
+      <String, Map<String, dynamic>>{};
+
+  Set<String> get dueIds {
+    final now = DateTime.now().toUtc();
+    return reviewSchedule.entries
+        .where((entry) {
+          final due = DateTime.tryParse(entry.value['dueAt']?.toString() ?? '');
+          return due != null && !due.isAfter(now);
+        })
+        .map((entry) => entry.key)
+        .toSet();
+  }
 
   @override
   void initState() {
@@ -81,12 +94,46 @@ class _VocabularyPageState extends State<VocabularyPage> {
         ..addAll(prefs.getStringList('wrong_words_$suffix') ??
             (selectedExam == 'ALL' ? prefs.getStringList('wrong_words') : null) ??
             <String>[]);
+      reviewSchedule
+        ..clear()
+        ..addAll(() {
+          final raw = prefs.getString('review_schedule_$suffix');
+          if (raw == null) return <String, Map<String, dynamic>>{};
+          try {
+            final decoded = jsonDecode(raw) as Map<String, dynamic>;
+            return decoded.map((key, value) => MapEntry(
+              key, Map<String, dynamic>.from(value as Map)));
+          } catch (_) {
+            return <String, Map<String, dynamic>>{};
+          }
+        }());
     });
   }
 
   Future<void> _markCurrent(bool mastered) async {
     if (words.isEmpty) return;
     final id = (words[index]['id'] ?? words[index]['word']).toString();
+    final now = DateTime.now().toUtc();
+    final previous = reviewSchedule[id] ?? <String, dynamic>{};
+    if (mastered) {
+      final repetitions = ((previous['repetitions'] as num?)?.toInt() ?? 0) + 1;
+      final previousInterval = (previous['intervalDays'] as num?)?.toInt() ?? 0;
+      const intervals = <int>[1, 3, 7, 14, 30, 60];
+      final intervalDays = repetitions <= intervals.length
+          ? intervals[repetitions - 1]
+          : (previousInterval * 2).clamp(1, 180);
+      reviewSchedule[id] = {
+        'repetitions': repetitions,
+        'intervalDays': intervalDays,
+        'dueAt': now.add(Duration(days: intervalDays)).toIso8601String(),
+      };
+    } else {
+      reviewSchedule[id] = {
+        'repetitions': 0,
+        'intervalDays': 0,
+        'dueAt': now.toIso8601String(),
+      };
+    }
     setState(() {
       if (mastered) { masteredIds.add(id); wrongIds.remove(id); }
       else { wrongIds.add(id); masteredIds.remove(id); }
@@ -95,6 +142,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
     final suffix = selectedExam.toLowerCase();
     await prefs.setStringList('mastered_words_$suffix', masteredIds.toList());
     await prefs.setStringList('wrong_words_$suffix', wrongIds.toList());
+    await prefs.setString('review_schedule_$suffix', jsonEncode(reviewSchedule));
     if (index < words.length - 1) await move(1);
   }
 
@@ -110,8 +158,9 @@ class _VocabularyPageState extends State<VocabularyPage> {
       setState(() {
         var fetched = (jsonDecode(response.body) as List<dynamic>).toList();
         if (reviewMode) {
+          final reviewIds = <String>{...wrongIds, ...dueIds};
           fetched = fetched.where((w) =>
-            wrongIds.contains((w['id'] ?? w['word']).toString())).toList();
+            reviewIds.contains((w['id'] ?? w['word']).toString())).toList();
         }
         fetched.shuffle(Random.secure());
         final requestedCount = int.tryParse(countController.text.trim()) ?? 10;
@@ -311,11 +360,11 @@ class _VocabularyPageState extends State<VocabularyPage> {
                           Row(
                             children: [
                               Expanded(child: Text(
-                                '已掌握 ${masteredIds.length} 词 · 待复习 ${wrongIds.length} 词',
+                                '已掌握 ${masteredIds.length} 词 · 错词 ${wrongIds.length} 词 · 今日到期 ${dueIds.length} 词',
                                 style: const TextStyle(fontSize: 12, color: Color(0xFFAA9189)),
                               )),
                               TextButton.icon(
-                                onPressed: wrongIds.isEmpty ? null : () {
+                                onPressed: wrongIds.isEmpty && dueIds.isEmpty ? null : () {
                                   setState(() {
                                     loading = true;
                                     error = null;
@@ -324,7 +373,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                   loadWords();
                                 },
                                 icon: const Icon(Icons.replay_rounded, size: 16),
-                                label: const Text('复习全部错词'),
+                                label: const Text('复习错词 / 到期词'),
                               ),
                             ],
                           ),
