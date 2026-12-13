@@ -704,5 +704,346 @@
       "TOEFL"
     ],
     "level": "B2"
+  },
+  {
+    "id": "vm049",
+    "word": "assumption",
+    "phonetic": "/əˈsʌmpʃən/",
+    "part_of_speech": "noun",
+    "meaning": "假设；设想",
+    "example": "The conclusion is based on a reasonable assumption.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm050",
+    "word": "benefit",
+    "phonetic": "/ˈbenɪfɪt/",
+    "part_of_speech": "noun/verb",
+    "meaning": "益处；使受益",
+    "example": "Regular reading can benefit language learners.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "vm051",
+    "word": "distribution",
+    "phonetic": "/ˌdɪstrɪˈbjuːʃən/",
+    "part_of_speech": "noun",
+    "meaning": "分配；分布",
+    "example": "The report examines the distribution of income.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm052",
+    "word": "domestic",
+    "phonetic": "/dəˈmestɪk/",
+    "part_of_speech": "adjective",
+    "meaning": "国内的；家庭的",
+    "example": "Domestic demand has increased this year.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm053",
+    "word": "function",
+    "phonetic": "/ˈfʌŋkʃən/",
+    "part_of_speech": "noun/verb",
+    "meaning": "功能；起作用",
+    "example": "The main function of the device is to save energy.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "vm054",
+    "word": "identify",
+    "phonetic": "/aɪˈdentɪfaɪ/",
+    "part_of_speech": "verb",
+    "meaning": "识别；确定",
+    "example": "Researchers identified several possible causes.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm055",
+    "word": "impact",
+    "phonetic": "/ˈɪmpækt/",
+    "part_of_speech": "noun/verb",
+    "meaning": "影响；冲击",
+    "example": "Climate change has a global impact.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm056",
+    "word": "individual",
+    "phonetic": "/ˌɪndɪˈvɪdʒuəl/",
+    "part_of_speech": "noun/adjective",
+    "meaning": "个人；个体的",
+    "example": "Each individual learns at a different pace.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm057",
+    "word": "involve",
+    "phonetic": "/ɪnˈvɒlv/",
+    "part_of_speech": "verb",
+    "meaning": "涉及；包含",
+    "example": "The task will involve working with a small team.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm058",
+    "word": "majority",
+    "phonetic": "/məˈdʒɒrəti/",
+    "part_of_speech": "noun",
+    "meaning": "大多数；多数",
+    "example": "The majority of students supported the proposal.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm059",
+    "word": "method",
+    "phonetic": "/ˈmeθəd/",
+    "part_of_speech": "noun",
+    "meaning": "方法；方式",
+    "example": "This method helps learners remember new words.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "vm060",
+    "word": "occur",
+    "phonetic": "/əˈkɜː/",
+    "part_of_speech": "verb",
+    "meaning": "发生；出现",
+    "example": "Errors may occur when the data is incomplete.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm061",
+    "word": "participate",
+    "phonetic": "/pɑːˈtɪsɪpeɪt/",
+    "part_of_speech": "verb",
+    "meaning": "参加；参与",
+    "example": "All students are encouraged to participate.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm062",
+    "word": "perceive",
+    "phonetic": "/pəˈsiːv/",
+    "part_of_speech": "verb",
+    "meaning": "感知；认为",
+    "example": "People perceive the same situation differently.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm063",
+    "word": "potential",
+    "phonetic": "/pəˈtenʃəl/",
+    "part_of_speech": "noun/adjective",
+    "meaning": "潜力；潜在的",
+    "example": "The technology has the potential to change education.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm064",
+    "word": "principle",
+    "phonetic": "/ˈprɪnsəpəl/",
+    "part_of_speech": "noun",
+    "meaning": "原则；原理",
+    "example": "The design follows a simple principle.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm065",
+    "word": "process",
+    "phonetic": "/ˈprəʊses/",
+    "part_of_speech": "noun/verb",
+    "meaning": "过程；处理",
+    "example": "Learning a language is a gradual process.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "vm066",
+    "word": "require",
+    "phonetic": "/rɪˈkwaɪə/",
+    "part_of_speech": "verb",
+    "meaning": "需要；要求",
+    "example": "The position requires strong communication skills.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "vm067",
+    "word": "resource",
+    "phonetic": "/rɪˈsɔːs/",
+    "part_of_speech": "noun",
+    "meaning": "资源；资料",
+    "example": "The library provides useful learning resources.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm068",
+    "word": "strategy",
+    "phonetic": "/ˈstrætədʒi/",
+    "part_of_speech": "noun",
+    "meaning": "策略；战略",
+    "example": "A clear strategy can make revision more effective.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm069",
+    "word": "structure",
+    "phonetic": "/ˈstrʌktʃə/",
+    "part_of_speech": "noun/verb",
+    "meaning": "结构；构成",
+    "example": "The essay has a clear and logical structure.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm070",
+    "word": "theory",
+    "phonetic": "/ˈθɪəri/",
+    "part_of_speech": "noun",
+    "meaning": "理论；学说",
+    "example": "The theory needs further experimental support.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm071",
+    "word": "vary",
+    "phonetic": "/ˈveəri/",
+    "part_of_speech": "verb",
+    "meaning": "变化；不同",
+    "example": "Prices vary depending on the season.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
   }
 ]
