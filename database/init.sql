@@ -31,3 +31,19 @@ CREATE TABLE IF NOT EXISTS practice_attempts (
 CREATE INDEX IF NOT EXISTS ix_vocab_due ON vocabulary_progress(user_id, due_at);
 CREATE INDEX IF NOT EXISTS ix_attempts_user_recent ON practice_attempts(user_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS ix_attempts_user_mistakes ON practice_attempts(user_id, is_correct, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS lesson_completions (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lesson_id TEXT NOT NULL,
+  completed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE(user_id, lesson_id)
+);
+
+CREATE TABLE IF NOT EXISTS learning_preferences (
+  user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  daily_goal_minutes INTEGER NOT NULL DEFAULT 20 CHECK (daily_goal_minutes BETWEEN 5 AND 240),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ix_lesson_completions_user_date ON lesson_completions(user_id, completed_at DESC);
