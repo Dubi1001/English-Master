@@ -13,9 +13,9 @@ This repository starts with a runnable MVP foundation. It is not yet a productio
 - Exam tracks: CET-4, CET-6, IELTS and TOEFL
 - 48 curated vocabulary entries across CET-4, CET-6, IELTS and TOEFL tags (starter set, not a complete or official exam bank)
 - Optional Ollama-compatible local AI tutor and multi-turn chat endpoints
-- Flutter Android vocabulary client with swipe navigation and text-to-speech
+- Flutter Android and Windows vocabulary client build pipeline with swipe navigation and text-to-speech
 - AI conversation screen with English (UK) speech recognition and spoken replies
-- Automatic Flutter analysis, tests and release-APK build through GitHub Actions
+- GitHub Actions checks Flutter analysis and tests, builds Android APK and Windows desktop release artifacts
 
 ## Quick start (API + database)
 
@@ -38,7 +38,7 @@ flutter build apk --release --dart-define=API_BASE_URL=http://YOUR_SERVER_IP:800
 
 The default `http://10.0.2.2:8000` address is for an Android emulator. A physical phone must use the backend server's reachable LAN or public address. Voice input uses the device speech-recognition service and requires Android microphone permission; spoken AI replies use the device's available `en-GB` text-to-speech voice. Voice recognition and speech synthesis availability/quality vary by device. The AI chat endpoint requires the configured Ollama service to be reachable by the backend.
 
-A GitHub Actions workflow checks Flutter dependencies, static analysis, tests and release APK generation. The generated APK is published as a workflow artifact. This repository remains an MVP foundation, not a production-ready Duolingo replacement.
+GitHub Actions checks dependencies, static analysis and tests, then builds an Android release APK and a Windows desktop release. Both are published as workflow artifacts when the corresponding jobs pass. This repository remains an MVP foundation, not a production-ready Duolingo replacement.
 
 ## Planned roadmap
 
@@ -50,7 +50,7 @@ A GitHub Actions workflow checks Flutter dependencies, static analysis, tests an
 
 ## Vocabulary sessions
 
-The Android learner can select a vocabulary track (All, CET-4, CET-6, IELTS or TOEFL), enter a custom session size from 1 to 200 words, and start a newly shuffled session. The backend vocabulary endpoint also supports exam filtering with `?exam=CET6` and optional server-side random ordering with `?shuffle=true`.
+The learner can select a vocabulary track (All, CET-4, CET-6, IELTS or TOEFL), enter a custom session size from 1 to 200 words, and start a newly shuffled session. Progress and review-word IDs are stored separately for each track on the device. Learners can mark words as mastered or add them to the review queue, view track-specific counts, and launch a shuffled review session for saved mistakes. The backend vocabulary endpoint also supports exam filtering with `?exam=CET6` and optional server-side random ordering with `?shuffle=true`.
 
 ## Content and licensing
 
@@ -63,4 +63,4 @@ No project-wide license has been selected yet. Do not assume this repository is 
 
 ### Learning progress
 
-The mobile app stores mastered-word and review-word IDs locally on the device using SharedPreferences. During a vocabulary session, mark a word as “认识了” or “还不认识 · 加入复习”; the choice is retained across app restarts. This is device-local progress and is not yet synchronised between Windows, Android, and the server.
+The mobile app stores mastered-word and review-word IDs locally on the device using SharedPreferences, separately for All, CET-4, CET-6, IELTS and TOEFL. During a vocabulary session, mark a word as “认识了” or “还不认识 · 加入复习”; the choice is retained across app restarts. Review sessions shuffle the saved mistakes from the selected track. This is device-local progress and is not yet synchronised between Windows, Android, and the server.
