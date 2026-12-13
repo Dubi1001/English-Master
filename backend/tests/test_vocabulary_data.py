@@ -49,8 +49,9 @@ class VocabularyDataTests(unittest.TestCase):
 
     def test_cet_corpus_has_full_5278_word_list(self):
         self.assertGreaterEqual(len(self.cet_words), 5278)
-        self.assertTrue(all(item.get("source") == "exam-data/CETVocabulary"
-                            for item in self.cet_words))
+        upstream_entries = [item for item in self.cet_words
+                            if item.get("source") == "exam-data/CETVocabulary"]
+        self.assertEqual(len(upstream_entries), 5278)
         self.assertTrue(all(item.get("phonetic") and item.get("meaning")
                             for item in self.cet_words))
         self.assertTrue(all(item.get("exam_tags") for item in self.cet_words))
