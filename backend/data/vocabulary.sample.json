@@ -542,5 +542,440 @@
       "TOEFL"
     ],
     "level": "B2"
+  },
+  {
+    "id": "v038",
+    "word": "abandon",
+    "phonetic": "/əˈbændən/",
+    "part_of_speech": "verb",
+    "meaning": "放弃；遗弃",
+    "example": "The team had to abandon the plan because of limited resources.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v039",
+    "word": "ability",
+    "phonetic": "/əˈbɪləti/",
+    "part_of_speech": "noun",
+    "meaning": "能力；才能",
+    "example": "Language ability improves with regular practice.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v040",
+    "word": "academic",
+    "phonetic": "/ˌækəˈdemɪk/",
+    "part_of_speech": "adjective/noun",
+    "meaning": "学术的；高校教师",
+    "example": "The article discusses an important academic question.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v041",
+    "word": "accompany",
+    "phonetic": "/əˈkʌmpəni/",
+    "part_of_speech": "verb",
+    "meaning": "陪伴；伴随",
+    "example": "The report is accompanied by several charts.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v042",
+    "word": "accomplish",
+    "phonetic": "/əˈkɑːmplɪʃ/",
+    "part_of_speech": "verb",
+    "meaning": "完成；实现",
+    "example": "They accomplished the task ahead of schedule.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v043",
+    "word": "acquire",
+    "phonetic": "/əˈkwaɪər/",
+    "part_of_speech": "verb",
+    "meaning": "获得；习得",
+    "example": "Children acquire language through interaction.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v044",
+    "word": "adjust",
+    "phonetic": "/əˈdʒʌst/",
+    "part_of_speech": "verb",
+    "meaning": "调整；适应",
+    "example": "You may need to adjust your study plan.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v045",
+    "word": "administration",
+    "phonetic": "/ədˌmɪnɪˈstreɪʃən/",
+    "part_of_speech": "noun",
+    "meaning": "管理；行政部门",
+    "example": "The university administration announced a new policy.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "v046",
+    "word": "advantage",
+    "phonetic": "/ədˈvæntɪdʒ/",
+    "part_of_speech": "noun",
+    "meaning": "优势；有利条件",
+    "example": "Online learning offers the advantage of flexibility.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v047",
+    "word": "affect",
+    "phonetic": "/əˈfekt/",
+    "part_of_speech": "verb",
+    "meaning": "影响；感动",
+    "example": "Lack of sleep can affect concentration.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v048",
+    "word": "alternative",
+    "phonetic": "/ɔːlˈtɜːrnətɪv/",
+    "part_of_speech": "noun/adjective",
+    "meaning": "替代选择；可替代的",
+    "example": "Researchers are looking for alternative energy sources.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v049",
+    "word": "anxiety",
+    "phonetic": "/æŋˈzaɪəti/",
+    "part_of_speech": "noun",
+    "meaning": "焦虑；忧虑",
+    "example": "Good preparation can reduce exam anxiety.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v050",
+    "word": "apparent",
+    "phonetic": "/əˈpærənt/",
+    "part_of_speech": "adjective",
+    "meaning": "明显的；表面上的",
+    "example": "The benefits became apparent after several weeks.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "v051",
+    "word": "application",
+    "phonetic": "/ˌæplɪˈkeɪʃən/",
+    "part_of_speech": "noun",
+    "meaning": "申请；应用；应用程序",
+    "example": "The practical application of the theory is important.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v052",
+    "word": "appropriate",
+    "phonetic": "/əˈproʊpriət/",
+    "part_of_speech": "adjective",
+    "meaning": "适当的；合适的",
+    "example": "Choose an appropriate example to support your argument.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v053",
+    "word": "approximate",
+    "phonetic": "/əˈprɑːksɪmət/",
+    "part_of_speech": "adjective/verb",
+    "meaning": "大约的；近似；接近",
+    "example": "The approximate cost is listed in the table.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "v054",
+    "word": "aspect",
+    "phonetic": "/ˈæspekt/",
+    "part_of_speech": "noun",
+    "meaning": "方面；层面",
+    "example": "The course examines every aspect of communication.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v055",
+    "word": "assign",
+    "phonetic": "/əˈsaɪn/",
+    "part_of_speech": "verb",
+    "meaning": "分配；布置（任务）",
+    "example": "The instructor assigned a short research project.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v056",
+    "word": "authority",
+    "phonetic": "/əˈθɔːrəti/",
+    "part_of_speech": "noun",
+    "meaning": "权威；当局；职权",
+    "example": "The local authority published the new guidelines.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v057",
+    "word": "capacity",
+    "phonetic": "/kəˈpæsəti/",
+    "part_of_speech": "noun",
+    "meaning": "能力；容量；职位",
+    "example": "The human brain has a remarkable capacity to learn.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v058",
+    "word": "category",
+    "phonetic": "/ˈkætəɡɔːri/",
+    "part_of_speech": "noun",
+    "meaning": "类别；种类",
+    "example": "Each response belongs to a different category.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v059",
+    "word": "circumstance",
+    "phonetic": "/ˈsɜːrkəmstæns/",
+    "part_of_speech": "noun",
+    "meaning": "情况；环境；境况",
+    "example": "Under these circumstances, the decision is reasonable.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v060",
+    "word": "cite",
+    "phonetic": "/saɪt/",
+    "part_of_speech": "verb",
+    "meaning": "引用；引证",
+    "example": "Writers should cite reliable sources in academic work.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "v061",
+    "word": "community",
+    "phonetic": "/kəˈmjuːnəti/",
+    "part_of_speech": "noun",
+    "meaning": "社区；群体；共同体",
+    "example": "The project benefits the local community.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v062",
+    "word": "compensate",
+    "phonetic": "/ˈkɑːmpenseɪt/",
+    "part_of_speech": "verb",
+    "meaning": "补偿；弥补",
+    "example": "Extra practice can compensate for missed lessons.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "v063",
+    "word": "component",
+    "phonetic": "/kəmˈpoʊnənt/",
+    "part_of_speech": "noun",
+    "meaning": "组成部分；零部件",
+    "example": "Vocabulary is an essential component of language learning.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v064",
+    "word": "comprehensive",
+    "phonetic": "/ˌkɑːmprɪˈhensɪv/",
+    "part_of_speech": "adjective",
+    "meaning": "全面的；综合的",
+    "example": "The report provides a comprehensive review of the issue.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "v065",
+    "word": "concentrate",
+    "phonetic": "/ˈkɑːnsəntreɪt/",
+    "part_of_speech": "verb",
+    "meaning": "集中；专心",
+    "example": "It is easier to concentrate in a quiet room.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "v066",
+    "word": "confirm",
+    "phonetic": "/kənˈfɜːrm/",
+    "part_of_speech": "verb",
+    "meaning": "确认；证实",
+    "example": "The experiment confirmed the original hypothesis.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "v067",
+    "word": "consist",
+    "phonetic": "/kənˈsɪst/",
+    "part_of_speech": "verb",
+    "meaning": "由……组成；在于",
+    "example": "The assessment consists of three sections.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
   }
 ]
