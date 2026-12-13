@@ -73,7 +73,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
         final fetched = (jsonDecode(response.body) as List<dynamic>).toList();
         fetched.shuffle(Random.secure());
         final requestedCount = int.tryParse(countController.text.trim()) ?? 10;
-        words = fetched.take(requestedCount.clamp(1, 200)).toList();
+        words = fetched.take(requestedCount.clamp(1, 200).toInt()).toList();
         index = 0;
         loading = false;
         error = words.isEmpty ? '词库暂时是空的，稍后再来看看吧。' : null;
