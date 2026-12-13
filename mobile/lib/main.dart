@@ -121,7 +121,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
       const intervals = <int>[1, 3, 7, 14, 30, 60];
       final intervalDays = repetitions <= intervals.length
           ? intervals[repetitions - 1]
-          : (previousInterval * 2).clamp(1, 180);
+          : (previousInterval * 2).clamp(1, 180).toInt();
       reviewSchedule[id] = {
         'repetitions': repetitions,
         'intervalDays': intervalDays,
