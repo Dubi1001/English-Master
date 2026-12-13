@@ -44,7 +44,7 @@ class _VocabularyQuizPageState extends State<VocabularyQuizPage> {
     });
     try {
       final response = await http.get(Uri.parse(
-        '$_quizApiBaseUrl/api/v1/vocabulary?limit=200&exam=$exam',
+        '$_quizApiBaseUrl/api/v1/vocabulary?limit=200&exam=$exam&shuffle=true',
       ));
       if (response.statusCode != 200) {
         throw Exception('HTTP ${response.statusCode}');
