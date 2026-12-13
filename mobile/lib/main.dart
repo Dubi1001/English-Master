@@ -47,6 +47,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
   final TextEditingController countController = TextEditingController(text: '10');
   bool loading = true;
   bool speaking = false;
+  bool reviewMode = false;
   String? error;
   final Set<String> masteredIds = <String>{};
   final Set<String> wrongIds = <String>{};
@@ -106,7 +107,11 @@ class _VocabularyPageState extends State<VocabularyPage> {
       }
       if (!mounted) return;
       setState(() {
-        final fetched = (jsonDecode(response.body) as List<dynamic>).toList();
+        var fetched = (jsonDecode(response.body) as List<dynamic>).toList();
+        if (reviewMode) {
+          fetched = fetched.where((w) =>
+            wrongIds.contains((w['id'] ?? w['word']).toString())).toList();
+        }
         fetched.shuffle(Random.secure());
         final requestedCount = int.tryParse(countController.text.trim()) ?? 10;
         words = fetched.take(requestedCount.clamp(1, 200).toInt()).toList();
@@ -272,7 +277,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                     const SnackBar(content: Text('请输入 1 到 200 之间的整数词数')));
                                   return;
                                 }
-                                setState(() { loading = true; error = null; });
+                                setState(() { loading = true; error = null; reviewMode = false; });
                                 loadWords();
                               },
                               icon: const Icon(Icons.shuffle_rounded),
@@ -293,19 +298,14 @@ class _VocabularyPageState extends State<VocabularyPage> {
                               TextButton.icon(
                                 onPressed: wrongIds.isEmpty ? null : () {
                                   setState(() {
-                                    final wrong = words.where((w) =>
-                                      wrongIds.contains((w['id'] ?? w['word']).toString())).toList();
-                                    if (wrong.isNotEmpty) {
-                                      words = wrong..shuffle(Random.secure());
-                                      index = 0;
-                                    } else {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(content: Text('当前学习批次没有待复习错词，请重新开始学习。')));
-                                    }
+                                    loading = true;
+                                    error = null;
+                                    reviewMode = true;
                                   });
+                                  loadWords();
                                 },
                                 icon: const Icon(Icons.replay_rounded, size: 16),
-                                label: const Text('复习本批错词'),
+                                label: const Text('复习全部错词'),
                               ),
                             ],
                           ),
