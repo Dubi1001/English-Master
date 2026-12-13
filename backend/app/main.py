@@ -273,3 +273,50 @@ async def complete_lesson(lesson_id: str, u=Depends(me_user), db: AsyncSession=D
         "SELECT COUNT(*) AS total FROM lesson_completions WHERE user_id=:u"
     ), {"u": u["id"]})
     return {"lesson_id": lesson_id, "completed": True, "total_lessons_completed": count.mappings().one()["total"]}
+
+
+class LessonAnswer(BaseModel):
+    question_index: int = Field(ge=0, le=50)
+    answer: str = Field(min_length=1, max_length=4000)
+
+
+@app.post("/api/v1/lessons/{lesson_id}/answer")
+async def answer_lesson(lesson_id: str, p: LessonAnswer, u=Depends(me_user), db: AsyncSession=Depends(get_session)):
+    lesson = next((item for item in load("lessons.json") if item["id"] == lesson_id), None)
+    if lesson is None:
+        raise HTTPException(404, "Lesson not found")
+    questions = lesson.get("questions", [])
+    if p.question_index >= len(questions):
+        raise HTTPException(404, "Question not found")
+    question = questions[p.question_index]
+    expected = str(question.get("answer", "")).strip()
+    if question.get("type") == "self_check":
+        correct = normalize_answer(p.answer) == normalize_answer(expected)
+    else:
+        correct = normalize_answer(p.answer) == normalize_answer(expected)
+    await db.execute(text(
+        """INSERT INTO lesson_attempts(user_id,lesson_id,answer,is_correct)
+        VALUES(:u,:lesson,:answer,:correct)"""
+    ), {"u": u["id"], "lesson": lesson_id, "answer": p.answer, "correct": correct})
+    await db.commit()
+    return {
+        "lesson_id": lesson_id,
+        "question_index": p.question_index,
+        "correct": correct,
+        "correct_answer": expected,
+        "explanation": question.get("explanation", ""),
+        "completed": correct
+    }
+
+
+@app.get("/api/v1/lessons/progress/summary")
+async def lesson_progress_summary(u=Depends(me_user), db: AsyncSession=Depends(get_session)):
+    result = await db.execute(text(
+        """SELECT COUNT(*) AS attempts,
+        COUNT(*) FILTER(WHERE is_correct) AS correct,
+        COUNT(DISTINCT lesson_id) AS attempted_lessons
+        FROM lesson_attempts WHERE user_id=:u"""
+    ), {"u": u["id"]})
+    row = result.mappings().one()
+    return {"attempts": row["attempts"], "correct": row["correct"],
+            "attempted_lessons": row["attempted_lessons"]}
