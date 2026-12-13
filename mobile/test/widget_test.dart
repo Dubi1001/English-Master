@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:english_master/main.dart';
 import 'package:english_master/quiz_page.dart';
 import 'package:english_master/spelling_page.dart';
+import 'package:english_master/learning_resources_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -31,5 +32,13 @@ void main() {
     expect(find.text('听发音，拼单词'), findsOneWidget);
     expect(find.text('开始听写'), findsOneWidget);
     expect(find.text('英语四级'), findsOneWidget);
+  });
+
+  testWidgets('Bilibili learning resources list CET courses', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LearningResourcesPage()));
+    expect(find.text('B站四六级学习资源'), findsOneWidget);
+    expect(find.text('四级高频词汇精讲'), findsOneWidget);
+    expect(find.text('六级词汇中英文循环朗读'), findsOneWidget);
+    expect(find.text('四六级语境记忆词汇课'), findsOneWidget);
   });
 }
