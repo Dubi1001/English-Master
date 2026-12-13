@@ -16,5 +16,7 @@ Bilibili learning references (videos/courses are not copied into this repository
 - CET-4 syllabus vocabulary course: https://www.bilibili.com/cheese/play/ep311200
 - CET-4 core vocabulary course: https://www.bilibili.com/cheese/play/ss8199
 - CET-4/CET-6 word-list video collection: https://www.bilibili.com/video/BV1U7411t7sG/
+- CET-6 shuffled vocabulary lessons: https://www.bilibili.com/video/BV1DpHoznE1B/
+- CET-6 vocabulary learned through 300 contextual sentences: https://www.bilibili.com/video/BV1CT4y1z7GP/
 
 The Bilibili courses may contain creator-owned or paid materials. They are linked as learning references only; no paid course content, video transcript, or creator's downloadable materials are redistributed here.
