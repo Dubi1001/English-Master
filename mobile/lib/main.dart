@@ -501,17 +501,60 @@ class _VocabularyPageState extends State<VocabularyPage> {
   }
 
   Widget _message() => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(30),
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         const Text('🐰', style: TextStyle(fontSize: 54)),
         const SizedBox(height: 16),
         Text(error ?? '出错啦', textAlign: TextAlign.center,
           style: const TextStyle(color: Color(0xFF806B64))),
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed: () { setState(() { loading = true; error = null; }); loadWords(); },
-          child: const Text('再试一次'),
+        const SizedBox(height: 20),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text('先设置你的学习计划', style: const TextStyle(
+            fontWeight: FontWeight.w800, color: Color(0xFF68524B))),
+        ),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+          value: selectedExam,
+          decoration: const InputDecoration(labelText: '考试词库'),
+          items: const [
+            DropdownMenuItem(value: 'ALL', child: Text('全部词汇')),
+            DropdownMenuItem(value: 'CET4', child: Text('英语四级')),
+            DropdownMenuItem(value: 'CET6', child: Text('英语六级')),
+            DropdownMenuItem(value: 'IELTS', child: Text('雅思')),
+            DropdownMenuItem(value: 'TOEFL', child: Text('托福')),
+          ],
+          onChanged: (v) {
+            if (v != null) {
+              setState(() => selectedExam = v);
+              _loadProgress();
+            }
+          },
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: countController,
+          keyboardType: TextInputType.number,
+          decoration: const InputDecoration(labelText: '学习词数（1–200）'),
+        ),
+        const SizedBox(height: 14),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            onPressed: () {
+              final count = int.tryParse(countController.text.trim());
+              if (count == null || count < 1 || count > 200) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('请输入 1 到 200 之间的整数词数')));
+                return;
+              }
+              setState(() { loading = true; error = null; reviewMode = false; });
+              loadWords();
+            },
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('重新连接并开始学习'),
+          ),
         ),
       ]),
     ),
