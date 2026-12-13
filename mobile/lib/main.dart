@@ -67,9 +67,18 @@ class _VocabularyPageState extends State<VocabularyPage> {
   Future<void> _loadProgress() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
+    final suffix = selectedExam.toLowerCase();
     setState(() {
-      masteredIds.addAll(prefs.getStringList('mastered_words') ?? <String>[]);
-      wrongIds.addAll(prefs.getStringList('wrong_words') ?? <String>[]);
+      masteredIds
+        ..clear()
+        ..addAll(prefs.getStringList('mastered_words_$suffix') ??
+            (selectedExam == 'ALL' ? prefs.getStringList('mastered_words') : null) ??
+            <String>[]);
+      wrongIds
+        ..clear()
+        ..addAll(prefs.getStringList('wrong_words_$suffix') ??
+            (selectedExam == 'ALL' ? prefs.getStringList('wrong_words') : null) ??
+            <String>[]);
     });
   }
 
@@ -81,8 +90,9 @@ class _VocabularyPageState extends State<VocabularyPage> {
       else { wrongIds.add(id); masteredIds.remove(id); }
     });
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList('mastered_words', masteredIds.toList());
-    await prefs.setStringList('wrong_words', wrongIds.toList());
+    final suffix = selectedExam.toLowerCase();
+    await prefs.setStringList('mastered_words_$suffix', masteredIds.toList());
+    await prefs.setStringList('wrong_words_$suffix', wrongIds.toList());
     if (index < words.length - 1) await move(1);
   }
 
@@ -224,7 +234,10 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                     DropdownMenuItem(value: 'TOEFL', child: Text('托福')),
                                   ],
                                   onChanged: (value) {
-                                    if (value != null) setState(() => selectedExam = value);
+                                    if (value != null) {
+                                      setState(() => selectedExam = value);
+                                      _loadProgress();
+                                    }
                                   },
                                 ),
                               ),
@@ -269,6 +282,32 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                 foregroundColor: Colors.white,
                               ),
                             ),
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              Expanded(child: Text(
+                                '已掌握 ${masteredIds.length} 词 · 待复习 ${wrongIds.length} 词',
+                                style: const TextStyle(fontSize: 12, color: Color(0xFFAA9189)),
+                              )),
+                              TextButton.icon(
+                                onPressed: wrongIds.isEmpty ? null : () {
+                                  setState(() {
+                                    final wrong = words.where((w) =>
+                                      wrongIds.contains((w['id'] ?? w['word']).toString())).toList();
+                                    if (wrong.isNotEmpty) {
+                                      words = wrong..shuffle(Random.secure());
+                                      index = 0;
+                                    } else {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(content: Text('当前学习批次没有待复习错词，请重新开始学习。')));
+                                    }
+                                  });
+                                },
+                                icon: const Icon(Icons.replay_rounded, size: 16),
+                                label: const Text('复习本批错词'),
+                              ),
+                            ],
                           ),
                         ],
                       ),
