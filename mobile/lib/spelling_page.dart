@@ -60,7 +60,7 @@ class _SpellingPracticePageState extends State<SpellingPracticePage> {
     });
     try {
       final response = await http.get(Uri.parse(
-        '$_spellingApiBaseUrl/api/v1/vocabulary?limit=200&exam=$exam',
+        '$_spellingApiBaseUrl/api/v1/vocabulary?limit=200&exam=$exam&shuffle=true',
       ));
       if (response.statusCode != 200) {
         throw Exception('学习服务返回 ${response.statusCode}');
