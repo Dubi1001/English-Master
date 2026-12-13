@@ -1,0 +1,239 @@
+[
+  {
+    "id": "l001",
+    "course_id": "general-b1-grammar",
+    "title": "Present perfect in context",
+    "skill": "grammar",
+    "level": "B1",
+    "exam_tags": [
+      "GENERAL",
+      "CET4"
+    ],
+    "content": {
+      "explanation": "Use the present perfect for past actions connected to the present. Form: have/has + past participle.",
+      "examples": [
+        {
+          "sentence": "She has studied English for three years.",
+          "translation": "她学习英语已经三年了。"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Choose the correct sentence.",
+        "options": [
+          "He has finished his homework.",
+          "He have finished his homework.",
+          "He finished has his homework."
+        ],
+        "answer": "He has finished his homework.",
+        "explanation": "第三人称单数主语 he 使用 has。"
+      }
+    ]
+  },
+  {
+    "id": "l002",
+    "course_id": "general-b1-listening",
+    "title": "Listening for key information",
+    "skill": "listening",
+    "level": "B1",
+    "exam_tags": [
+      "GENERAL",
+      "CET4"
+    ],
+    "content": {
+      "transcript": "A: What time does the library close today? B: It usually closes at six, but today it will stay open until eight.",
+      "focus": "Listen for the changed closing time."
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What time will the library close today?",
+        "options": [
+          "6 p.m.",
+          "7 p.m.",
+          "8 p.m."
+        ],
+        "answer": "8 p.m.",
+        "explanation": "注意 but 后面的信息修正了通常时间。"
+      }
+    ]
+  },
+  {
+    "id": "l003",
+    "course_id": "general-b2-reading",
+    "title": "Reading for the main idea",
+    "skill": "reading",
+    "level": "B2",
+    "exam_tags": [
+      "GENERAL",
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "content": {
+      "passage": "Many universities are expanding access to digital libraries. Students can search academic materials from home, which saves time and supports independent study. However, reliable internet access and information literacy remain important.",
+      "translation": "许多大学正在扩大数字图书馆的使用范围。学生可以在家搜索学术资料，这节省了时间并支持自主学习。然而，稳定的网络连接和信息素养仍然很重要。"
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the passage mainly about?",
+        "options": [
+          "The history of universities",
+          "Benefits and requirements of digital libraries",
+          "How to write academic papers"
+        ],
+        "answer": "Benefits and requirements of digital libraries",
+        "explanation": "文章介绍数字图书馆的便利，同时指出使用条件。"
+      }
+    ]
+  },
+  {
+    "id": "l004",
+    "course_id": "cet4-core-skills",
+    "title": "CET-4 sentence translation",
+    "skill": "translation",
+    "level": "B1",
+    "exam_tags": [
+      "CET4"
+    ],
+    "content": {
+      "instruction": "Translate the sentence into Chinese.",
+      "sentence": "Regular exercise not only improves physical health but also reduces stress."
+    },
+    "questions": [
+      {
+        "type": "self_check",
+        "prompt": "参考译文：规律锻炼不仅能改善身体健康，还能减轻压力。",
+        "answer": "规律锻炼不仅能改善身体健康，还能减轻压力。",
+        "explanation": "not only...but also... 表示“不仅……而且……”。"
+      }
+    ]
+  },
+  {
+    "id": "l005",
+    "course_id": "cet6-advanced-reading",
+    "title": "Recognizing an author's argument",
+    "skill": "reading",
+    "level": "C1",
+    "exam_tags": [
+      "CET6"
+    ],
+    "content": {
+      "passage": "Although remote work can reduce commuting time, its long-term success depends on deliberate communication practices. Teams that document decisions and establish clear expectations are better positioned to collaborate across locations.",
+      "translation": "尽管远程工作可以减少通勤时间，但其长期成功取决于有意识的沟通实践。记录决策并建立明确预期的团队更有能力跨地域协作。"
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "According to the passage, what supports successful remote collaboration?",
+        "options": [
+          "Longer working hours",
+          "Documented decisions and clear expectations",
+          "Fewer team discussions"
+        ],
+        "answer": "Documented decisions and clear expectations",
+        "explanation": "第二句直接给出远程协作成功的关键因素。"
+      }
+    ]
+  },
+  {
+    "id": "l006",
+    "course_id": "ielts-listening-reading",
+    "title": "IELTS reading: paraphrase recognition",
+    "skill": "reading",
+    "level": "B2",
+    "exam_tags": [
+      "IELTS"
+    ],
+    "content": {
+      "passage": "The city introduced a cycle-sharing scheme to encourage residents to use alternatives to private cars.",
+      "focus": "The phrase 'alternatives to private cars' may be paraphrased as 'other ways of travelling instead of driving'."
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which phrase best paraphrases 'encourage'?",
+        "options": [
+          "discourage",
+          "promote",
+          "prevent"
+        ],
+        "answer": "promote",
+        "explanation": "encourage 与 promote 在此语境中都表示“促进、鼓励”。"
+      }
+    ]
+  },
+  {
+    "id": "l007",
+    "course_id": "ielts-writing-speaking",
+    "title": "IELTS writing: building a clear paragraph",
+    "skill": "writing",
+    "level": "B2",
+    "exam_tags": [
+      "IELTS"
+    ],
+    "content": {
+      "instruction": "Write one paragraph supporting the view that public transport should be improved.",
+      "structure": [
+        "Topic sentence",
+        "Reason and explanation",
+        "Specific example",
+        "Link back to the argument"
+      ],
+      "sample": "Improving public transport can reduce traffic congestion. When buses and trains are reliable, more commuters may choose them instead of private cars. For example, frequent services make daily journeys more predictable. Therefore, investment in public transport can benefit the whole city."
+    },
+    "questions": []
+  },
+  {
+    "id": "l008",
+    "course_id": "toefl-academic-listening",
+    "title": "TOEFL lecture: identifying purpose",
+    "skill": "listening",
+    "level": "B2",
+    "exam_tags": [
+      "TOEFL"
+    ],
+    "content": {
+      "transcript": "Today we'll examine how wetlands reduce flooding. Wetland plants slow the movement of water, while the soil absorbs and stores excess rainfall. These features make wetlands valuable natural protection systems.",
+      "focus": "Identify the lecture's main purpose and supporting mechanisms."
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the main purpose of the lecture?",
+        "options": [
+          "To explain how wetlands help prevent floods",
+          "To compare different kinds of plants",
+          "To describe the history of agriculture"
+        ],
+        "answer": "To explain how wetlands help prevent floods",
+        "explanation": "讲座说明湿地通过植物减缓水流、土壤储水来降低洪水风险。"
+      }
+    ]
+  },
+  {
+    "id": "l009",
+    "course_id": "toefl-speaking-writing",
+    "title": "TOEFL writing: concise evidence-based response",
+    "skill": "writing",
+    "level": "B2",
+    "exam_tags": [
+      "TOEFL"
+    ],
+    "content": {
+      "instruction": "Respond to the claim: University students should complete an internship before graduation.",
+      "structure": [
+        "State your position",
+        "Give one clear reason",
+        "Provide a concrete example",
+        "Conclude by linking evidence to your position"
+      ],
+      "sample": "I agree that internships are valuable because they connect classroom knowledge with workplace tasks. For example, an engineering student can learn how design principles are applied in a real project. This experience can help students make better career decisions."
+    },
+    "questions": []
+  }
+]
