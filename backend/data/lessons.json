@@ -235,5 +235,252 @@
       "sample": "I agree that internships are valuable because they connect classroom knowledge with workplace tasks. For example, an engineering student can learn how design principles are applied in a real project. This experience can help students make better career decisions."
     },
     "questions": []
+  },
+  {
+    "id": "l010",
+    "course_id": "general-b1-grammar",
+    "title": "First conditional for real possibilities",
+    "skill": "grammar",
+    "level": "B1",
+    "exam_tags": [
+      "GENERAL",
+      "CET4"
+    ],
+    "content": {
+      "explanation": "Use if + present simple, will + base verb to describe a likely future result.",
+      "examples": [
+        {
+          "sentence": "If it rains, we will stay indoors.",
+          "translation": "如果下雨，我们就待在室内。"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Choose the correct first conditional sentence.",
+        "options": [
+          "If she studies, she will pass the exam.",
+          "If she will study, she passes the exam.",
+          "If she studied, she will pass the exam."
+        ],
+        "answer": "If she studies, she will pass the exam.",
+        "explanation": "条件从句用一般现在时，主句常用 will + 动词原形。"
+      }
+    ]
+  },
+  {
+    "id": "l011",
+    "course_id": "general-b1-listening",
+    "title": "Listening for numbers and details",
+    "skill": "listening",
+    "level": "B1",
+    "exam_tags": [
+      "GENERAL",
+      "CET4"
+    ],
+    "content": {
+      "transcript": "The workshop starts at 9:15 in Room 204. Please arrive ten minutes early and bring your student card.",
+      "focus": "Listen for the starting time, room number and required item."
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What should participants bring?",
+        "options": [
+          "A laptop",
+          "A student card",
+          "A printed ticket"
+        ],
+        "answer": "A student card",
+        "explanation": "听力材料最后一句明确要求携带 student card。"
+      }
+    ]
+  },
+  {
+    "id": "l012",
+    "course_id": "general-b2-reading",
+    "title": "Reading: making a supported inference",
+    "skill": "reading",
+    "level": "B2",
+    "exam_tags": [
+      "GENERAL",
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "content": {
+      "passage": "After the university extended library opening hours, evening attendance increased. The number of books borrowed remained stable, but more students used quiet study areas.",
+      "translation": "大学延长图书馆开放时间后，晚间到馆人数增加。借书数量保持稳定，但更多学生使用安静自习区。"
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What can be inferred from the passage?",
+        "options": [
+          "Students mainly visit the library to borrow more books.",
+          "Longer opening hours may support students who need study space.",
+          "The library reduced the number of study areas."
+        ],
+        "answer": "Longer opening hours may support students who need study space.",
+        "explanation": "晚间到馆人数和自习区使用人数增加，说明延长开放时间满足了学习空间需求。"
+      }
+    ]
+  },
+  {
+    "id": "l013",
+    "course_id": "cet4-core-skills",
+    "title": "CET-4 collocations in context",
+    "skill": "vocabulary",
+    "level": "B1",
+    "exam_tags": [
+      "CET4"
+    ],
+    "content": {
+      "explanation": "Academic English often uses fixed word partnerships. Learning a word with its collocations improves accuracy.",
+      "examples": [
+        {
+          "sentence": "The new policy had a significant impact on local businesses.",
+          "translation": "这项新政策对当地企业产生了重大影响。"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Choose the natural collocation.",
+        "options": [
+          "make a decision",
+          "do a decision",
+          "create a decision"
+        ],
+        "answer": "make a decision",
+        "explanation": "make a decision 是英语中常见的固定搭配。"
+      }
+    ]
+  },
+  {
+    "id": "l014",
+    "course_id": "cet6-advanced-reading",
+    "title": "CET-6: identifying concession and contrast",
+    "skill": "reading",
+    "level": "C1",
+    "exam_tags": [
+      "CET6"
+    ],
+    "content": {
+      "passage": "While technological innovation can improve productivity, its benefits are not distributed automatically. Without training and accessible infrastructure, some workers may struggle to adapt.",
+      "translation": "尽管技术创新能够提高生产率，但其益处并不会自动惠及所有人。如果缺乏培训和便利的基础设施，一些劳动者可能难以适应。"
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does the word 'While' signal at the beginning of the passage?",
+        "options": [
+          "A concession followed by a qualification",
+          "A sequence of events",
+          "A cause and its result"
+        ],
+        "answer": "A concession followed by a qualification",
+        "explanation": "While 在此处引出让步观点，后文补充限制条件。"
+      }
+    ]
+  },
+  {
+    "id": "l015",
+    "course_id": "ielts-writing-speaking",
+    "title": "IELTS Writing Task 2: develop a counterargument",
+    "skill": "writing",
+    "level": "C1",
+    "exam_tags": [
+      "IELTS"
+    ],
+    "content": {
+      "instruction": "Write a short paragraph responding to the view that online learning should completely replace classroom teaching.",
+      "structure": [
+        "Acknowledge one advantage of online learning",
+        "Introduce a limitation or opposing consideration",
+        "Explain why a balanced position is stronger",
+        "Give a relevant example"
+      ],
+      "sample": "Online learning offers flexibility and wider access to resources. Nevertheless, replacing all classroom teaching may reduce opportunities for immediate interaction and collaborative practice. For example, laboratory work and group discussions often require direct participation. A blended approach can therefore combine flexibility with valuable face-to-face learning."
+    },
+    "questions": []
+  },
+  {
+    "id": "l016",
+    "course_id": "ielts-writing-speaking",
+    "title": "IELTS Speaking Part 2: organize a one-minute plan",
+    "skill": "speaking",
+    "level": "B2",
+    "exam_tags": [
+      "IELTS"
+    ],
+    "content": {
+      "instruction": "Describe a skill you would like to learn. Speak for up to two minutes. You should say what the skill is, why you want to learn it, how you would learn it, and how it may help you.",
+      "structure": [
+        "Identify the skill clearly",
+        "Give a personal reason",
+        "Describe a practical learning plan",
+        "Explain a future benefit"
+      ],
+      "sample": "I would like to learn public speaking because it would help me communicate ideas more confidently. I plan to join a university club and practise short presentations every week. I would also record myself to notice areas for improvement. This skill could support both my studies and future career."
+    },
+    "questions": []
+  },
+  {
+    "id": "l017",
+    "course_id": "toefl-academic-listening",
+    "title": "TOEFL lecture: connect claim and evidence",
+    "skill": "listening",
+    "level": "B2",
+    "exam_tags": [
+      "TOEFL"
+    ],
+    "content": {
+      "transcript": "Some researchers argue that urban trees can lower summer temperatures. In a neighborhood study, streets with mature tree cover were consistently cooler than nearby streets with little shade. The researchers suggest that shade and evaporation both contribute to this effect.",
+      "focus": "Identify the claim, the supporting observation and the proposed explanation."
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which observation supports the researchers' claim?",
+        "options": [
+          "Tree-covered streets were cooler than streets with little shade.",
+          "Residents preferred wider streets.",
+          "The study took place during winter."
+        ],
+        "answer": "Tree-covered streets were cooler than streets with little shade.",
+        "explanation": "讲座用有树荫街道与少树荫街道的温度对比作为证据。"
+      }
+    ]
+  },
+  {
+    "id": "l018",
+    "course_id": "toefl-speaking-writing",
+    "title": "TOEFL academic vocabulary in context",
+    "skill": "reading",
+    "level": "B2",
+    "exam_tags": [
+      "TOEFL"
+    ],
+    "content": {
+      "passage": "The professor proposed a preliminary explanation for the unusual results, while emphasizing that further experiments were necessary before a firm conclusion could be reached.",
+      "translation": "教授针对这些异常结果提出了一个初步解释，同时强调在得出确定结论之前还需要进一步实验。"
+    },
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does 'preliminary' most nearly mean in this context?",
+        "options": [
+          "Initial and not yet final",
+          "Widely accepted",
+          "Unrelated to the evidence"
+        ],
+        "answer": "Initial and not yet final",
+        "explanation": "preliminary 表示初步的、尚未最终确定的。"
+      }
+    ]
   }
 ]
