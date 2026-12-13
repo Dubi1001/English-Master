@@ -24,8 +24,6 @@ void main() {
     expect(find.text('开始 10 题挑战'), findsOneWidget);
     expect(find.text('英语四级'), findsOneWidget);
   });
-}
-
   testWidgets('Spelling practice shows exam selection before starting', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: SpellingPracticePage()));
     await tester.pump();
@@ -34,3 +32,4 @@ void main() {
     expect(find.text('开始听写'), findsOneWidget);
     expect(find.text('英语四级'), findsOneWidget);
   });
+}
