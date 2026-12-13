@@ -1,0 +1,708 @@
+[
+  {
+    "id": "vm001",
+    "word": "abandon",
+    "phonetic": "/əˈbændən/",
+    "part_of_speech": "verb",
+    "meaning": "放弃；遗弃",
+    "example": "They had to abandon the plan.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm002",
+    "word": "abstract",
+    "phonetic": "/ˈæbstrækt/",
+    "part_of_speech": "adjective/noun",
+    "meaning": "抽象的；摘要",
+    "example": "The article discusses an abstract concept.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm003",
+    "word": "access",
+    "phonetic": "/ˈækses/",
+    "part_of_speech": "noun/verb",
+    "meaning": "进入；使用权",
+    "example": "Students can access the library online.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "vm004",
+    "word": "accommodate",
+    "phonetic": "/əˈkɒmədeɪt/",
+    "part_of_speech": "verb",
+    "meaning": "容纳；适应",
+    "example": "The course can accommodate different levels.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm005",
+    "word": "accurate",
+    "phonetic": "/ˈækjərət/",
+    "part_of_speech": "adjective",
+    "meaning": "准确的",
+    "example": "Please provide accurate information.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm006",
+    "word": "adapt",
+    "phonetic": "/əˈdæpt/",
+    "part_of_speech": "verb",
+    "meaning": "适应；改编",
+    "example": "Animals adapt to changes in their environment.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm007",
+    "word": "adequate",
+    "phonetic": "/ˈædɪkwət/",
+    "part_of_speech": "adjective",
+    "meaning": "足够的；适当的",
+    "example": "The evidence is not adequate to support the claim.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm008",
+    "word": "advocate",
+    "phonetic": "/ˈædvəkeɪt/",
+    "part_of_speech": "verb/noun",
+    "meaning": "提倡；拥护者",
+    "example": "Many experts advocate public transport.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm009",
+    "word": "affect",
+    "phonetic": "/əˈfekt/",
+    "part_of_speech": "verb",
+    "meaning": "影响",
+    "example": "Sleep can affect your ability to learn.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "vm010",
+    "word": "alternative",
+    "phonetic": "/ɔːlˈtɜːnətɪv/",
+    "part_of_speech": "noun/adjective",
+    "meaning": "替代方案；可替代的",
+    "example": "Cycling is a healthy alternative to driving.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm011",
+    "word": "analyse",
+    "phonetic": "/ˈænəlaɪz/",
+    "part_of_speech": "verb",
+    "meaning": "分析",
+    "example": "Researchers analyse the data carefully.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm012",
+    "word": "apparent",
+    "phonetic": "/əˈpærənt/",
+    "part_of_speech": "adjective",
+    "meaning": "明显的；表面上的",
+    "example": "It became apparent that more research was needed.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm013",
+    "word": "approach",
+    "phonetic": "/əˈprəʊtʃ/",
+    "part_of_speech": "noun/verb",
+    "meaning": "方法；接近",
+    "example": "We need a different approach to the problem.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm014",
+    "word": "assess",
+    "phonetic": "/əˈses/",
+    "part_of_speech": "verb",
+    "meaning": "评估；评价",
+    "example": "Teachers assess progress throughout the course.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm015",
+    "word": "assume",
+    "phonetic": "/əˈsjuːm/",
+    "part_of_speech": "verb",
+    "meaning": "假设；认为",
+    "example": "Do not assume that all students learn in the same way.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm016",
+    "word": "beneficial",
+    "phonetic": "/ˌbenɪˈfɪʃəl/",
+    "part_of_speech": "adjective",
+    "meaning": "有益的",
+    "example": "Regular exercise is beneficial to mental health.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm017",
+    "word": "capacity",
+    "phonetic": "/kəˈpæsəti/",
+    "part_of_speech": "noun",
+    "meaning": "能力；容量",
+    "example": "The factory increased its production capacity.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm018",
+    "word": "challenge",
+    "phonetic": "/ˈtʃælɪndʒ/",
+    "part_of_speech": "noun/verb",
+    "meaning": "挑战",
+    "example": "Learning a language can be challenging.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "vm019",
+    "word": "circumstance",
+    "phonetic": "/ˈsɜːkəmstəns/",
+    "part_of_speech": "noun",
+    "meaning": "情况；环境",
+    "example": "The decision depends on the circumstances.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm020",
+    "word": "clarify",
+    "phonetic": "/ˈklærɪfaɪ/",
+    "part_of_speech": "verb",
+    "meaning": "澄清；阐明",
+    "example": "Could you clarify the main point?",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm021",
+    "word": "coherent",
+    "phonetic": "/kəʊˈhɪərənt/",
+    "part_of_speech": "adjective",
+    "meaning": "连贯的；条理清楚的",
+    "example": "Your essay should present a coherent argument.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm022",
+    "word": "complex",
+    "phonetic": "/ˈkɒmpleks/",
+    "part_of_speech": "adjective",
+    "meaning": "复杂的",
+    "example": "Climate change is a complex issue.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm023",
+    "word": "concept",
+    "phonetic": "/ˈkɒnsept/",
+    "part_of_speech": "noun",
+    "meaning": "概念",
+    "example": "The concept is difficult to explain briefly.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm024",
+    "word": "conduct",
+    "phonetic": "/kənˈdʌkt/",
+    "part_of_speech": "verb/noun",
+    "meaning": "进行；行为",
+    "example": "The team conducted a survey among students.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm025",
+    "word": "consequence",
+    "phonetic": "/ˈkɒnsɪkwəns/",
+    "part_of_speech": "noun",
+    "meaning": "结果；后果",
+    "example": "Every action has a consequence.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm026",
+    "word": "considerable",
+    "phonetic": "/kənˈsɪdərəbəl/",
+    "part_of_speech": "adjective",
+    "meaning": "相当大的；重要的",
+    "example": "The project requires considerable investment.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm027",
+    "word": "consistent",
+    "phonetic": "/kənˈsɪstənt/",
+    "part_of_speech": "adjective",
+    "meaning": "一致的；持续的",
+    "example": "Consistent practice leads to improvement.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm028",
+    "word": "consume",
+    "phonetic": "/kənˈsjuːm/",
+    "part_of_speech": "verb",
+    "meaning": "消费；消耗",
+    "example": "Modern devices consume less energy.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm029",
+    "word": "contribute",
+    "phonetic": "/kənˈtrɪbjuːt/",
+    "part_of_speech": "verb",
+    "meaning": "贡献；促成",
+    "example": "Everyone can contribute to the discussion.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm030",
+    "word": "crucial",
+    "phonetic": "/ˈkruːʃəl/",
+    "part_of_speech": "adjective",
+    "meaning": "至关重要的",
+    "example": "Good communication is crucial to teamwork.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm031",
+    "word": "decline",
+    "phonetic": "/dɪˈklaɪn/",
+    "part_of_speech": "verb/noun",
+    "meaning": "下降；拒绝",
+    "example": "The number of visitors began to decline.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm032",
+    "word": "demonstrate",
+    "phonetic": "/ˈdemənstreɪt/",
+    "part_of_speech": "verb",
+    "meaning": "证明；展示",
+    "example": "The experiment demonstrates the effect of heat.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm033",
+    "word": "derive",
+    "phonetic": "/dɪˈraɪv/",
+    "part_of_speech": "verb",
+    "meaning": "源自；获得",
+    "example": "The word derives from Latin.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm034",
+    "word": "diverse",
+    "phonetic": "/daɪˈvɜːs/",
+    "part_of_speech": "adjective",
+    "meaning": "多样的",
+    "example": "The city has a diverse population.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm035",
+    "word": "efficient",
+    "phonetic": "/ɪˈfɪʃənt/",
+    "part_of_speech": "adjective",
+    "meaning": "效率高的",
+    "example": "An efficient system saves time and energy.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm036",
+    "word": "emerge",
+    "phonetic": "/ɪˈmɜːdʒ/",
+    "part_of_speech": "verb",
+    "meaning": "出现；显现",
+    "example": "New problems may emerge during the process.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm037",
+    "word": "emphasis",
+    "phonetic": "/ˈemfəsɪs/",
+    "part_of_speech": "noun",
+    "meaning": "强调；重点",
+    "example": "The course places emphasis on speaking skills.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm038",
+    "word": "establish",
+    "phonetic": "/ɪˈstæblɪʃ/",
+    "part_of_speech": "verb",
+    "meaning": "建立；确立",
+    "example": "The university established a research centre.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm039",
+    "word": "evaluate",
+    "phonetic": "/ɪˈvæljueɪt/",
+    "part_of_speech": "verb",
+    "meaning": "评价；评估",
+    "example": "We need to evaluate the results objectively.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm040",
+    "word": "evidence",
+    "phonetic": "/ˈevɪdəns/",
+    "part_of_speech": "noun",
+    "meaning": "证据；根据",
+    "example": "There is strong evidence for this theory.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm041",
+    "word": "expand",
+    "phonetic": "/ɪkˈspænd/",
+    "part_of_speech": "verb",
+    "meaning": "扩大；扩展",
+    "example": "The company plans to expand overseas.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm042",
+    "word": "factor",
+    "phonetic": "/ˈfæktə/",
+    "part_of_speech": "noun",
+    "meaning": "因素",
+    "example": "Cost is an important factor in the decision.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B1"
+  },
+  {
+    "id": "vm043",
+    "word": "fundamental",
+    "phonetic": "/ˌfʌndəˈmentəl/",
+    "part_of_speech": "adjective",
+    "meaning": "基本的；根本的",
+    "example": "Trust is fundamental to a strong relationship.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm044",
+    "word": "generate",
+    "phonetic": "/ˈdʒenəreɪt/",
+    "part_of_speech": "verb",
+    "meaning": "产生；生成",
+    "example": "The new system can generate useful reports.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm045",
+    "word": "indicate",
+    "phonetic": "/ˈɪndɪkeɪt/",
+    "part_of_speech": "verb",
+    "meaning": "表明；指出",
+    "example": "The results indicate a clear improvement.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm046",
+    "word": "interpret",
+    "phonetic": "/ɪnˈtɜːprɪt/",
+    "part_of_speech": "verb",
+    "meaning": "解释；口译",
+    "example": "Different people may interpret the data differently.",
+    "exam_tags": [
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "C1"
+  },
+  {
+    "id": "vm047",
+    "word": "maintain",
+    "phonetic": "/meɪnˈteɪn/",
+    "part_of_speech": "verb",
+    "meaning": "维持；维护",
+    "example": "It is important to maintain a healthy balance.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  },
+  {
+    "id": "vm048",
+    "word": "significant",
+    "phonetic": "/sɪɡˈnɪfɪkənt/",
+    "part_of_speech": "adjective",
+    "meaning": "重要的；显著的",
+    "example": "The study found a significant difference.",
+    "exam_tags": [
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "level": "B2"
+  }
+]
