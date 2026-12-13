@@ -213,7 +213,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
   Future<void> loadWords() async {
     try {
       final response = await http.get(
-        Uri.parse('$apiBaseUrl/api/v1/vocabulary?limit=200${selectedExam == 'ALL' ? '' : '&exam=$selectedExam'}'),
+        Uri.parse('$apiBaseUrl/api/v1/vocabulary?limit=200&shuffle=true${selectedExam == 'ALL' ? '' : '&exam=$selectedExam'}'),
       );
       if (response.statusCode != 200) {
         throw Exception('HTTP ${response.statusCode}');
