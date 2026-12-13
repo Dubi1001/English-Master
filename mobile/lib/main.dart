@@ -6,6 +6,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'quiz_page.dart';
+import 'spelling_page.dart';
 
 const apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
@@ -214,6 +215,15 @@ class _VocabularyPageState extends State<VocabularyPage> {
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const VocabularyQuizPage())),
             icon: const Icon(Icons.quiz_rounded),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(right: 6),
+          child: IconButton.filledTonal(
+            tooltip: '拼写听写',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const SpellingPracticePage())),
+            icon: const Icon(Icons.edit_note_rounded),
           ),
         ),
         Padding(
