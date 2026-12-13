@@ -47,3 +47,13 @@ CREATE TABLE IF NOT EXISTS learning_preferences (
 );
 
 CREATE INDEX IF NOT EXISTS ix_lesson_completions_user_date ON lesson_completions(user_id, completed_at DESC);
+
+CREATE TABLE IF NOT EXISTS lesson_attempts (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lesson_id TEXT NOT NULL,
+  answer TEXT NOT NULL,
+  is_correct BOOLEAN NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS ix_lesson_attempts_user_recent ON lesson_attempts(user_id, created_at DESC);
