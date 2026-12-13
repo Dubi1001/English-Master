@@ -20,6 +20,10 @@ class ApiClient {
     final r = await http.post(Uri.parse(apiBaseUrl + path), headers: headers, body:jsonEncode(body)).timeout(const Duration(seconds:20));
     return decode(r);
   }
+  Future<dynamic> put(String path, Map<String,dynamic> body) async {
+    final r = await http.put(Uri.parse(apiBaseUrl + path), headers: headers, body:jsonEncode(body)).timeout(const Duration(seconds:20));
+    return decode(r);
+  }
   dynamic decode(http.Response r) {
     dynamic data;
     try { data=jsonDecode(r.body); } catch (_) { data={}; }
