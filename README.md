@@ -13,7 +13,7 @@ This repository starts with a runnable MVP foundation. It is not yet a productio
 - Exam tracks: CET-4, CET-6, IELTS and TOEFL
 - 71 curated vocabulary entries across CET-4, CET-6, IELTS and TOEFL tags (starter set, not a complete or official exam bank)
 - Optional Ollama-compatible local AI tutor and multi-turn chat endpoints
-- Flutter Android and Windows vocabulary client build pipeline with swipe navigation, text-to-speech and a 10-question multiple-choice vocabulary quiz
+- Flutter Android and Windows vocabulary client build pipeline with swipe navigation, text-to-speech, a 10-question multiple-choice quiz and exam-specific spelling dictation
 - AI conversation screen with English (UK) speech recognition and spoken replies
 - GitHub Actions checks Flutter analysis and tests, builds Android APK and Windows desktop release artifacts
 
@@ -68,3 +68,8 @@ No project-wide license has been selected yet. Do not assume this repository is 
 ### Learning progress
 
 The mobile app stores mastered-word and review-word IDs locally on the device using SharedPreferences, separately for All, CET-4, CET-6, IELTS and TOEFL. During a vocabulary session, mark a word as “认识了” or “还不认识 · 加入复习”; the choice is retained across app restarts. A lightweight spaced-repetition schedule is also stored per exam track: successful recalls are scheduled after 1, 3, 7, 14, 30 and 60 days (then the interval grows, capped at 180 days), while missed words become due immediately. Review sessions shuffle saved mistakes together with words whose review date has arrived. This is device-local progress and is not yet synchronised between Windows, Android, and the server.
+
+
+## Spelling and listening dictation
+
+The mobile client includes a short dictation session for CET-4, CET-6, IELTS or TOEFL. It plays each selected word with the device's English (UK) text-to-speech voice, accepts typed spelling, provides an optional Chinese meaning hint, checks answers immediately, and stores the best score and missed-word IDs locally for each exam track. Sessions contain up to 10 randomly selected words from the currently available starter dataset. This is word-level dictation, not yet a full sentence listening exercise.
