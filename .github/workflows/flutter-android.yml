@@ -16,6 +16,21 @@ permissions:
   contents: read
 
 jobs:
+
+  backend-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate vocabulary dataset
+        run: python -m unittest discover -s backend/tests -v
+
   android:
     runs-on: ubuntu-latest
     defaults:
