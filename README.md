@@ -59,3 +59,8 @@ The current 48-word vocabulary set is an original curated starter dataset. It is
 ## License
 
 No project-wide license has been selected yet. Do not assume this repository is open-source licensed until a license is added.
+
+
+### Learning progress
+
+The mobile app stores mastered-word and review-word IDs locally on the device using SharedPreferences. During a vocabulary session, mark a word as “认识了” or “还不认识 · 加入复习”; the choice is retained across app restarts. This is device-local progress and is not yet synchronised between Windows, Android, and the server.
