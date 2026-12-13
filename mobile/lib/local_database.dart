@@ -75,6 +75,14 @@ class LocalDatabase {
   }
 
   Future<void> _seedBundledContent(Database db) async {
+    const contentVersion = '2';
+    final seeded = await db.query(
+      'app_settings',
+      where: 'key = ?',
+      whereArgs: ['bundled_content_version'],
+      limit: 1,
+    );
+    if (seeded.isNotEmpty && seeded.first['value'] == contentVersion) return;
     // Seed with INSERT OR IGNORE on every launch so app updates add new
     // vocabulary without overwriting the learner's existing review history.
     final vocabulary = jsonDecode(
@@ -117,6 +125,11 @@ class LocalDatabase {
       }
       await batch.commit(noResult: true);
     });
+    await db.insert(
+      'app_settings',
+      {'key': 'bundled_content_version', 'value': contentVersion},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
   }
 
   Future<List<Map<String, Object?>>> vocabulary({String exam = 'ALL'}) async {
