@@ -2,7 +2,7 @@
 
 A complete AI-powered English learning platform with CET-4, CET-6, IELTS and TOEFL practice.
 
-## Current milestone: Web MVP foundation
+## Current milestone: Offline Android + Windows MVP (alongside the original Web/API backend)
 
 The backend now serves a responsive Chinese/English web interface at `/`, alongside the API documentation at `/docs`.
 
@@ -21,7 +21,7 @@ The backend now serves a responsive Chinese/English web interface at `/`, alongs
 - Flutter Android client with login/register, exam selection, vocabulary review, quizzes, mistake notebook and progress summary
 - GitHub Actions checks for backend syntax/data and Flutter analysis, and builds a downloadable release APK
 
-This is an MVP foundation, not yet a production-ready Duolingo replacement. The bundled vocabulary currently contains 37 curated starter entries across the five study tracks. This is still a small starter set, not a complete syllabus or official exam bank.
+This is an MVP foundation, not yet a production-ready Duolingo replacement. The offline bundle currently contains 67 vocabulary entries, 15 course records and 18 lesson records. These are starter materials only, not complete CET-4/CET-6/IELTS/TOEFL syllabi or official exam papers. Content expansion and licensing review remain required.
 
 ## Run locally
 
@@ -57,19 +57,39 @@ The API creates its required database tables at startup. PostgreSQL data persist
 
 Install Ollama on the host, pull a suitable model, and configure `OLLAMA_BASE_URL` and `OLLAMA_MODEL`. The tutor endpoint returns HTTP 503 when Ollama is unavailable. Core learning APIs do not require a paid AI service.
 
-## Android
+## Android and Windows offline app
 
-The `mobile/` directory contains the Flutter Android client. It supports account login/register, exam-track selection, vocabulary review, meaning-choice and spelling practice, a mistake notebook, and synchronized progress. It stores the session token locally with SharedPreferences.
+The Flutter client now launches directly into the offline learning experience. It does not require registration, a server, or an internet connection for core learning. Learning history is stored in a local SQLite database on each device.
 
-Build an APK from the `mobile/` directory after installing Flutter:
+### Android APK
+
+From the `mobile/` directory:
 
 ```bash
 flutter create --platforms=android --org com.englishmaster --project-name english_master .
 flutter pub get
-flutter build apk --release --dart-define=API_BASE_URL=https://YOUR_API_DOMAIN
+flutter analyze
+flutter build apk --release
 ```
 
-For an Android emulator using a backend on the development computer, use `--dart-define=API_BASE_URL=http://10.0.2.2:8000`. A physical phone must use a backend address reachable from that phone. Use HTTPS for public deployment. GitHub Actions also builds an APK artifact when this branch is pushed.
+The release APK is created at `build/app/outputs/flutter-apk/app-release.apk`. The GitHub Actions workflow also builds and uploads an Android APK artifact.
+
+### Windows desktop
+
+From the `mobile/` directory on Windows with Flutter desktop support installed:
+
+```powershell
+flutter create --platforms=windows --org com.englishmaster --project-name english_master .
+flutter pub get
+flutter analyze
+flutter build windows --release
+```
+
+The release application is created under `build/windows/x64/runner/Release/`. GitHub Actions packages this directory as a ZIP artifact.
+
+### Local data and backup
+
+The app stores its SQLite database in the operating system's application-support directory. The in-app backup action displays a JSON backup that can be copied and saved; the restore action accepts pasted JSON. Keep a copy of this backup when changing devices. The original Web/API backend remains a separate, optional server-based code path and is not required by the offline Flutter client.
 
 ## Next development milestones
 
