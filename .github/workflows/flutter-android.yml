@@ -60,8 +60,16 @@ jobs:
       - name: Run tests
         run: flutter test
 
-      - name: Build release APK
-        run: flutter build apk --release --dart-define=API_BASE_URL=https://example.invalid
+      - name: Build release APK (retry transient Maven errors)
+        run: |
+          for attempt in 1 2 3; do
+            flutter build apk --release --dart-define=API_BASE_URL=https://example.invalid && exit 0
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build attempt $attempt failed; waiting before retry..."
+              sleep $((attempt * 30))
+            fi
+          done
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -105,8 +113,15 @@ jobs:
       - name: Run tests
         run: flutter test
 
-      - name: Build Windows release
-        run: flutter build windows --release
+      - name: Build Windows release (retry transient dependency errors)
+        run: |
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            flutter build windows --release
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            if ($attempt -lt 3) { Start-Sleep -Seconds ($attempt * 30) }
+          }
+          exit 1
+        shell: pwsh
 
       - name: Upload Windows app
         uses: actions/upload-artifact@v4
