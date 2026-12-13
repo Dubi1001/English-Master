@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:http/http.dart' as http;
 
 const apiBaseUrl = String.fromEnvironment(
@@ -342,9 +343,13 @@ class _AiChatPageState extends State<AiChatPage> {
   final TextEditingController input = TextEditingController();
   final ScrollController scroll = ScrollController();
   final FlutterTts voice = FlutterTts();
+  final stt.SpeechToText speech = stt.SpeechToText();
   final List<Map<String, String>> messages = [];
   bool sending = false;
   bool speaking = false;
+  bool listening = false;
+  bool speechAvailable = false;
+  bool autoSpeak = true;
   String level = 'B1';
 
   @override
@@ -355,9 +360,49 @@ class _AiChatPageState extends State<AiChatPage> {
     voice.setSpeechRate(0.44);
     voice.setPitch(1.0);
     voice.setCompletionHandler(() { if (mounted) setState(() => speaking = false); });
+    _initSpeech();
+  }
+
+  Future<void> _initSpeech() async {
+    speechAvailable = await speech.initialize(
+      onStatus: (status) {
+        if (mounted) setState(() => listening = status == 'listening');
+      },
+      onError: (_) {
+        if (mounted) setState(() => listening = false);
+      },
+    );
+    if (mounted) setState(() {});
+  }
+
+  Future<void> toggleListening() async {
+    if (!speechAvailable) {
+      await _initSpeech();
+      if (!speechAvailable) return;
+    }
+    if (speech.isListening) {
+      await speech.stop();
+      return;
+    }
+    await voice.stop();
+    await speech.listen(
+      localeId: 'en_GB',
+      listenFor: const Duration(seconds: 45),
+      pauseFor: const Duration(seconds: 4),
+      partialResults: true,
+      onResult: (result) {
+        input.value = TextEditingValue(
+          text: result.recognizedWords,
+          selection: TextSelection.collapsed(offset: result.recognizedWords.length),
+        );
+        if (mounted) setState(() {});
+      },
+    );
+    if (mounted) setState(() => listening = true);
   }
 
   Future<void> send() async {
+    if (speech.isListening) await speech.stop();
     final text = input.text.trim();
     if (text.isEmpty || sending) return;
     setState(() {
@@ -387,6 +432,9 @@ class _AiChatPageState extends State<AiChatPage> {
         sending = false;
       });
       _scrollDown();
+      if (autoSpeak && data['answer'] != null) {
+        await readAloud(data['answer'].toString());
+      }
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -417,6 +465,7 @@ class _AiChatPageState extends State<AiChatPage> {
     input.dispose();
     scroll.dispose();
     voice.stop();
+    speech.stop();
     super.dispose();
   }
 
@@ -514,11 +563,35 @@ class _AiChatPageState extends State<AiChatPage> {
               },
             ),
       ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+        child: Row(children: [
+          Icon(listening ? Icons.graphic_eq_rounded : Icons.mic_none_rounded,
+            color: listening ? const Color(0xFFE9877D) : const Color(0xFFB49A91), size: 18),
+          const SizedBox(width: 6),
+          Expanded(child: Text(
+            listening ? '正在聆听英式英语…说完后点麦克风停止' : '语音识别：English (UK)',
+            style: const TextStyle(fontSize: 11, color: Color(0xFFB49A91)))),
+          const Text('自动朗读', style: TextStyle(fontSize: 11, color: Color(0xFF9B8178))),
+          Switch.adaptive(value: autoSpeak, onChanged: (v) => setState(() => autoSpeak = v)),
+        ]),
+      ),
       SafeArea(
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
           child: Row(children: [
+            CircleAvatar(
+              radius: 25,
+              backgroundColor: listening ? const Color(0xFFE9877D) : const Color(0xFFFFE4DE),
+              child: IconButton(
+                tooltip: listening ? '停止录音' : '开始语音输入',
+                onPressed: sending ? null : toggleListening,
+                icon: Icon(listening ? Icons.stop_rounded : Icons.mic_rounded,
+                  color: listening ? Colors.white : const Color(0xFFE9877D)),
+              ),
+            ),
+            const SizedBox(width: 8),
             Expanded(child: TextField(
               controller: input,
               minLines: 1, maxLines: 4,
