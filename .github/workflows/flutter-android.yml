@@ -138,6 +138,41 @@ jobs:
           exit 1
         shell: pwsh
 
+      - name: Verify Windows release layout and launch smoke test
+        run: |
+          $release = Resolve-Path "build/windows/x64/runner/Release"
+          $required = @(
+            "english_master.exe",
+            "flutter_windows.dll",
+            "data\app.so",
+            "data\icudtl.dat"
+          )
+          foreach ($relative in $required) {
+            $target = Join-Path $release $relative
+            if (!(Test-Path $target -PathType Leaf)) {
+              throw "Required release file is missing: $relative"
+            }
+          }
+
+          # Record hashes so users can verify the exact files in the release ZIP.
+          Get-ChildItem $release -Recurse -File |
+            Get-FileHash -Algorithm SHA256 |
+            ForEach-Object {
+              "$($_.Hash.ToLower())  $($_.Path.Substring($release.Path.Length + 1))"
+            } |
+            Set-Content (Join-Path $release "SHA256SUMS.txt") -Encoding utf8
+
+          # A process that immediately exits usually indicates a missing runtime
+          # dependency or startup failure. Keep the CI smoke test time-bounded.
+          $app = Start-Process -FilePath (Join-Path $release "english_master.exe") -PassThru
+          Start-Sleep -Seconds 8
+          $app.Refresh()
+          if ($app.HasExited) {
+            throw "English Master exited during the Windows launch smoke test (exit code: $($app.ExitCode))."
+          }
+          Stop-Process -Id $app.Id -Force
+        shell: pwsh
+
       - name: Upload Windows app
         uses: actions/upload-artifact@v4
         with:
