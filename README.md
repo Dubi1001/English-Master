@@ -13,7 +13,7 @@ This repository starts with a runnable MVP foundation. It is not yet a productio
 - Exam tracks: CET-4, CET-6, IELTS and TOEFL
 - 71 curated vocabulary entries across CET-4, CET-6, IELTS and TOEFL tags (starter set, not a complete or official exam bank)
 - Optional Ollama-compatible local AI tutor and multi-turn chat endpoints
-- Flutter Android and Windows vocabulary client build pipeline with swipe navigation and text-to-speech
+- Flutter Android and Windows vocabulary client build pipeline with swipe navigation, text-to-speech and a 10-question multiple-choice vocabulary quiz
 - AI conversation screen with English (UK) speech recognition and spoken replies
 - GitHub Actions checks Flutter analysis and tests, builds Android APK and Windows desktop release artifacts
 
@@ -47,6 +47,10 @@ GitHub Actions checks dependencies, static analysis and tests, then builds an An
 3. CET-4/CET-6/IELTS/TOEFL skill modules and mock tests
 4. AI writing feedback, richer speaking assessment and conversational speaking exercises
 5. Flutter client parity, deployment, backups and security hardening
+
+## Vocabulary quiz
+
+The mobile client includes a 10-question multiple-choice quiz for CET-4, CET-6, IELTS and TOEFL. Questions and answer options are shuffled for each session, immediate feedback is shown after each answer, and the best score is stored locally per exam track.
 
 ## Vocabulary sessions
 
