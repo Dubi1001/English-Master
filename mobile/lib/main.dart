@@ -101,7 +101,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
   Widget build(BuildContext context) {
     final current = words.isEmpty ? null : words[index] as Map<String, dynamic>;
     return Scaffold(
-      body: SafeArea(
+      appBar: AppBar(\n        backgroundColor: const Color(0xFFFFF8F2),\n        elevation: 0,\n        actions: [Padding(padding: const EdgeInsets.only(right: 12), child: FilledButton.tonalIcon(\n          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiChatPage())),\n          icon: const Icon(Icons.chat_bubble_rounded), label: const Text('AI 陪练'),\n        ))],\n      ),\n      body: SafeArea(
         child: loading
           ? const Center(child: CircularProgressIndicator())
           : error != null
@@ -328,5 +328,220 @@ class _VocabularyPageState extends State<VocabularyPage> {
         ),
       ]),
     ),
+  );
+}
+
+
+class AiChatPage extends StatefulWidget {
+  const AiChatPage({super.key});
+  @override
+  State<AiChatPage> createState() => _AiChatPageState();
+}
+
+class _AiChatPageState extends State<AiChatPage> {
+  final TextEditingController input = TextEditingController();
+  final ScrollController scroll = ScrollController();
+  final FlutterTts voice = FlutterTts();
+  final List<Map<String, String>> messages = [];
+  bool sending = false;
+  bool speaking = false;
+  String level = 'B1';
+
+  @override
+  void initState() {
+    super.initState();
+    // Uses the device's available en-GB voice; voice quality varies by device.
+    voice.setLanguage('en-GB');
+    voice.setSpeechRate(0.44);
+    voice.setPitch(1.0);
+    voice.setCompletionHandler(() { if (mounted) setState(() => speaking = false); });
+  }
+
+  Future<void> send() async {
+    final text = input.text.trim();
+    if (text.isEmpty || sending) return;
+    setState(() {
+      messages.add({'role': 'user', 'content': text});
+      input.clear();
+      sending = true;
+    });
+    _scrollDown();
+    try {
+      final response = await http.post(
+        Uri.parse('$apiBaseUrl/api/v1/ai/chat'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'level': level,
+          'messages': messages.map((m) => {
+            'role': m['role'], 'content': m['content']
+          }).toList(),
+        }),
+      );
+      if (response.statusCode != 200) {
+        throw Exception('HTTP ${response.statusCode}');
+      }
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      if (!mounted) return;
+      setState(() {
+        messages.add({'role': 'assistant', 'content': data['answer']?.toString() ?? '抱歉，我没有生成回答。'});
+        sending = false;
+      });
+      _scrollDown();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        messages.add({'role': 'assistant', 'content': '暂时连接不上 AI。请确认服务器已启动，并且 Ollama 正在运行。'});
+        sending = false;
+      });
+      _scrollDown();
+    }
+  }
+
+  void _scrollDown() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (scroll.hasClients) {
+        scroll.animateTo(scroll.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+      }
+    });
+  }
+
+  Future<void> readAloud(String text) async {
+    await voice.stop();
+    setState(() => speaking = true);
+    await voice.speak(text);
+  }
+
+  @override
+  void dispose() {
+    input.dispose();
+    scroll.dispose();
+    voice.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('AI 英语伙伴', style: TextStyle(fontWeight: FontWeight.w800)),
+        Text('British English · 温柔陪你练口语', style: TextStyle(fontSize: 11)),
+      ]),
+      backgroundColor: const Color(0xFFFFF8F2),
+      actions: [
+        PopupMenuButton<String>(
+          initialValue: level,
+          tooltip: '英语水平',
+          onSelected: (v) => setState(() => level = v),
+          itemBuilder: (_) => const [
+            PopupMenuItem(value: 'A1', child: Text('初级 A1')),
+            PopupMenuItem(value: 'A2', child: Text('基础 A2')),
+            PopupMenuItem(value: 'B1', child: Text('中级 B1')),
+            PopupMenuItem(value: 'B2', child: Text('中高级 B2')),
+            PopupMenuItem(value: 'C1', child: Text('高级 C1')),
+          ],
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Center(child: Text(level, style: const TextStyle(fontWeight: FontWeight.bold))),
+          ),
+        ),
+      ],
+    ),
+    body: Column(children: [
+      Container(
+        margin: const EdgeInsets.fromLTRB(14, 8, 14, 8),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFEAE2), borderRadius: BorderRadius.circular(18)),
+        child: const Row(children: [
+          Text('🪄', style: TextStyle(fontSize: 26)),
+          SizedBox(width: 10),
+          Expanded(child: Text(
+            '和 AI 用英语聊天吧！它会温柔纠正语法，并用清晰的英式英语朗读回答。',
+            style: TextStyle(color: Color(0xFF805D53), height: 1.4))),
+        ]),
+      ),
+      Expanded(
+        child: messages.isEmpty
+          ? const Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text('☕', style: TextStyle(fontSize: 48)),
+              SizedBox(height: 12),
+              Text('Hello! Shall we practise English?',
+                style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF715B53))),
+              SizedBox(height: 6),
+              Text('试着用英文介绍一下自己吧～',
+                style: TextStyle(color: Color(0xFFB49A91))),
+            ]))
+          : ListView.builder(
+              controller: scroll,
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+              itemCount: messages.length + (sending ? 1 : 0),
+              itemBuilder: (context, i) {
+                if (i == messages.length) {
+                  return const Padding(padding: EdgeInsets.all(12),
+                    child: Align(alignment: Alignment.centerLeft,
+                      child: Text('AI 正在思考… 💭', style: TextStyle(color: Color(0xFFB49A91)))));
+                }
+                final m = messages[i];
+                final mine = m['role'] == 'user';
+                return Align(
+                  alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+                  child: Container(
+                    constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * .82),
+                    margin: const EdgeInsets.symmetric(vertical: 6),
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: mine ? const Color(0xFFFFDCD4) : Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [BoxShadow(color: const Color(0xFFCA9E91).withValues(alpha: .08), blurRadius: 8)],
+                    ),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(m['content']!, style: const TextStyle(
+                        color: Color(0xFF594943), height: 1.5, fontSize: 15)),
+                      if (!mine) Align(
+                        alignment: Alignment.centerRight,
+                        child: IconButton(
+                          visualDensity: VisualDensity.compact,
+                          tooltip: '用英式英语朗读',
+                          onPressed: () => readAloud(m['content']!),
+                          icon: Icon(Icons.volume_up_rounded,
+                            color: speaking ? const Color(0xFFE9877D) : const Color(0xFFB98A7D)),
+                        ),
+                      ),
+                    ]),
+                  ),
+                );
+              },
+            ),
+      ),
+      SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+          child: Row(children: [
+            Expanded(child: TextField(
+              controller: input,
+              minLines: 1, maxLines: 4,
+              textInputAction: TextInputAction.send,
+              onSubmitted: (_) => send(),
+              decoration: InputDecoration(
+                hintText: '输入英文或中文，开始聊天…',
+                filled: true, fillColor: Colors.white,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
+              ),
+            )),
+            const SizedBox(width: 8),
+            CircleAvatar(
+              radius: 25, backgroundColor: const Color(0xFFFFA69B),
+              child: IconButton(
+                onPressed: sending ? null : send,
+                icon: const Icon(Icons.send_rounded, color: Colors.white),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    ]),
   );
 }
