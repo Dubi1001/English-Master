@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:http/http.dart' as http;
@@ -214,38 +215,63 @@ class _VocabularyPageState extends State<VocabularyPage> {
     if (index < words.length - 1) await move(1);
   }
 
+  Future<List<dynamic>> _loadOfflineWords() async {
+    final raw = await rootBundle.loadString('assets/vocabulary.json');
+    return (jsonDecode(raw) as List<dynamic>).toList();
+  }
+
   Future<void> loadWords() async {
+    setState(() {
+      loading = true;
+      error = null;
+    });
+    List<dynamic> fetched = [];
+    var loadedFromOffline = false;
     try {
-      final response = await http.get(
-        Uri.parse('$apiBaseUrl/api/v1/vocabulary?limit=200&shuffle=true${selectedExam == 'ALL' ? '' : '&exam=$selectedExam'}'),
-      );
-      if (response.statusCode != 200) {
-        throw Exception('HTTP ${response.statusCode}');
-      }
-      if (!mounted) return;
-      setState(() {
-        var fetched = (jsonDecode(response.body) as List<dynamic>).toList();
-        if (reviewMode) {
-          final reviewIds = <String>{...wrongIds, ...dueIds};
-          fetched = fetched.where((w) =>
-            reviewIds.contains((w['id'] ?? w['word']).toString())).toList();
-        }
-        fetched.shuffle(Random.secure());
-        final requestedCount = int.tryParse(countController.text.trim()) ?? 10;
-        words = fetched.take(requestedCount.clamp(1, 200).toInt()).toList();
-        index = 0;
-        loading = false;
-        error = words.isEmpty
-            ? (reviewMode ? '这个考试词库暂时没有待复习错词。' : '词库暂时是空的，稍后再来看看吧。')
-            : null;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        error = '暂时连接不上学习服务，请检查网络或服务器。';
-        loading = false;
-      });
+      // The bundled dataset makes the core vocabulary experience work without a server.
+      fetched = await _loadOfflineWords();
+      loadedFromOffline = true;
+    } catch (_) {
+      // Continue to the configured API if the bundled asset is unavailable.
     }
+
+    if (fetched.isEmpty) {
+      try {
+        final response = await http.get(
+          Uri.parse('$apiBaseUrl/api/v1/vocabulary?limit=200&shuffle=true${selectedExam == 'ALL' ? '' : '&exam=$selectedExam'}'),
+        ).timeout(const Duration(seconds: 8));
+        if (response.statusCode == 200) {
+          fetched = (jsonDecode(response.body) as List<dynamic>).toList();
+        }
+      } catch (_) {
+        // The offline dataset is the normal path; API access is optional.
+      }
+    }
+
+    if (!mounted) return;
+    setState(() {
+      if (selectedExam != 'ALL') {
+        fetched = fetched.where((w) =>
+          ((w['exam_tags'] as List<dynamic>?) ?? const [])
+            .map((tag) => tag.toString()).contains(selectedExam)).toList();
+      }
+      if (reviewMode) {
+        final reviewIds = <String>{...wrongIds, ...dueIds};
+        fetched = fetched.where((w) =>
+          reviewIds.contains((w['id'] ?? w['word']).toString())).toList();
+      }
+      fetched.shuffle(Random.secure());
+      final requestedCount = int.tryParse(countController.text.trim()) ?? 10;
+      words = fetched.take(requestedCount.clamp(1, 200).toInt()).toList();
+      index = 0;
+      loading = false;
+      error = words.isEmpty
+          ? (reviewMode ? '这个考试词库暂时没有待复习错词。' : '当前筛选下暂时没有词汇。')
+          : null;
+      if (words.isNotEmpty && loadedFromOffline) {
+        // No server required for vocabulary browsing, pronunciation or local practice.
+      }
+    });
   }
 
   Future<void> speak() async {
