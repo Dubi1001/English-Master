@@ -58,7 +58,9 @@ The learner can select a vocabulary track (All, CET-4, CET-6, IELTS or TOEFL), e
 
 ## Content and licensing
 
-The current 71-word vocabulary set is an original curated starter dataset. It is not a complete CET-4/CET-6/IELTS/TOEFL word list and does not claim official exam coverage. Expand it with original, public-domain, openly licensed or properly licensed material; do not redistribute copyrighted test papers without permission. Use original, public-domain, openly licensed or properly licensed material for exam preparation; do not redistribute copyrighted test papers without permission.
+The app currently contains 5,278 syllabus-based CET entries from `exam-data/CETVocabulary`, plus 8 legacy starter entries (5,286 total). The app has 4,030 CET4-tagged and 1,261 CET6-tagged entries. The upstream dataset marks 1,253 words as CET-6; the app's tag totals also include overlapping legacy entries. This is a substantial study corpus, not a verified complete or current official word list: the NEEA syllabus PDF describes 5,418 headwords. Source, modifications, license terms and Bilibili references are documented in `backend/data/CET_VOCABULARY_ATTRIBUTION.md`.
+
+The imported dataset is licensed CC BY-NC-SA 4.0 and is intended for non-commercial learning. Redistribution of the dataset or adaptations must retain attribution, indicate changes and use the same license. Do not use it commercially without separate permission. Third-party exam-paper example sentences and paid Bilibili course materials are not copied into the app. Context sentences are generated as original examples by the user's configured local Ollama model.
 
 ## License
 
@@ -72,7 +74,7 @@ The mobile app stores mastered-word and review-word IDs locally on the device us
 
 ## Spelling and listening dictation
 
-The mobile client includes a short dictation session for CET-4, CET-6, IELTS or TOEFL. It plays each selected word with the device's English (UK) text-to-speech voice, accepts typed spelling, provides an optional Chinese meaning hint, checks answers immediately, and stores the best score and missed-word IDs locally for each exam track. Sessions contain up to 10 randomly selected words from the currently available starter dataset. This is word-level dictation, not yet a full sentence listening exercise.
+The mobile client includes a short dictation session for CET-4, CET-6, IELTS or TOEFL. It plays each selected word with the device's English (UK) text-to-speech voice, accepts typed spelling, provides an optional Chinese meaning hint, checks answers immediately, and stores the best score and missed-word IDs locally for each exam track. Sessions contain up to 10 randomly selected words from the selected exam track. This is word-level dictation, not yet a full sentence listening exercise.
 
 
 ## CET-4 / CET-6 vocabulary corpus and contextual memorisation
@@ -82,3 +84,8 @@ The API serves the expanded syllabus dataset from `backend/data/cet_vocabulary.j
 Each word card can request an original contextual example sentence and Chinese translation from the configured local Ollama model. Generated examples are cached on the device and can be played with text-to-speech. This avoids redistributing third-party example sentences from exam papers or paid video courses. Context generation requires the backend to reach a running Ollama service; the vocabulary list itself remains available without AI. Official reference: https://cet.neea.edu.cn/res/Home/1704/55b02330ac17274664f06d9d3db8249d.pdf
 
 The imported vocabulary dataset is licensed **CC BY-NC-SA 4.0** and is intended for non-commercial use. Attribution, modification notes and redistribution obligations are documented in `backend/data/CET_VOCABULARY_ATTRIBUTION.md`. Do not use this dataset commercially without separate permission. Bilibili courses are linked only as learning references; paid course material and video transcripts are not copied into the app.
+
+
+## Bilibili learning resources
+
+The mobile home screen includes a Bilibili resources page with curated CET-4/CET-6 vocabulary explanations, listening/reading practice and contextual-memory references. Links open on Bilibili; videos, paid handouts and transcripts are not downloaded or redistributed. The vocabulary data itself comes from the separately attributed syllabus-based dataset, not by copying creators' course materials.
