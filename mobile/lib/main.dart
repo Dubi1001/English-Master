@@ -117,7 +117,9 @@ class _VocabularyPageState extends State<VocabularyPage> {
         words = fetched.take(requestedCount.clamp(1, 200).toInt()).toList();
         index = 0;
         loading = false;
-        error = words.isEmpty ? '词库暂时是空的，稍后再来看看吧。' : null;
+        error = words.isEmpty
+            ? (reviewMode ? '这个考试词库暂时没有待复习错词。' : '词库暂时是空的，稍后再来看看吧。')
+            : null;
       });
     } catch (e) {
       if (!mounted) return;
