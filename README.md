@@ -11,7 +11,7 @@ This repository starts with a runnable MVP foundation. It is not yet a productio
 - FastAPI backend with health, course, exam and vocabulary endpoints
 - PostgreSQL and Redis services through Docker Compose
 - Exam tracks: CET-4, CET-6, IELTS and TOEFL
-- 71 curated vocabulary entries across CET-4, CET-6, IELTS and TOEFL tags (starter set, not a complete or official exam bank)
+- 5,278-word CET-4/CET-6 syllabus corpus (plus 8 legacy starter entries), with 4,030 CET-4-tagged and 1,261 CET-6-tagged entries in the app; source and dataset licensing are documented in `backend/data/CET_VOCABULARY_ATTRIBUTION.md`
 - Optional Ollama-compatible local AI tutor and multi-turn chat endpoints
 - Flutter Android and Windows vocabulary client build pipeline with swipe navigation, text-to-speech, a 10-question multiple-choice quiz and exam-specific spelling dictation
 - AI conversation screen with English (UK) speech recognition and spoken replies
@@ -73,3 +73,12 @@ The mobile app stores mastered-word and review-word IDs locally on the device us
 ## Spelling and listening dictation
 
 The mobile client includes a short dictation session for CET-4, CET-6, IELTS or TOEFL. It plays each selected word with the device's English (UK) text-to-speech voice, accepts typed spelling, provides an optional Chinese meaning hint, checks answers immediately, and stores the best score and missed-word IDs locally for each exam track. Sessions contain up to 10 randomly selected words from the currently available starter dataset. This is word-level dictation, not yet a full sentence listening exercise.
+
+
+## CET-4 / CET-6 vocabulary corpus and contextual memorisation
+
+The API serves the expanded syllabus dataset from `backend/data/cet_vocabulary.json`. It contains 5,278 entries adapted from the 2016 revised national CET-4/CET-6 syllabus corpus; the upstream dataset marks 1,253 entries as CET-6. The project preserves eight additional legacy starter entries. The app uses the syllabus level marker to separate CET-4 and CET-6 tracks and randomizes samples across the full selected track rather than only the first page.
+
+Each word card can request an original contextual example sentence and Chinese translation from the configured local Ollama model. Generated examples are cached on the device and can be played with text-to-speech. This avoids redistributing third-party example sentences from exam papers or paid video courses. Context generation requires the backend to reach a running Ollama service; the vocabulary list itself remains available without AI.
+
+The imported vocabulary dataset is licensed **CC BY-NC-SA 4.0** and is intended for non-commercial use. Attribution, modification notes and redistribution obligations are documented in `backend/data/CET_VOCABULARY_ATTRIBUTION.md`. Do not use this dataset commercially without separate permission. Bilibili courses are linked only as learning references; paid course material and video transcripts are not copied into the app.
