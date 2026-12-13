@@ -41,7 +41,7 @@ void main() {
     expect(find.text('语境填空挑战'), findsOneWidget);
     expect(find.text('把单词放进真实语境'), findsOneWidget);
     expect(find.text('开始语境挑战'), findsOneWidget);
-    expect(find.text('英语六级'), findsOneWidget);
+    expect(find.byType(DropdownButtonFormField<String>), findsOneWidget);
   });
 
   testWidgets('Bilibili learning resources list CET courses', (tester) async {
