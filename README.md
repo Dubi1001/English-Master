@@ -48,6 +48,10 @@ A GitHub Actions workflow checks Flutter dependencies, static analysis, tests an
 4. AI writing feedback, richer speaking assessment and conversational speaking exercises
 5. Flutter client parity, deployment, backups and security hardening
 
+## Vocabulary sessions
+
+The Android learner can select a vocabulary track (All, CET-4, CET-6, IELTS or TOEFL), enter a custom session size from 1 to 200 words, and start a newly shuffled session. The backend vocabulary endpoint also supports exam filtering with `?exam=CET6` and optional server-side random ordering with `?shuffle=true`.
+
 ## Content and licensing
 
 The current 48-word vocabulary set is an original curated starter dataset. It is not a complete CET-4/CET-6/IELTS/TOEFL word list and does not claim official exam coverage. Expand it with original, public-domain, openly licensed or properly licensed material; do not redistribute copyrighted test papers without permission. Use original, public-domain, openly licensed or properly licensed material for exam preparation; do not redistribute copyrighted test papers without permission.
