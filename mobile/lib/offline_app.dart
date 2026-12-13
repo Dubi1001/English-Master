@@ -46,8 +46,8 @@ class _PracticePageState extends State<PracticePage>{
  Map<String,Object?>? word;List<String> options=[];String mode='meaning'; String? feedback;final input=TextEditingController();
  @override void initState(){super.initState();next();}
  @override void didUpdateWidget(covariant PracticePage old){super.didUpdateWidget(old);if(old.exam!=widget.exam)next();}
- Future<void> next() async {input.clear();feedback=null;word=await LocalDatabase.instance.randomWord(exam:widget.exam);if(word!=null&&mode=='meaning'){final all=await LocalDatabase.instance.vocabulary(exam:widget.exam);options=all.where((x)=>x['id']!=word!['id']).toList()..shuffle();options=[word!['meaning'].toString(),...options.take(3).map((x)=>x['meaning'].toString())]..shuffle();}if(mounted)setState((){});}
- Future<void> submit(String value) async {if(word==null||feedback!=null)return;final r=await LocalDatabase.instance.checkAnswer(word!['id'].toString(),mode,value);if(mounted)setState(()=>feedback=(r['correct']==true?'正确！':'正确答案：'+r['correct_answer'].toString())+'\n'+(r['example']??''));}
+ Future<void> next() async {input.clear();feedback=null;word=await LocalDatabase.instance.randomWord(exam:widget.exam);if(word!=null&&mode=='meaning'){final all=await LocalDatabase.instance.vocabulary(exam:widget.exam);final distractors=all.where((x)=>x['id']!=word!['id']).map((x)=>x['meaning'].toString()).toList()..shuffle();options=[word!['meaning'].toString(),...distractors.take(3)]..shuffle();}if(mounted)setState((){});}
+ Future<void> submit(String value) async {if(word==null||feedback!=null)return;final r=await LocalDatabase.instance.checkAnswer(word!['id'].toString(),mode,value);if(mounted)setState(()=>feedback=(r['correct']==true?'正确！':'正确答案：'+r['correct_answer'].toString())+'\n'+(r['example']??'').toString());}
  @override Widget build(BuildContext context){if(word==null)return const Center(child:Text('当前方向暂无词汇'));return ListView(padding:const EdgeInsets.all(20),children:[SegmentedButton<String>(segments:const [ButtonSegment(value:'meaning',label:Text('选择释义')),ButtonSegment(value:'spelling',label:Text('英文拼写'))],selected:{mode},onSelectionChanged:(v){mode=v.first;next();}),const SizedBox(height:24),Text(mode=='meaning'?word!['word'].toString():word!['meaning'].toString(),textAlign:TextAlign.center,style:const TextStyle(fontSize:30,fontWeight:FontWeight.bold)),if(mode=='meaning')for(final o in options)OutlinedButton(onPressed:feedback==null?()=>submit(o):null,child:Text(o)),if(mode=='spelling')TextField(controller:input,decoration:const InputDecoration(labelText:'输入英文单词'),onSubmitted:submit),if(mode=='spelling')FilledButton(onPressed:feedback==null?()=>submit(input.text):null,child:const Text('提交')),if(feedback!=null)Card(child:Padding(padding:const EdgeInsets.all(12),child:Text(feedback!))),FilledButton(onPressed:next,child:const Text('下一题'))]);}
  @override void dispose(){input.dispose();super.dispose();}
 }
@@ -66,4 +66,70 @@ class _CoursesPageState extends State<CoursesPage>{
  await showDialog<void>(context:context,builder:(ctx)=>AlertDialog(title:Text(l['title'].toString()),content:SizedBox(width:560,child:SingleChildScrollView(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:widgets))),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('关闭')),FilledButton(onPressed:() async {await LocalDatabase.instance.completeLesson(l['id'].toString());if(ctx.mounted)Navigator.pop(ctx);load();},child:const Text('标记完成'))]));
  }
 }
-class ProgressPage extends StatelessWidget {const ProgressPage({super.key});@override Widget build(BuildContext context)=>FutureBuilder<Map<String,int>>(future:LocalDatabase.instance.summary(),builder:(context,s){final data=s.data??{};return ListView(padding:const EdgeInsets.all(18),children:[const Text('学习统计',style:TextStyle(fontSize:23,fontWeight:FontWeight.bold)),for(final e in {'tracked_words':'已学词汇','currently_due':'待复习','lessons_completed':'完成课程','practice_attempts':'刷题次数'}.entries)Card(child:ListTile(title:Text(e.value),trailing:Text((data[e.key]??0).toString(),style:const TextStyle(fontSize:22)))),const Text('错题本',style:TextStyle(fontSize:20,fontWeight:FontWeight.bold)),FutureBuilder<List<Map<String,Object?>>>(future:LocalDatabase.instance.mistakes(),builder:(context,m)=>Column(children:[for(final x in m.data??[])ListTile(title:Text(x['word'].toString()),subtitle:Text(x['meaning'].toString()),trailing:Text('错 '+x['wrong_count'].toString()+' 次')),if(m.hasData&&m.data!.isEmpty)const Text('暂无错题')]))]);}}
+class ProgressPage extends StatelessWidget {
+  const ProgressPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Map<String, int>>(
+      future: LocalDatabase.instance.summary(),
+      builder: (context, snapshot) {
+        final data = snapshot.data ?? <String, int>{};
+        const labels = {
+          'tracked_words': '已学词汇',
+          'currently_due': '待复习',
+          'lessons_completed': '完成课程',
+          'practice_attempts': '刷题次数',
+        };
+        return ListView(
+          padding: const EdgeInsets.all(18),
+          children: [
+            const Text(
+              '学习统计',
+              style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+            ),
+            for (final entry in labels.entries)
+              Card(
+                child: ListTile(
+                  title: Text(entry.value),
+                  trailing: Text(
+                    (data[entry.key] ?? 0).toString(),
+                    style: const TextStyle(fontSize: 22),
+                  ),
+                ),
+              ),
+            const Text(
+              '错题本',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            FutureBuilder<List<Map<String, Object?>>>(
+              future: LocalDatabase.instance.mistakes(),
+              builder: (context, mistakesSnapshot) {
+                final mistakes = mistakesSnapshot.data ?? [];
+                if (mistakesSnapshot.connectionState != ConnectionState.done) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (mistakes.isEmpty) {
+                  return const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: Text('暂无错题'),
+                  );
+                }
+                return Column(
+                  children: [
+                    for (final item in mistakes)
+                      ListTile(
+                        title: Text(item['word'].toString()),
+                        subtitle: Text(item['meaning'].toString()),
+                        trailing: Text('错 ${item['wrong_count']} 次'),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
