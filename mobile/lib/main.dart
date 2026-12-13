@@ -55,6 +55,9 @@ class _VocabularyPageState extends State<VocabularyPage> {
   final Set<String> wrongIds = <String>{};
   final Map<String, Map<String, dynamic>> reviewSchedule =
       <String, Map<String, dynamic>>{};
+  final Map<String, Map<String, String>> contextCache =
+      <String, Map<String, String>>{};
+  bool contextLoading = false;
 
   Set<String> get dueIds {
     final now = DateTime.now().toUtc();
@@ -77,7 +80,67 @@ class _VocabularyPageState extends State<VocabularyPage> {
     tts.setCompletionHandler(() => setState(() => speaking = false));
     tts.setCancelHandler(() => setState(() => speaking = false));
     _loadProgress();
+    _loadContextCache();
     loadWords();
+  }
+
+  Future<void> _loadContextCache() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString('vocabulary_context_cache');
+    if (raw == null || !mounted) return;
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      setState(() {
+        contextCache
+          ..clear()
+          ..addAll(decoded.map((key, value) => MapEntry(
+            key, Map<String, String>.from(value as Map))));
+      });
+    } catch (_) {
+      // Ignore an outdated or malformed local cache.
+    }
+  }
+
+  Future<void> _generateContext() async {
+    if (words.isEmpty || contextLoading) return;
+    final current = words[index] as Map<String, dynamic>;
+    final word = current['word'].toString();
+    setState(() => contextLoading = true);
+    try {
+      final response = await http.post(
+        Uri.parse('$apiBaseUrl/api/v1/ai/vocabulary-context'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'word': word,
+          'meaning': current['meaning'].toString(),
+          'level': current['level']?.toString() ?? 'B1',
+        }),
+      );
+      if (response.statusCode != 200) {
+        throw Exception('本地 AI 暂不可用（HTTP ${response.statusCode}）');
+      }
+      final data = Map<String, dynamic>.from(jsonDecode(response.body));
+      final context = <String, String>{
+        'sentence': data['sentence'].toString(),
+        'translation': data['translation'].toString(),
+      };
+      contextCache[word] = context;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('vocabulary_context_cache', jsonEncode(contextCache));
+      if (!mounted) return;
+      setState(() => contextLoading = false);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => contextLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('生成语境失败：${e.toString().replaceFirst('Exception: ', '')}')),
+      );
+    }
+  }
+
+  Future<void> _speakContext(String sentence) async {
+    await tts.stop();
+    await tts.speak(sentence);
   }
 
   Future<void> _loadProgress() async {
@@ -507,14 +570,68 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                       ),
                                     ),
                                     const SizedBox(height: 18),
-                                    Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Text('例句  ·  ${current['example'] ?? ''}',
-                                        textAlign: TextAlign.left,
-                                        style: const TextStyle(fontSize: 14,
-                                          height: 1.6, color: Color(0xFF8D7770))),
+                                    if ((current['example'] ?? '').toString().isNotEmpty)
+                                      Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: Text('例句  ·  ${current['example']}',
+                                          textAlign: TextAlign.left,
+                                          style: const TextStyle(fontSize: 13,
+                                            height: 1.45, color: Color(0xFF8D7770))),
+                                      ),
+                                    const SizedBox(height: 8),
+                                    if (contextCache[current['word']] != null) ...[
+                                      Container(
+                                        width: double.infinity,
+                                        padding: const EdgeInsets.all(12),
+                                        decoration: BoxDecoration(
+                                          color: const Color(0xFFEFF8F0),
+                                          borderRadius: BorderRadius.circular(16),
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                const Expanded(child: Text('🌱 AI 语境背诵',
+                                                  style: TextStyle(fontSize: 12,
+                                                    fontWeight: FontWeight.w800,
+                                                    color: Color(0xFF64856A)))),
+                                                IconButton(
+                                                  visualDensity: VisualDensity.compact,
+                                                  tooltip: '朗读语境例句',
+                                                  onPressed: () => _speakContext(
+                                                    contextCache[current['word']]!['sentence']!),
+                                                  icon: const Icon(Icons.volume_up_rounded, size: 20),
+                                                ),
+                                              ],
+                                            ),
+                                            Text(contextCache[current['word']]!['sentence']!,
+                                              style: const TextStyle(fontSize: 14,
+                                                height: 1.45, color: Color(0xFF506B55))),
+                                            const SizedBox(height: 4),
+                                            Text(contextCache[current['word']]!['translation']!,
+                                              style: const TextStyle(fontSize: 12,
+                                                color: Color(0xFF829783))),
+                                          ],
+                                        ),
+                                      ),
+                                    ] else
+                                      SizedBox(
+                                        width: double.infinity,
+                                        child: OutlinedButton.icon(
+                                          onPressed: contextLoading ? null : _generateContext,
+                                          icon: contextLoading
+                                              ? const SizedBox(width: 16, height: 16,
+                                                  child: CircularProgressIndicator(strokeWidth: 2))
+                                              : const Icon(Icons.auto_awesome_rounded, size: 18),
+                                          label: Text(contextLoading ? '正在生成语境…' : 'AI 生成语境背诵'),
+                                        ),
+                                      ),
+                                    const SizedBox(height: 6),
+                                    const Text('👉 向右滑动，认识下一个单词',
+                                      style: TextStyle(fontSize: 12,
+                                        color: Color(0xFFCC9B8E)),
                                     ),
-                                    const Spacer(),
                                     const Text('👉 向右滑动，认识下一个单词',
                                       style: TextStyle(fontSize: 13,
                                         color: Color(0xFFCC9B8E))),
