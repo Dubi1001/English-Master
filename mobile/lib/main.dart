@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 const apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
@@ -47,6 +48,8 @@ class _VocabularyPageState extends State<VocabularyPage> {
   bool loading = true;
   bool speaking = false;
   String? error;
+  final Set<String> masteredIds = <String>{};
+  final Set<String> wrongIds = <String>{};
 
   @override
   void initState() {
@@ -57,7 +60,30 @@ class _VocabularyPageState extends State<VocabularyPage> {
     tts.setStartHandler(() => setState(() => speaking = true));
     tts.setCompletionHandler(() => setState(() => speaking = false));
     tts.setCancelHandler(() => setState(() => speaking = false));
+    _loadProgress();
     loadWords();
+  }
+
+  Future<void> _loadProgress() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      masteredIds.addAll(prefs.getStringList('mastered_words') ?? <String>[]);
+      wrongIds.addAll(prefs.getStringList('wrong_words') ?? <String>[]);
+    });
+  }
+
+  Future<void> _markCurrent(bool mastered) async {
+    if (words.isEmpty) return;
+    final id = (words[index]['id'] ?? words[index]['word']).toString();
+    setState(() {
+      if (mastered) { masteredIds.add(id); wrongIds.remove(id); }
+      else { wrongIds.add(id); masteredIds.remove(id); }
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('mastered_words', masteredIds.toList());
+    await prefs.setStringList('wrong_words', wrongIds.toList());
+    if (index < words.length - 1) await move(1);
   }
 
   Future<void> loadWords() async {
@@ -383,6 +409,22 @@ class _VocabularyPageState extends State<VocabularyPage> {
                         ),
                       ),
                     ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                    child: Row(children: [
+                      Expanded(child: OutlinedButton.icon(
+                        onPressed: () => _markCurrent(false),
+                        icon: const Icon(Icons.refresh_rounded),
+                        label: const Text('还不认识 · 加入复习'),
+                      )),
+                      const SizedBox(width: 12),
+                      Expanded(child: FilledButton.icon(
+                        onPressed: () => _markCurrent(true),
+                        icon: const Icon(Icons.check_circle_outline_rounded),
+                        label: const Text('认识了'),
+                      )),
+                    ]),
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 8, 24, 18),
