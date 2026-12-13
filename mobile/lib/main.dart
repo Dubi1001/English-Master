@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'quiz_page.dart';
 import 'spelling_page.dart';
 import 'learning_resources_page.dart';
+import 'context_cloze_page.dart';
 
 const apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
@@ -289,6 +290,15 @@ class _VocabularyPageState extends State<VocabularyPage> {
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const SpellingPracticePage())),
             icon: const Icon(Icons.edit_note_rounded),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(right: 6),
+          child: IconButton.filledTonal(
+            tooltip: '语境填空',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ContextClozePage())),
+            icon: const Icon(Icons.menu_book_rounded),
           ),
         ),
         Padding(
