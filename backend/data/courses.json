@@ -1,7 +1,143 @@
 [
-  {"id":"general-a1","title":"Everyday English Foundations","level":"A1","exam_tags":["GENERAL"],"description":"Basic greetings, introductions and everyday phrases."},
-  {"id":"cet4-vocab-core","title":"CET-4 Core Vocabulary","level":"B1","exam_tags":["CET4"],"description":"Build a foundation of frequently used CET-4 vocabulary."},
-  {"id":"cet6-academic","title":"CET-6 Academic Vocabulary","level":"B2","exam_tags":["CET6"],"description":"Practice academic vocabulary and contextual meanings."},
-  {"id":"ielts-academic","title":"IELTS Academic Vocabulary","level":"B2","exam_tags":["IELTS"],"description":"Topic vocabulary, collocations and paraphrasing."},
-  {"id":"toefl-campus","title":"TOEFL Academic English","level":"B2","exam_tags":["TOEFL"],"description":"Academic vocabulary and campus/classroom contexts."}
+  {
+    "id": "general-a1",
+    "title": "Everyday English Foundations",
+    "level": "A1",
+    "exam_tags": [
+      "GENERAL"
+    ],
+    "description": "Basic greetings, introductions and everyday phrases."
+  },
+  {
+    "id": "cet4-vocab-core",
+    "title": "CET-4 Core Vocabulary",
+    "level": "B1",
+    "exam_tags": [
+      "CET4"
+    ],
+    "description": "Build a foundation of frequently used CET-4 vocabulary."
+  },
+  {
+    "id": "cet6-academic",
+    "title": "CET-6 Academic Vocabulary",
+    "level": "B2",
+    "exam_tags": [
+      "CET6"
+    ],
+    "description": "Practice academic vocabulary and contextual meanings."
+  },
+  {
+    "id": "ielts-academic",
+    "title": "IELTS Academic Vocabulary",
+    "level": "B2",
+    "exam_tags": [
+      "IELTS"
+    ],
+    "description": "Topic vocabulary, collocations and paraphrasing."
+  },
+  {
+    "id": "toefl-campus",
+    "title": "TOEFL Academic English",
+    "level": "B2",
+    "exam_tags": [
+      "TOEFL"
+    ],
+    "description": "Academic vocabulary and campus/classroom contexts."
+  },
+  {
+    "id": "general-a2-daily-life",
+    "title": "Everyday Communication",
+    "level": "A2",
+    "exam_tags": [
+      "GENERAL"
+    ],
+    "description": "Daily routines, shopping, travel, directions and practical conversations."
+  },
+  {
+    "id": "general-b1-grammar",
+    "title": "Grammar in Context",
+    "level": "B1",
+    "exam_tags": [
+      "GENERAL",
+      "CET4"
+    ],
+    "description": "Tenses, clauses, comparison, passive voice and sentence patterns through examples."
+  },
+  {
+    "id": "general-b1-listening",
+    "title": "Listening Foundations",
+    "level": "B1",
+    "exam_tags": [
+      "GENERAL",
+      "CET4"
+    ],
+    "description": "Short dialogues, key-word recognition, gist and detail listening practice."
+  },
+  {
+    "id": "general-b2-reading",
+    "title": "Reading Strategies",
+    "level": "B2",
+    "exam_tags": [
+      "GENERAL",
+      "CET4",
+      "CET6",
+      "IELTS",
+      "TOEFL"
+    ],
+    "description": "Skimming, scanning, inference, reference and paragraph structure."
+  },
+  {
+    "id": "cet4-core-skills",
+    "title": "CET-4 Integrated Practice",
+    "level": "B1",
+    "exam_tags": [
+      "CET4"
+    ],
+    "description": "Vocabulary in context, cloze, reading comprehension, listening and translation drills."
+  },
+  {
+    "id": "cet6-advanced-reading",
+    "title": "CET-6 Advanced Reading",
+    "level": "C1",
+    "exam_tags": [
+      "CET6"
+    ],
+    "description": "Long-form academic reading, argument structure, inference and paraphrase recognition."
+  },
+  {
+    "id": "ielts-listening-reading",
+    "title": "IELTS Listening & Reading",
+    "level": "B2",
+    "exam_tags": [
+      "IELTS"
+    ],
+    "description": "Question types, distractor awareness, matching, completion and passage analysis."
+  },
+  {
+    "id": "ielts-writing-speaking",
+    "title": "IELTS Writing & Speaking",
+    "level": "B2",
+    "exam_tags": [
+      "IELTS"
+    ],
+    "description": "Task 1/Task 2 planning, coherent arguments, speaking fluency and topic development."
+  },
+  {
+    "id": "toefl-academic-listening",
+    "title": "TOEFL Academic Listening",
+    "level": "B2",
+    "exam_tags": [
+      "TOEFL"
+    ],
+    "description": "Lecture structure, note-taking, speaker purpose and academic detail recognition."
+  },
+  {
+    "id": "toefl-speaking-writing",
+    "title": "TOEFL Speaking & Writing",
+    "level": "B2",
+    "exam_tags": [
+      "TOEFL"
+    ],
+    "description": "Integrated academic responses, evidence selection, organization and timed practice."
+  }
 ]
