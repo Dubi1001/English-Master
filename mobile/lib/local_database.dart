@@ -217,4 +217,65 @@ class LocalDatabase {
       }
     });
   }
+
+  Future<List<Map<String, Object?>>> dueVocabulary({String exam = 'ALL'}) async {
+    final db = await database;
+    final rows = await db.rawQuery('''
+      SELECT v.*, r.due_at, r.review_count
+      FROM vocabulary v LEFT JOIN vocabulary_reviews r ON r.vocabulary_id = v.id
+      WHERE r.vocabulary_id IS NULL OR r.due_at <= ?
+      ORDER BY COALESCE(r.due_at, '') ASC, v.word COLLATE NOCASE
+    ''', [DateTime.now().toIso8601String()]);
+    if (exam == 'ALL') return rows;
+    return rows.where((row) =>
+      (jsonDecode(row['exam_tags'] as String) as List).contains(exam)).toList();
+  }
+
+  Future<List<Map<String, Object?>>> mistakes() async {
+    final db = await database;
+    return db.rawQuery('''
+      SELECT v.*, COUNT(a.id) AS wrong_count
+      FROM practice_attempts a JOIN vocabulary v ON v.id = a.vocabulary_id
+      WHERE a.correct = 0 GROUP BY v.id ORDER BY wrong_count DESC, v.word
+    ''');
+  }
+
+  Future<List<String>> completedLessonIds() async {
+    final db = await database;
+    final rows = await db.query('lesson_completions', columns: ['lesson_id']);
+    return rows.map((row) => row['lesson_id'] as String).toList();
+  }
+
+  Future<Map<String, Object?>?> randomWord({String exam = 'ALL'}) async {
+    final rows = await vocabulary(exam: exam);
+    if (rows.isEmpty) return null;
+    rows.shuffle();
+    return rows.first;
+  }
+
+  Future<Map<String, Object?>> checkAnswer(String vocabularyId,
+      String mode, String answer) async {
+    final db = await database;
+    final rows = await db.query('vocabulary',
+      where: 'id = ?', whereArgs: [vocabularyId], limit: 1);
+    if (rows.isEmpty) throw StateError('找不到该单词');
+    final word = rows.first;
+    final expected = mode == 'spelling'
+      ? word['word'].toString().toLowerCase()
+      : word['meaning'].toString().toLowerCase();
+    final correct = expected == answer.trim().toLowerCase();
+    await recordAttempt(vocabularyId, mode, answer, correct);
+    return {'correct': correct, 'correct_answer':
+      mode == 'spelling' ? word['word'] : word['meaning'],
+      'example': word['example']};
+  }
+
+  Future<int> completedToday() async {
+    final db = await database;
+    final day = DateTime.now().toIso8601String().substring(0, 10);
+    return Sqflite.firstIntValue(await db.rawQuery(
+      'SELECT COUNT(*) FROM lesson_completions WHERE substr(completed_at,1,10)=?',
+      [day])) ?? 0;
+  }
+
 }
