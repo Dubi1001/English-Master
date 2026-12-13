@@ -166,3 +166,44 @@ jobs:
           name: english-master-android-apk
           path: mobile/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+
+  windows-check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Preserve Flutter source files
+        shell: pwsh
+        run: |
+          Copy-Item mobile/lib/main.dart $env:RUNNER_TEMP/main.dart
+          Copy-Item mobile/pubspec.yaml $env:RUNNER_TEMP/pubspec.yaml
+      - name: Generate Windows platform scaffolding
+        working-directory: mobile
+        run: flutter create --platforms=windows --org com.englishmaster --project-name english_master .
+      - name: Restore Flutter source files
+        shell: pwsh
+        run: |
+          Copy-Item $env:RUNNER_TEMP/main.dart mobile/lib/main.dart -Force
+          Copy-Item $env:RUNNER_TEMP/pubspec.yaml mobile/pubspec.yaml -Force
+          if (Test-Path mobile/test/widget_test.dart) { Remove-Item mobile/test/widget_test.dart }
+      - name: Resolve Flutter packages
+        working-directory: mobile
+        run: flutter pub get
+      - name: Analyze Flutter code
+        working-directory: mobile
+        run: flutter analyze
+      - name: Build Windows release
+        working-directory: mobile
+        run: flutter build windows --release
+      - name: Package Windows application
+        shell: pwsh
+        run: Compress-Archive -Path mobile/build/windows/x64/runner/Release/* -DestinationPath english-master-windows-x64.zip
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-master-windows-x64
+          path: english-master-windows-x64.zip
+          if-no-files-found: error
