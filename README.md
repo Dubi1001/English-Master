@@ -11,7 +11,7 @@ This repository starts with a runnable MVP foundation. It is not yet a productio
 - FastAPI backend with health, course, exam and vocabulary endpoints
 - PostgreSQL and Redis services through Docker Compose
 - Exam tracks: CET-4, CET-6, IELTS and TOEFL
-- 48 curated vocabulary entries across CET-4, CET-6, IELTS and TOEFL tags (starter set, not a complete or official exam bank)
+- 71 curated vocabulary entries across CET-4, CET-6, IELTS and TOEFL tags (starter set, not a complete or official exam bank)
 - Optional Ollama-compatible local AI tutor and multi-turn chat endpoints
 - Flutter Android and Windows vocabulary client build pipeline with swipe navigation and text-to-speech
 - AI conversation screen with English (UK) speech recognition and spoken replies
@@ -54,7 +54,7 @@ The learner can select a vocabulary track (All, CET-4, CET-6, IELTS or TOEFL), e
 
 ## Content and licensing
 
-The current 48-word vocabulary set is an original curated starter dataset. It is not a complete CET-4/CET-6/IELTS/TOEFL word list and does not claim official exam coverage. Expand it with original, public-domain, openly licensed or properly licensed material; do not redistribute copyrighted test papers without permission. Use original, public-domain, openly licensed or properly licensed material for exam preparation; do not redistribute copyrighted test papers without permission.
+The current 71-word vocabulary set is an original curated starter dataset. It is not a complete CET-4/CET-6/IELTS/TOEFL word list and does not claim official exam coverage. Expand it with original, public-domain, openly licensed or properly licensed material; do not redistribute copyrighted test papers without permission. Use original, public-domain, openly licensed or properly licensed material for exam preparation; do not redistribute copyrighted test papers without permission.
 
 ## License
 
