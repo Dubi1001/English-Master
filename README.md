@@ -90,3 +90,8 @@ The imported vocabulary dataset is licensed **CC BY-NC-SA 4.0** and is intended 
 ## Bilibili learning resources
 
 The mobile home screen includes a Bilibili resources page with curated CET-4/CET-6 vocabulary explanations, listening/reading practice and contextual-memory references. Links open on Bilibili; videos, paid handouts and transcripts are not downloaded or redistributed. The vocabulary data itself comes from the separately attributed syllabus-based dataset, not by copying creators' course materials.
+
+
+## Contextual cloze practice
+
+The mobile app includes a five-question contextual cloze mode for CET-4, CET-6, IELTS and TOEFL. It retrieves words from the selected exam track, requests an original sentence and Chinese translation from the configured local Ollama model when no cached context exists, then asks the learner to choose the missing target word from four options. Learners can play the full sentence with device text-to-speech. Generated contexts are cached locally to avoid repeated model calls. This mode requires the API and local Ollama model for first-time sentence generation; previously generated contexts can be reused from the local cache.
