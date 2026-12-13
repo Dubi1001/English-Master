@@ -607,7 +607,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
                                                 ),
                                               ],
                                             ),
-                                            Text(contextCache[current['word']]!['sentence']!,
+                                            Text(contextCache['${current['word']}|${current['meaning']}']!['sentence']!,
                                               style: const TextStyle(fontSize: 14,
                                                 height: 1.45, color: Color(0xFF506B55))),
                                             const SizedBox(height: 4),
