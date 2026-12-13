@@ -95,3 +95,9 @@ The mobile home screen includes a Bilibili resources page with curated CET-4/CET
 ## Contextual cloze practice
 
 The mobile app includes a five-question contextual cloze mode for CET-4, CET-6, IELTS and TOEFL. It retrieves words from the selected exam track, requests an original sentence and Chinese translation from the configured local Ollama model when no cached context exists, then asks the learner to choose the missing target word from four options. Learners can play the full sentence with device text-to-speech. Generated contexts are cached locally to avoid repeated model calls. This mode requires the API and local Ollama model for first-time sentence generation; previously generated contexts can be reused from the local cache.
+
+
+### Learning statistics
+- Added an on-device dashboard for CET-4, CET-6, IELTS and TOEFL.
+- Shows mastered words, incorrect words, due spaced-repetition reviews, and best scores for vocabulary quiz, spelling dictation and contextual cloze.
+- Statistics are read from local app preferences and are not synced between devices.
