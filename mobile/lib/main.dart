@@ -124,7 +124,8 @@ class _LearningShellState extends State<LearningShell>{
       HomeTab(user:widget.user,exam:exam,onExam:(v)=>setState(()=>exam=v),progress:progress,onStart:()=>setState(()=>tab=1)),
       VocabularyTab(api:widget.api,exam:exam,onToast:toast,onReviewed:refresh),
       PracticeTab(api:widget.api,exam:exam,onToast:toast),
-      ProgressTab(progress:progress,loading:loading,onRefresh:refresh)
+      ProgressTab(progress:progress,loading:loading,onRefresh:refresh),
+      LessonsTab(api:widget.api,exam:exam,onToast:toast)
     ];
     return Scaffold(appBar:AppBar(title:const Text('English Master'),actions:[IconButton(onPressed:()=>widget.onLogout(),icon:const Icon(Icons.logout))]),
       body:IndexedStack(index:tab,children:pages),
@@ -132,7 +133,8 @@ class _LearningShellState extends State<LearningShell>{
         NavigationDestination(icon:Icon(Icons.home_outlined),label:'首页'),
         NavigationDestination(icon:Icon(Icons.style_outlined),label:'词汇'),
         NavigationDestination(icon:Icon(Icons.quiz_outlined),label:'刷题'),
-        NavigationDestination(icon:Icon(Icons.insights_outlined),label:'进度')
+        NavigationDestination(icon:Icon(Icons.insights_outlined),label:'进度'),
+        NavigationDestination(icon:Icon(Icons.menu_book_outlined),label:'课程')
       ]));
   }
 }
@@ -262,6 +264,109 @@ class _PracticeTabState extends State<PracticeTab>{
     if(mistakes.isEmpty)const Text('目前还没有错题，继续保持！'),
     for(final w in mistakes)Card(child:ListTile(title:Text(w['word'].toString()),subtitle:Text(w['meaning'].toString()),trailing:Text('错 '+w['wrong_count'].toString()+' 次')))
   ]);
+}
+
+
+class LessonsTab extends StatefulWidget {
+  const LessonsTab({super.key, required this.api, required this.exam, required this.onToast});
+  final ApiClient api;
+  final String exam;
+  final ValueChanged<String> onToast;
+  @override State<LessonsTab> createState() => _LessonsTabState();
+}
+class _LessonsTabState extends State<LessonsTab> {
+  List<dynamic> lessons = [];
+  Map<String,dynamic>? selected;
+  String? chosen;
+  final answer = TextEditingController();
+  final goal = TextEditingController(text:'20');
+  Map<String,dynamic> today = {};
+  bool busy = false;
+  @override void initState(){super.initState();load();}
+  @override void didUpdateWidget(covariant LessonsTab old){super.didUpdateWidget(old);if(old.exam!=widget.exam){selected=null;load();}}
+  @override void dispose(){answer.dispose();goal.dispose();super.dispose();}
+  Future<void> load() async {
+    setState(()=>busy=true);
+    try {
+      final suffix=widget.exam=='ALL'?'':'?exam='+widget.exam;
+      lessons=List<dynamic>.from(await widget.api.get('/api/v1/lessons'+suffix));
+      today=Map<String,dynamic>.from(await widget.api.get('/api/v1/learning/today'));
+      goal.text=(today['daily_goal_minutes']??20).toString();
+    } catch(e){widget.onToast(e.toString());}
+    if(mounted)setState(()=>busy=false);
+  }
+  Future<void> saveGoal() async {
+    try {
+      final value=int.parse(goal.text);
+      await widget.api.put('/api/v1/learning/goal',{'daily_goal_minutes':value});
+      await load();widget.onToast('每日学习目标已更新');
+    } catch(e){widget.onToast(e.toString());}
+  }
+  Future<void> complete(String id) async {
+    try {
+      final result=await widget.api.post('/api/v1/lessons/'+id+'/complete',{});
+      widget.onToast('课时完成，累计 '+result['total_lessons_completed'].toString()+' 个');
+      await load();
+    } catch(e){widget.onToast(e.toString());}
+  }
+  Future<void> submitAnswer() async {
+    if(selected==null)return;
+    final questions=selected!['questions'] as List? ?? [];
+    if(questions.isEmpty){await complete(selected!['id'].toString());return;}
+    final q=Map<String,dynamic>.from(questions.first);
+    final value=(q['options'] is List)?chosen:answer.text.trim();
+    if(value==null||value.toString().isEmpty){widget.onToast('请先选择或填写答案');return;}
+    try {
+      final result=Map<String,dynamic>.from(await widget.api.post('/api/v1/lessons/'+selected!['id'].toString()+'/answer',{'question_index':0,'answer':value.toString()}));
+      widget.onToast((result['correct']==true?'回答正确！':'再试一次。')+' '+(result['explanation']??'').toString());
+      if(result['correct']==true)await complete(selected!['id'].toString());
+    } catch(e){widget.onToast(e.toString());}
+  }
+  Widget lessonContent(Map<String,dynamic> c) {
+    final keys={'passage':'阅读材料','transcript':'听力文本','sentence':'练习句子','instruction':'学习任务','explanation':'知识讲解','focus':'学习重点','translation':'参考翻译','sample':'参考范文'};
+    return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      for(final entry in keys.entries) if(c[entry.key]!=null) Padding(padding:const EdgeInsets.only(bottom:12),child:Text(entry.value+'\n'+c[entry.key].toString(),style:const TextStyle(height:1.5))),
+      if(c['structure'] is List) ...[
+        const Text('写作结构建议',style:TextStyle(fontWeight:FontWeight.bold)),
+        for(final item in c['structure']) Text('• '+item.toString())
+      ],
+      if(c['examples'] is List) for(final item in c['examples']) Text((item['sentence']??'').toString()+'\n'+(item['translation']??'').toString())
+    ]);
+  }
+  @override Widget build(BuildContext context) {
+    if(busy && lessons.isEmpty)return const Center(child:CircularProgressIndicator());
+    return ListView(padding:const EdgeInsets.all(16),children:[
+      Text('今日学习计划',style:Theme.of(context).textTheme.titleLarge),
+      Card(child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text('今日完成 '+(today['completed_lessons_today']??0).toString()+' 个课时 · 累计 '+(today['total_lessons_completed']??0).toString()+' 个'),
+        Text('待复习词汇 '+(today['due_vocabulary_count']??0).toString()),
+        Row(children:[Expanded(child:TextField(controller:goal,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:'每日目标（分钟）'))),const SizedBox(width:8),FilledButton(onPressed:saveGoal,child:const Text('保存目标'))])
+      ]))),
+      const SizedBox(height:12),
+      Text(selected==null?'课程课时':'正在学习',style:Theme.of(context).textTheme.titleLarge),
+      if(selected==null) ...[
+        for(final item in lessons) Card(child:ListTile(title:Text(item['title'].toString()),subtitle:Text(item['level'].toString()+' · '+item['skill'].toString()+' · '+((item['exam_tags'] as List? ?? []).join(', '))),trailing:const Icon(Icons.chevron_right),onTap:(){setState((){selected=Map<String,dynamic>.from(item);chosen=null;answer.clear();});}))
+      ] else ...[
+        Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Text(selected!['title'].toString(),style:Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height:12),
+          lessonContent(Map<String,dynamic>.from(selected!['content']??{})),
+          const Divider(),
+          if((selected!['questions'] as List? ?? []).isNotEmpty) ...[
+            Text((selected!['questions'][0]['prompt']??'').toString(),style:const TextStyle(fontWeight:FontWeight.bold)),
+            if(selected!['questions'][0]['options'] is List)
+              for(final option in selected!['questions'][0]['options']) RadioListTile<String>(dense:true,value:option.toString(),groupValue:chosen,title:Text(option.toString()),onChanged:(v)=>setState(()=>chosen=v))
+            else TextField(controller:answer,maxLines:4,decoration:const InputDecoration(labelText:'填写答案',border:OutlineInputBorder()))
+          ] else TextField(controller:answer,maxLines:5,decoration:const InputDecoration(labelText:'完成写作或翻译练习（自我检查）',border:OutlineInputBorder())),
+          const SizedBox(height:10),
+          FilledButton(onPressed:submitAnswer,child:Text((selected!['questions'] as List? ?? []).isEmpty?'标记课时完成':'提交答案')),
+          TextButton(onPressed:()=>setState(()=>selected=null),child:const Text('返回课程列表'))
+        ])))
+      ],
+      const SizedBox(height:20),
+      OutlinedButton.icon(onPressed:load,icon:const Icon(Icons.refresh),label:const Text('刷新课程与计划'))
+    ]);
+  }
 }
 
 class ProgressTab extends StatelessWidget{
