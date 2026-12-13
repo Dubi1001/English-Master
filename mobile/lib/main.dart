@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -41,6 +42,8 @@ class _VocabularyPageState extends State<VocabularyPage> {
   final FlutterTts tts = FlutterTts();
   List<dynamic> words = [];
   int index = 0;
+  String selectedExam = 'ALL';
+  final TextEditingController countController = TextEditingController(text: '10');
   bool loading = true;
   bool speaking = false;
   String? error;
@@ -60,14 +63,18 @@ class _VocabularyPageState extends State<VocabularyPage> {
   Future<void> loadWords() async {
     try {
       final response = await http.get(
-        Uri.parse('$apiBaseUrl/api/v1/vocabulary?limit=200'),
+        Uri.parse('$apiBaseUrl/api/v1/vocabulary?limit=200${selectedExam == 'ALL' ? '' : '&exam=$selectedExam'}'),
       );
       if (response.statusCode != 200) {
         throw Exception('HTTP ${response.statusCode}');
       }
       if (!mounted) return;
       setState(() {
-        words = jsonDecode(response.body) as List<dynamic>;
+        final fetched = (jsonDecode(response.body) as List<dynamic>).toList();
+        fetched.shuffle(Random.secure());
+        final requestedCount = int.tryParse(countController.text.trim()) ?? 10;
+        words = fetched.take(requestedCount.clamp(1, 200)).toList();
+        index = 0;
         loading = false;
         error = words.isEmpty ? '词库暂时是空的，稍后再来看看吧。' : null;
       });
@@ -95,6 +102,7 @@ class _VocabularyPageState extends State<VocabularyPage> {
   @override
   void dispose() {
     tts.stop();
+    countController.dispose();
     super.dispose();
   }
 
@@ -151,6 +159,93 @@ class _VocabularyPageState extends State<VocabularyPage> {
                               color: Color(0xFFB77B72))),
                         ),
                       ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(22, 0, 22, 14),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('选择你的学习计划', style: TextStyle(
+                            fontWeight: FontWeight.w800, color: Color(0xFF68524B))),
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              Expanded(
+                                flex: 3,
+                                child: DropdownButtonFormField<String>(
+                                  value: selectedExam,
+                                  decoration: InputDecoration(
+                                    labelText: '词库',
+                                    isDense: true,
+                                    filled: true,
+                                    fillColor: const Color(0xFFFFF8F4),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: BorderSide.none),
+                                  ),
+                                  items: const [
+                                    DropdownMenuItem(value: 'ALL', child: Text('全部词汇')),
+                                    DropdownMenuItem(value: 'CET4', child: Text('英语四级')),
+                                    DropdownMenuItem(value: 'CET6', child: Text('英语六级')),
+                                    DropdownMenuItem(value: 'IELTS', child: Text('雅思')),
+                                    DropdownMenuItem(value: 'TOEFL', child: Text('托福')),
+                                  ],
+                                  onChanged: (value) {
+                                    if (value != null) setState(() => selectedExam = value);
+                                  },
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                flex: 2,
+                                child: TextField(
+                                  controller: countController,
+                                  keyboardType: TextInputType.number,
+                                  decoration: InputDecoration(
+                                    labelText: '学习词数',
+                                    hintText: '1–200',
+                                    isDense: true,
+                                    filled: true,
+                                    fillColor: const Color(0xFFFFF8F4),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: BorderSide.none),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          SizedBox(
+                            width: double.infinity,
+                            child: FilledButton.icon(
+                              onPressed: () {
+                                final count = int.tryParse(countController.text.trim());
+                                if (count == null || count < 1 || count > 200) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('请输入 1 到 200 之间的整数词数')));
+                                  return;
+                                }
+                                setState(() { loading = true; error = null; });
+                                loadWords();
+                              },
+                              icon: const Icon(Icons.shuffle_rounded),
+                              label: const Text('开始学习 · 随机乱序'),
+                              style: FilledButton.styleFrom(
+                                backgroundColor: const Color(0xFFFFA69B),
+                                foregroundColor: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   Padding(
