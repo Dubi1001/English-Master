@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use, prefer_interpolation_to_compose_strings, curly_braces_in_flow_control_structures
+
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'local_database.dart';
