@@ -4,6 +4,7 @@ import 'package:english_master/main.dart';
 import 'package:english_master/quiz_page.dart';
 import 'package:english_master/spelling_page.dart';
 import 'package:english_master/learning_resources_page.dart';
+import 'package:english_master/context_cloze_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -32,6 +33,15 @@ void main() {
     expect(find.text('听发音，拼单词'), findsOneWidget);
     expect(find.text('开始听写'), findsOneWidget);
     expect(find.text('英语四级'), findsOneWidget);
+  });
+
+  testWidgets('Context cloze practice offers exam selection before starting', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ContextClozePage()));
+    await tester.pump();
+    expect(find.text('语境填空挑战'), findsOneWidget);
+    expect(find.text('把单词放进真实语境'), findsOneWidget);
+    expect(find.text('开始语境挑战'), findsOneWidget);
+    expect(find.text('英语六级'), findsOneWidget);
   });
 
   testWidgets('Bilibili learning resources list CET courses', (tester) async {
