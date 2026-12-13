@@ -95,12 +95,19 @@ async function loadLessons(){
  }catch(e){$("lessonList").textContent=e.message}
 }
 
+function speakLessonText(text){
+ if(!("speechSynthesis" in window)){alert("当前浏览器不支持语音播放，请使用 Chrome 或 Edge。");return}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(String(text||""));
+ utterance.lang="en-US";utterance.rate=0.88;
+ window.speechSynthesis.speak(utterance);
+}
 function openLesson(id){
  const lesson=lessonCache.find(item=>item.id===id);if(!lesson)return;
  const c=lesson.content||{}, detail=$("lessonDetail");detail.classList.remove("hidden");
  let body="";
  ["passage","transcript","sentence","instruction","explanation","focus","translation","sample"].forEach(key=>{
-  if(c[key])body+="<div class='example' style='margin:10px 0'><b>"+esc(key==="passage"?"阅读材料":key==="transcript"?"听力文本":key==="sentence"?"练习句子":key==="instruction"?"学习任务":key==="explanation"?"知识讲解":key==="focus"?"学习重点":key==="translation"?"参考翻译":"参考范文")+"</b><p>"+esc(c[key])+"</p></div>";
+  if(c[key])body+="<div class='example' style='margin:10px 0'><b>"+esc(key==="passage"?"阅读材料":key==="transcript"?"听力文本":key==="sentence"?"练习句子":key==="instruction"?"学习任务":key==="explanation"?"知识讲解":key==="focus"?"学习重点":key==="translation"?"参考翻译":"参考范文")+"</b><p>"+esc(c[key])+"</p>"+((key==="transcript"||key==="passage"||key==="sentence")?"<button type='button' class='secondary lesson-speak' data-speak-key='"+key+"'>🔊 播放英文</button> <button type='button' class='secondary lesson-stop'>停止</button>":"")+"</div>";
  });
  if(c.examples)body+=c.examples.map(ex=>"<div class='example'><b>"+esc(ex.sentence)+"</b><p>"+esc(ex.translation)+"</p></div>").join("");
  if(c.structure)body+="<div class='example'><b>写作结构建议</b><ol>"+c.structure.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ol></div>";
@@ -116,6 +123,8 @@ function openLesson(id){
  }
  detail.innerHTML="<div class='row' style='justify-content:space-between'><h3>"+esc(lesson.title)+"</h3><button class='secondary' id='close-lesson'>收起</button></div>"+body+quiz;
  $("close-lesson").addEventListener("click",()=>detail.classList.add("hidden"));
+ detail.querySelectorAll(".lesson-speak").forEach(button=>button.addEventListener("click",()=>speakLessonText(c[button.dataset.speakKey])));
+ detail.querySelectorAll(".lesson-stop").forEach(button=>button.addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel()}));
  detail.querySelectorAll(".lesson-answer").forEach(button=>button.addEventListener("click",()=>submitLessonAnswer(button.dataset.id,Number(button.dataset.index))));
  const selfComplete=$("lesson-self-complete");if(selfComplete)selfComplete.addEventListener("click",()=>completeLesson(selfComplete.dataset.id));
  detail.scrollIntoView({behavior:"smooth",block:"start"});
