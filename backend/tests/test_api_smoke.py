@@ -44,6 +44,16 @@ def test_auth_vocabulary_practice_review_end_to_end():
 
             exams = await client.get("/api/v1/exams")
             assert exams.status_code == 200 and len(exams.json()) >= 4
+
+            courses = await client.get("/api/v1/courses?exam=IELTS")
+            assert courses.status_code == 200
+            assert any(item["id"] == "ielts-writing-speaking" for item in courses.json())
+            lessons = await client.get("/api/v1/lessons?exam=IELTS")
+            assert lessons.status_code == 200
+            assert any(item["id"] == "l007" for item in lessons.json())
+            reading_lessons = await client.get("/api/v1/lessons?skill=reading")
+            assert reading_lessons.status_code == 200
+            assert all(item["skill"] == "reading" for item in reading_lessons.json())
             words_response = await client.get("/api/v1/vocabulary?limit=100")
             assert words_response.status_code == 200
             words = words_response.json()
