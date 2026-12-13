@@ -9,7 +9,7 @@ The CET-4 and CET-6 vocabulary entries in `mobile/assets/data/vocabulary.json` a
 - Dataset license: BSD 3-Clause License
 - Copyright: Copyright (c) 2022-2026, KyleBing
 
-The source files contain 7,508 CET-4 rows and 5,651 CET-6 rows. Repeated headwords and duplicate records are merged; distinct headwords are retained once, and a headword appearing in both lists carries both exam tags. Distinct headword counts in the source lists are 4544 for CET-4 and 3998 for CET-6, with 1880 shared headwords. The combined vocabulary asset contains 6662 unique headwords, including the project's pre-existing words.
+The source files contain 7,508 CET-4 rows and 5,651 CET-6 rows. Repeated headwords and duplicate records are merged; distinct headwords are retained once, and a headword appearing in both lists carries both exam tags. The source lists contain 4,544 distinct CET-4 headwords and 3,991 distinct CET-6 headwords, with 1,880 shared headwords. The combined vocabulary asset contains 6,662 unique headwords, including seven additional project-specific headwords outside those source lists.
 
 The normalized data retains available pronunciations, parts of speech, Chinese translations, example sentences and common phrases. The original project vocabulary is retained and merged where headwords overlap.
 
