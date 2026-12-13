@@ -59,7 +59,9 @@ void main() {
     expect(find.text('学习数据'), findsOneWidget);
     expect(find.text('英语四级'), findsOneWidget);
     expect(find.text('英语六级'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('雅思'), 250, scrollable: find.byType(Scrollable).last);
     expect(find.text('雅思'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('托福'), 250, scrollable: find.byType(Scrollable).last);
     expect(find.text('托福'), findsOneWidget);
     expect(find.text('累计掌握'), findsOneWidget);
   });
