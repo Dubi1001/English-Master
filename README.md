@@ -12,9 +12,10 @@ This repository starts with a runnable MVP foundation. It is not yet a productio
 - PostgreSQL and Redis services through Docker Compose
 - Exam tracks: CET-4, CET-6, IELTS and TOEFL
 - 5,278-entry syllabus-based CET-4/CET-6 list (plus 8 legacy starter entries; not claimed as a complete official list), with 4,030 CET-4-tagged and 1,261 CET-6-tagged entries in the app; source and dataset licensing are documented in `backend/data/CET_VOCABULARY_ATTRIBUTION.md`
-- Optional Ollama-compatible local AI tutor and multi-turn chat endpoints
+- Optional Ollama-compatible local AI tutor, multi-turn chat and original per-word contextual example generation
 - Flutter Android and Windows vocabulary client build pipeline with swipe navigation, text-to-speech, a 10-question multiple-choice quiz and exam-specific spelling dictation
 - AI conversation screen with English (UK) speech recognition and spoken replies
+- In-app Bilibili CET-4/CET-6 course recommendations that open externally without copying creator materials
 - GitHub Actions checks Flutter analysis and tests, builds Android APK and Windows desktop release artifacts
 
 ## Quick start (API + database)
