@@ -75,10 +75,8 @@ class LocalDatabase {
   }
 
   Future<void> _seedBundledContent(Database db) async {
-    final count = Sqflite.firstIntValue(
-      await db.rawQuery('SELECT COUNT(*) FROM vocabulary'),
-    ) ?? 0;
-    if (count > 0) return;
+    // Seed with INSERT OR IGNORE on every launch so app updates add new
+    // vocabulary without overwriting the learner's existing review history.
     final vocabulary = jsonDecode(
       await rootBundle.loadString('assets/data/vocabulary.json'),
     ) as List<dynamic>;
