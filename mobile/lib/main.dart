@@ -5,6 +5,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'quiz_page.dart';
 
 const apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
@@ -156,10 +157,26 @@ class _VocabularyPageState extends State<VocabularyPage> {
       appBar: AppBar(
         backgroundColor: const Color(0xFFFFF8F2),
         elevation: 0,
-        actions: [Padding(padding: const EdgeInsets.only(right: 12), child: FilledButton.tonalIcon(
-          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiChatPage())),
-          icon: const Icon(Icons.chat_bubble_rounded), label: const Text('AI 陪练'),
-        ))],
+        actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 6),
+          child: IconButton.filledTonal(
+            tooltip: '词义闯关',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const VocabularyQuizPage())),
+            icon: const Icon(Icons.quiz_rounded),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(right: 12),
+          child: FilledButton.tonalIcon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const AiChatPage())),
+            icon: const Icon(Icons.chat_bubble_rounded),
+            label: const Text('AI 陪练'),
+          ),
+        ),
+      ],
       ),
       body: SafeArea(
         child: loading
