@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:english_master/main.dart';
 import 'package:english_master/quiz_page.dart';
+import 'package:english_master/spelling_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -24,3 +25,12 @@ void main() {
     expect(find.text('英语四级'), findsOneWidget);
   });
 }
+
+  testWidgets('Spelling practice shows exam selection before starting', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: SpellingPracticePage()));
+    await tester.pump();
+    expect(find.text('拼写听写'), findsOneWidget);
+    expect(find.text('听发音，拼单词'), findsOneWidget);
+    expect(find.text('开始听写'), findsOneWidget);
+    expect(find.text('英语四级'), findsOneWidget);
+  });
