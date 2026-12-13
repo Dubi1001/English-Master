@@ -51,6 +51,11 @@ def test_auth_vocabulary_practice_review_end_to_end():
             lessons = await client.get("/api/v1/lessons?exam=IELTS")
             assert lessons.status_code == 200
             assert any(item["id"] == "l007" for item in lessons.json())
+            toefl_lessons = await client.get("/api/v1/lessons?exam=TOEFL")
+            assert toefl_lessons.status_code == 200
+            assert any(item["id"] == "l018" for item in toefl_lessons.json())
+            all_lessons = await client.get("/api/v1/lessons")
+            assert all_lessons.status_code == 200 and len(all_lessons.json()) >= 18
             reading_lessons = await client.get("/api/v1/lessons?skill=reading")
             assert reading_lessons.status_code == 200
             assert all(item["skill"] == "reading" for item in reading_lessons.json())
