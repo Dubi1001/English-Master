@@ -131,6 +131,12 @@ class LocalDatabase {
     }).toList();
   }
 
+  Future<List<Map<String, Object?>>> courses({String exam = 'ALL'}) async {
+    final rows = await (await database).query('courses', orderBy: 'title');
+    if (exam == 'ALL') return rows;
+    return rows.where((row) => (jsonDecode(row['exam_tags'] as String) as List).contains(exam)).toList();
+  }
+
   Future<List<Map<String, Object?>>> lessons({String exam = 'ALL'}) async {
     final db = await database;
     final rows = await db.query('lessons', orderBy: 'id');
