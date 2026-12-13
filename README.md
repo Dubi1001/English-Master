@@ -12,8 +12,10 @@ This repository starts with a runnable MVP foundation. It is not yet a productio
 - PostgreSQL and Redis services through Docker Compose
 - Exam tracks: CET-4, CET-6, IELTS and TOEFL
 - Sample vocabulary and course data (demonstration content, not a complete or official exam bank)
-- Optional Ollama-compatible local AI tutor endpoint
-- Flutter Android starter client
+- Optional Ollama-compatible local AI tutor and multi-turn chat endpoints
+- Flutter Android vocabulary client with swipe navigation and text-to-speech
+- AI conversation screen with English (UK) speech recognition and spoken replies
+- Automatic Flutter analysis, tests and release-APK build through GitHub Actions
 
 ## Quick start (API + database)
 
@@ -27,14 +29,23 @@ Install Ollama separately and pull a model suitable for your hardware, then set 
 
 ## Android
 
-Open the `mobile/` directory with Flutter tooling. Set `API_BASE_URL` to the reachable backend URL before building an APK. The starter is a scaffold, not a complete mobile learning experience.
+Open the `mobile/` directory with Flutter tooling. Install dependencies with `flutter pub get`, then run or build with a reachable backend URL:
+
+```bash
+flutter run --dart-define=API_BASE_URL=http://YOUR_SERVER_IP:8000
+flutter build apk --release --dart-define=API_BASE_URL=http://YOUR_SERVER_IP:8000
+```
+
+The default `http://10.0.2.2:8000` address is for an Android emulator. A physical phone must use the backend server's reachable LAN or public address. Voice input uses the device speech-recognition service and requires Android microphone permission; spoken AI replies use the device's available `en-GB` text-to-speech voice. Voice recognition and speech synthesis availability/quality vary by device. The AI chat endpoint requires the configured Ollama service to be reachable by the backend.
+
+A GitHub Actions workflow checks Flutter dependencies, static analysis, tests and release APK generation. The generated APK is published as a workflow artifact. This repository remains an MVP foundation, not a production-ready Duolingo replacement.
 
 ## Planned roadmap
 
 1. Authentication, user profiles and synchronized progress
 2. Spaced repetition, exercise engine, mistakes notebook and course authoring
 3. CET-4/CET-6/IELTS/TOEFL skill modules and mock tests
-4. AI writing feedback, speaking practice, speech recognition and TTS
+4. AI writing feedback, richer speaking assessment and conversational speaking exercises
 5. Flutter client parity, deployment, backups and security hardening
 
 ## Content and licensing
