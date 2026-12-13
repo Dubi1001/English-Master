@@ -5,6 +5,7 @@ import 'package:english_master/quiz_page.dart';
 import 'package:english_master/spelling_page.dart';
 import 'package:english_master/learning_resources_page.dart';
 import 'package:english_master/context_cloze_page.dart';
+import 'package:english_master/learning_stats_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -50,5 +51,16 @@ void main() {
     expect(find.text('四级高频词汇精讲'), findsOneWidget);
     expect(find.text('六级词汇中英文循环朗读'), findsOneWidget);
     expect(find.text('四六级语境记忆词汇课'), findsOneWidget);
+  });
+
+  testWidgets('Learning statistics dashboard renders exam categories', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LearningStatsPage()));
+    await tester.pumpAndSettle();
+    expect(find.text('学习数据'), findsOneWidget);
+    expect(find.text('英语四级'), findsOneWidget);
+    expect(find.text('英语六级'), findsOneWidget);
+    expect(find.text('雅思'), findsOneWidget);
+    expect(find.text('托福'), findsOneWidget);
+    expect(find.text('累计掌握'), findsOneWidget);
   });
 }
