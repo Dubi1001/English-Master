@@ -102,7 +102,15 @@ class _VocabularyPageState extends State<VocabularyPage> {
   Widget build(BuildContext context) {
     final current = words.isEmpty ? null : words[index] as Map<String, dynamic>;
     return Scaffold(
-      appBar: AppBar(\n        backgroundColor: const Color(0xFFFFF8F2),\n        elevation: 0,\n        actions: [Padding(padding: const EdgeInsets.only(right: 12), child: FilledButton.tonalIcon(\n          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiChatPage())),\n          icon: const Icon(Icons.chat_bubble_rounded), label: const Text('AI 陪练'),\n        ))],\n      ),\n      body: SafeArea(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFFFF8F2),
+        elevation: 0,
+        actions: [Padding(padding: const EdgeInsets.only(right: 12), child: FilledButton.tonalIcon(
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiChatPage())),
+          icon: const Icon(Icons.chat_bubble_rounded), label: const Text('AI 陪练'),
+        ))],
+      ),
+      body: SafeArea(
         child: loading
           ? const Center(child: CircularProgressIndicator())
           : error != null
