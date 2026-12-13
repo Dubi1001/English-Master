@@ -6,12 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'local_database.dart';
+import 'offline_app.dart';
 
 const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:8000');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await LocalDatabase.instance.database;
-  runApp(const EnglishMasterApp());
+  runApp(const OfflineEnglishMasterApp());
 }
 
 class ApiClient {
