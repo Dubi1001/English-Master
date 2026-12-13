@@ -1,4 +1,5 @@
 import json
+import random
 from pathlib import Path
 import httpx
 from fastapi import FastAPI, HTTPException
@@ -29,13 +30,15 @@ async def courses(exam: str | None = None):
     return data
 
 @app.get("/api/v1/vocabulary")
-async def vocabulary(exam: str | None = None, q: str | None = None, limit: int = 50):
+async def vocabulary(exam: str | None = None, q: str | None = None, limit: int = 50, shuffle: bool = False):
     items = load_json("vocabulary.json")
     if exam:
         items = [item for item in items if exam.upper() in item.get("exam_tags", [])]
     if q:
         needle = q.casefold()
         items = [item for item in items if needle in item["word"].casefold() or needle in item["meaning"].casefold()]
+    if shuffle:
+        random.SystemRandom().shuffle(items)
     return items[:max(1, min(limit, 200))]
 
 class TutorRequest(BaseModel):
