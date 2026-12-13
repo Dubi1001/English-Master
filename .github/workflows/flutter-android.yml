@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "mobile/**"
+      - "backend/**"
       - ".github/workflows/flutter-android.yml"
   pull_request:
     paths:
