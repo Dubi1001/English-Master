@@ -26,6 +26,17 @@ async def exams(): return load("exams.json")
 async def courses(exam:str|None=None):
     rows=load("courses.json")
     return [x for x in rows if not exam or exam.upper() in x.get("exam_tags",[])]
+
+@app.get("/api/v1/lessons")
+async def lessons(exam: str | None = None, skill: str | None = None, course_id: str | None = None):
+    rows = load("lessons.json")
+    if exam:
+        rows = [item for item in rows if exam.upper() in item.get("exam_tags", [])]
+    if skill:
+        rows = [item for item in rows if item.get("skill") == skill.lower()]
+    if course_id:
+        rows = [item for item in rows if item.get("course_id") == course_id]
+    return rows
 @app.get("/api/v1/vocabulary")
 async def vocabulary(exam:str|None=None,q:str|None=None,limit:int=50):
     rows=load("vocabulary.sample.json")
